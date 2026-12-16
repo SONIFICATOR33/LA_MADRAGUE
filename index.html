@@ -231,6 +231,16 @@ header,header .together{gap:2px}
 .actions .action{font-size:.9rem;padding-inline:9px}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::after{transition:none!important}}
+
+/* Brigitte Bardot — portrait d'accueil */
+.hero .bardot-slide{background:#171717}
+.hero .bardot-slide img{object-fit:contain;object-position:44% 50%;background:#171717}
+.hero .bardot-slide:after{inset:0;background:linear-gradient(90deg,transparent 65%,#0007 100%);pointer-events:none}
+.hero .bardot-title{position:absolute;z-index:2;right:clamp(16px,3vw,44px);top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;white-space:nowrap;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:clamp(2rem,4vw,4.2rem);line-height:1;color:white;letter-spacing:-.045em;text-shadow:0 2px 9px #0009;pointer-events:none}
+.hero .gallery:has(.bardot-slide:not([inert])) .seal{visibility:hidden}
+.hero .bardot-credit{position:absolute;z-index:2;left:15px;bottom:15px;font-size:.7rem;color:white;text-shadow:0 1px 5px #000}
+@media(min-width:741px) and (max-width:1050px){.hero .bardot-credit{bottom:68px}}
+@media(max-width:740px){.hero .bardot-title{font-size:clamp(1.7rem,7vw,2.6rem);right:12px}.hero .bardot-credit{bottom:18px}}
 </style>
 </head>
 <body id="accueil">
@@ -276,9 +286,10 @@ header,header .together{gap:2px}
 <svg viewBox="0 0 150 12" aria-hidden="true"><path d="M2 9Q65 -2 148 5Q64 4 16 11" fill="currentColor"/></svg></p>
 <button class="action" data-show="carte"><svg class="ico"><use href="#menu"/></svg>Voir la carte</button>
 </div>
-<div class="gallery" role="region" aria-label="Les plats" aria-roledescription="diaporama">
+<div class="gallery" role="region" aria-label="Brigitte Bardot et les plats" aria-roledescription="diaporama">
 <div class="strip">
-<figure><img src="couscous.webp" style="--y:54%" fetchpriority="high" alt="Viandes grillées, pois chiches et légumes du couscous sur la nappe à carreaux"><figcaption class="caption"><span class="script">Le couscous maison</span><small>Jeudi et vendredi</small></figcaption></figure>
+<figure class="bardot-slide"><img src="https://media.gq.com/photos/5583c17409f0bee56442318a/master/w_1600%2Cc_limit/style-blogs-the-gq-eye-brigitte-bardot.jpg" fetchpriority="high" referrerpolicy="no-referrer" alt="Brigitte Bardot en robe noire, debout près d’une table, en noir et blanc"><figcaption class="bardot-title">La Madrague</figcaption><a class="bardot-credit" href="https://www.gq.com/story/brigitte-bardot" target="_blank" rel="noopener noreferrer">Photo publiée par GQ</a></figure>
+<figure><img src="couscous.webp" style="--y:54%" loading="lazy" alt="Viandes grillées, pois chiches et légumes du couscous sur la nappe à carreaux"><figcaption class="caption"><span class="script">Le couscous maison</span><small>Jeudi et vendredi</small></figcaption></figure>
 <figure><img loading="lazy" src="mousse-au-chocolat.webp" style="--y:92%" alt="Les lettres PSG tracées à la cuillère dans la mousse au chocolat"><figcaption class="caption"><span class="script">La mousse au chocolat</span><small><button data-show="film">Voir un soir de match</button></small></figcaption></figure>
 <figure><img loading="lazy" src="couscous-a-partager.webp" style="--y:61%" alt="La semoule et le bouillon de légumes servis à part sur la table"><figcaption class="caption"><span class="script">À chacun son bouillon !</span><small>Le couscous à partager</small></figcaption></figure>
 </div>
