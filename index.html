@@ -113,6 +113,8 @@ address b{font-weight:bold}
 .portrait{aspect-ratio:4/5;overflow:hidden;position:relative}
 .portrait img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 23%}
 .hosts .portrait img{object-position:center}
+/* Le photomaton cadre Karim dans le même cliché que l’album en couleur. */
+.hosts .portrait .karim{position:absolute;max-width:none;height:auto;width:286.57%;left:-153.92%;top:-16.87%;filter:grayscale(1) contrast(1.045) brightness(1.04) sepia(.05)}
 .hosts .script{font-size:clamp(1.7rem,2.25vw,2.35rem);padding:4px 0 2px}
 .house .info p{margin:28px auto 21px;text-wrap:pretty;font-size:clamp(1rem,1.25vw,1.2rem)}
 @media(max-width:740px){
@@ -253,7 +255,7 @@ header,header .together{gap:2px}
 .ruban{display:flex;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;padding:14px 0 19px;--h:clamp(164px,45vw,282px)}
 .ruban::-webkit-scrollbar{display:none}
 .ruban button{flex:none;padding:6px 6px 14px;margin:0 7px;background:white;box-shadow:0 3px 8px #3a160023;transform:rotate(-1.6deg);transition:transform .28s}
-.ruban button:nth-child(2n):nth-child(-n+27),.ruban button:nth-child(2n+29){transform:rotate(1.4deg)}
+.ruban button.incline{transform:rotate(1.4deg)}
 .ruban img{display:block;height:var(--h);width:auto}
 @media(hover:hover){.ruban button:hover{transform:translateY(-5px)}}
 .avance{display:flex;justify-content:center;align-items:center;gap:14px;color:var(--red)}
@@ -447,7 +449,7 @@ header,header .together{gap:2px}
 <div class="info">
 <h2 class="eyebrow" id="vie">Derrière le comptoir</h2>
 <div class="hosts">
-<figure><div class="portrait"><img loading="lazy" src="karim.webp" alt="Karim, tout sourire sous l’affiche de La Madrague"></div><figcaption class="script">Karim</figcaption></figure>
+<figure><div class="portrait"><img loading="lazy" class="karim" src="karim.webp?v=comptoir2" alt="Karim souriant au bistrot"></div><figcaption class="script">Karim</figcaption></figure>
 <figure><div class="portrait"><img loading="lazy" src="faziah.webp" alt="Faziah, souriante au comptoir"></div><figcaption class="script">Faziah</figcaption></figure>
 </div>
 <p>Le mardi, c’est tête de veau, sauce gribiche. Le jeudi et le vendredi, place au couscous. Les soirs de match, on donne de la voix. Au karaoké aussi.</p>
@@ -456,9 +458,11 @@ header,header .together{gap:2px}
 <div class="gallery" role="region" aria-label="La vie du bistrot" aria-roledescription="rouleau de photos">
 <div class="strip">
 <figure class="frame wide gerard"><img loading="lazy" src="06-au-comptoir.webp" style="--y:25%" alt="Faziah avec Gérard au comptoir, sous le portrait de Bardot"><figcaption class="caption"><span class="script gerard-note">avec Gérard 🎬❤️</span></figcaption></figure>
+<figure class="frame "><img loading="lazy" src="karim-et-faziah.webp" style="--y:14%" alt="Karim et Faziah tout sourire au comptoir, près de la machine à café"><figcaption class="caption"><span class="script">Karim et Faziah</span></figcaption></figure>
 <figure class="frame "><img loading="lazy" src="03-soiree-karaoke.webp" style="--y:50%" alt="Au karaoké, la salle se rassemble autour du micro"><figcaption class="caption"><span class="script">Soir de karaoké</span></figcaption></figure>
 <figure class="frame wide"><img loading="lazy" src="au-zinc.webp" style="--y:47%" alt="Des habitués lèvent leur verre au comptoir de La Madrague"><figcaption class="caption"><span class="script">Au zinc</span></figcaption></figure>
 <figure class="frame "><img loading="lazy" src="12-on-fete-ca.webp" style="--y:35%" alt="Éclats de rire et toques au comptoir"><figcaption class="caption"><span class="script">On fête ça !</span></figcaption></figure>
+<figure class="frame wide"><img loading="lazy" src="karim.webp?v=comptoir2" style="--y:29%" alt="Karim et une amie devant le bar, le temps d’une photo"><figcaption class="caption"><span class="script">Avec Karim</span></figcaption></figure>
 <figure class="frame wide"><img loading="lazy" src="10-soir-de-match.webp" style="--y:20%" alt="Quatre supporters au comptoir, les joues bleu, blanc, rouge"><figcaption class="caption"><span class="script">Allez les Bleus !</span></figcaption></figure>
 <figure class="frame wide"><img loading="lazy" src="11-chapeaux-au-bar.webp" style="--y:46%" alt="Photo de groupe en noir et blanc, tous en chapeau autour du bar"><figcaption class="caption"><span class="script">Tous en chapeau</span></figcaption></figure>
 
@@ -567,6 +571,7 @@ const quotes=['Ici, tout le monde est le bienvenu !','On a gagné deux Coupes du
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 (()=>{
 const data=[
+  ["karim-et-faziah.webp","Karim et Faziah tout sourire au comptoir, près de la machine à café",1152,1536],
   ["bise-en-terrasse.webp","Une bise en terrasse, un homme rit aux éclats",1420,1065],
   ["11-chapeaux-au-bar.webp","Photo de groupe en noir et blanc, tous en chapeau autour du bar",1420,1035],
   ["faziah-aux-fleurs.webp","Faziah souriante, une guirlande de fleurs orange autour du cou",918,1300],
@@ -575,6 +580,7 @@ const data=[
   ["06-au-comptoir.webp","Faziah avec Gérard au comptoir, sous le portrait de Bardot",1320,990],
   ["deux-sourires.webp","Deux sourires à table, près de la fenêtre",1420,1202],
   ["05-les-amis.webp","Cinq amis réunis devant l’affiche de La Madrague",1080,1350],
+  ["karim.webp?v=comptoir2","Karim et une amie devant le bar, le temps d’une photo",1536,1152],
   ["au-zinc.webp","Des habitués lèvent leur verre au comptoir de La Madrague",1480,1110],
   ["10-soir-de-match.webp","Quatre supporters au comptoir, les joues bleu, blanc, rouge",1420,1065],
   ["devant-le-match.webp","Trois clients en uniforme regardent le match au bar",1420,1003],
@@ -645,12 +651,13 @@ for(const [,src,alt,w,h] of data){
 const view=rouleau(book.querySelector('.gallery'));
 for(let j=0;j<2;j++)data.forEach(([small,big,alt,w,h],i)=>{
  const btn=document.createElement('button'),pic=new Image(w,h);
+ if(i%2===1)btn.classList.add("incline");
  pic.style.aspectRatio=w+'/'+h;
  pic.alt=alt;pic.loading='lazy';pic.src=small;btn.append(pic);
  btn.setAttribute('aria-label','Agrandir la photo '+(i+1)+' sur '+count+' · '+alt);
  if(j){btn.tabIndex=-1;btn.setAttribute('aria-hidden','true')}
  if(big===special){
-  btn.className='souvenir';const note=document.createElement('span');
+  btn.classList.add('souvenir');const note=document.createElement('span');
   note.className='script gerard-note';note.textContent=legend;btn.append(note);
  }
  btn.onclick=()=>{view(i);book.showModal()};rail.append(btn);
