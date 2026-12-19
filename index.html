@@ -3,6 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>
+// Arrivée sur l’accueil, y compris via les anciens liens vers une rubrique.
+// Les ancres du menu et les retours dans l’historique restent utilisables.
+if(performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){
+ if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);
+ if('scrollRestoration' in history)history.scrollRestoration='manual';
+ let interaction=false;
+ const touched=()=>{interaction=true};
+ const events=['pointerdown','touchstart','keydown','wheel'];
+ for(const ev of events)window.addEventListener(ev,touched,{passive:true,once:true});
+ window.addEventListener('pageshow',event=>{
+  for(const ev of events)window.removeEventListener(ev,touched);
+  if(!interaction&&!location.hash&&!event.persisted)window.scrollTo({top:0,behavior:'instant'});
+  requestAnimationFrame(()=>{if('scrollRestoration' in history)history.scrollRestoration='auto'});
+ },{once:true});
+}
+</script>
 <title>La Madrague · Bistrot de quartier à Paris 15ᵉ</title>
 <meta name="theme-color" content="#fff9ee">
 <meta name="robots" content="noindex,nofollow">
@@ -115,7 +132,6 @@ address b{font-weight:bold}
 
 .house .script{font-size:clamp(1.65rem,2.2vw,2.65rem)}
 .words{padding:60px 20px 70px;text-align:center}
-.words blockquote{margin:20px auto 26px;max-width:26ch;font-size:clamp(2.15rem,4.1vw,4.2rem);line-height:1.08;transform:rotate(-2deg)}
 .simple{font-weight:bold;color:var(--red);text-decoration:underline;text-underline-offset:5px;padding:8px}
 footer{padding:42px var(--edge);background:var(--paper);text-align:center;display:flex;justify-content:space-between;align-items:center;gap:24px}
 footer .brand{font-size:1.65rem}
@@ -207,14 +223,12 @@ header,header .together{gap:2px}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::after{transition:none!important}}
 
-#comptoir{padding:clamp(34px,4vw,58px) 0 30px}
-#comptoir blockquote{display:grid;place-items:center;max-width:min(91%,28ch);font-size:clamp(1.8rem,5vw,3.55rem);margin:12px auto;color:var(--deep);text-wrap:balance}
-.saying{grid-area:1/1;visibility:hidden;line-height:1.08}
-.saying.on{visibility:visible}
-.saying b{display:inline-block;font:inherit;white-space:nowrap}
-.on b span{display:inline-block;animation:ink .48s cubic-bezier(.15,.74,.3,1.18) calc(var(--i)*23ms) both}
-@keyframes ink{from{opacity:0;transform:translateY(.29em) rotate(4deg)}to{opacity:1;transform:none}}
-.saying.fade{transition:opacity .38s,transform .38s;opacity:0;transform:translateY(-.22em)}
+/* Le cadre garde la hauteur de la citation la plus longue. */
+#comptoir{min-width:0;padding:10px 0}
+.citations{display:flex;position:relative;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;overflow-anchor:none;width:100%;margin:12px auto;color:var(--deep);font-size:clamp(1.65rem,3.15vw,3.4rem);line-height:1.1}
+.citations::-webkit-scrollbar{display:none}
+.citations blockquote{margin:0;box-sizing:border-box;flex:0 0 100%;min-width:0;display:grid;place-items:center;padding:12px 8%;text-align:center;text-wrap:balance}
+.citations span{display:block;max-width:25ch;transform:rotate(-2deg)}
 #album{padding-top:27px}
 .avance{display:flex;justify-content:center;align-items:center;gap:14px;color:var(--red)}
 .avance button{min-height:44px;min-width:44px;display:grid;place-items:center}
@@ -225,21 +239,18 @@ header,header .together{gap:2px}
 #loupe .close:hover{background:#ffffff20}
 #loupe img{width:100%;height:100%;object-fit:contain;touch-action:pan-y pinch-zoom}
 #loupe .avance{color:white;padding:8px;gap:26px;font-variant-numeric:tabular-nums}
-@media(prefers-reduced-motion:reduce){.on b span{animation:none}}
 
 .album-title{font-size:clamp(1.7rem,3.2vw,3.3rem);margin:0 auto 15px;line-height:1.13;padding:0 16px;text-wrap:balance;color:var(--deep)}
 .soirees{display:grid;grid-template-columns:1.04fr 1fr;align-items:center;gap:4%;padding:clamp(32px,4vw,70px) var(--edge) 4px;max-width:1720px;margin:auto}
 .soirees .eyebrow{font-family:DM,sans-serif}
 #film{width:100%;max-width:790px;margin:auto}
 #film video{border-radius:8px;aspect-ratio:848/480;object-fit:contain;max-height:none;box-shadow:0 6px 18px #30130024}
-#comptoir{padding:10px 0}
-#comptoir blockquote{font-size:clamp(1.65rem,3.15vw,3.4rem);max-width:25ch}
 #album{padding-bottom:30px}
 #navigation{max-height:calc(100dvh - var(--head));overflow:auto}
 @media(max-width:740px){
  .soirees{display:block;padding:32px 16px 0}
  #comptoir{padding-top:36px}
- #comptoir blockquote{font-size:clamp(1.65rem,7.3vw,2.4rem)}
+ .citations{font-size:clamp(1.65rem,7.3vw,2.4rem)}
 }
 /* Bouton de la carte et prix du midi */
 .lead-actions{display:flex;align-items:center;justify-content:center;gap:clamp(13px,1.35vw,25px)}
@@ -433,10 +444,21 @@ header,header .together{gap:2px}
 <h2 class="eyebrow" id="titre-film">Nos soirées</h2>
 <video playsinline controls preload="metadata" poster="03-soiree-karaoke.webp" src="soirees.mp4?v=son1" aria-label="Match et karaoké à La Madrague, 12 secondes avec le son de la salle"></video>
 </section>
-<section id="comptoir" class="words">
-<h2 class="eyebrow" style="font-family:DM">Les mots du comptoir</h2>
-<blockquote class="script">« Ici, tout le monde est le bienvenu ! »</blockquote>
-<div class="avance"><button class="simple" id="encore">Une autre !</button><button class="rond" id="repos" aria-label="Mettre les citations en pause"><svg class="ico"><use href="#pause"/></svg></button></div>
+<section id="comptoir" class="words" aria-labelledby="titre-citations">
+<h2 class="eyebrow" id="titre-citations">Les mots du comptoir</h2>
+<div class="citations script" id="citations" role="group" aria-label="Citations du bistrot">
+<blockquote><span>« Ici, tout le monde est le bienvenu ! »</span></blockquote>
+<blockquote><span>« On a gagné deux Coupes du monde ici. Et on n’a pas bougé du comptoir. »</span></blockquote>
+<blockquote><span>« Ici, le calva est servi en silo. »</span></blockquote>
+<blockquote><span>« Ici, les stars sont reçues comme tout le monde. Avec amour. »</span></blockquote>
+<blockquote><span>« Le vendredi, c’est couscous. Pour ceux qui ont raté le jeudi. Et ceux qui étaient là. »</span></blockquote>
+<blockquote><span>« Ici, on déglace, on émince, on épluche… Bref, on cuisine ! »</span></blockquote>
+</div>
+<div class="avance">
+<button class="prev" id="precedente" aria-controls="citations" aria-label="Citation précédente"><svg class="ico"><use href="#prev"/></svg></button>
+<button class="rond pause" id="repos" aria-controls="citations" aria-label="Mettre les citations en pause"><svg class="ico"><use href="#pause"/></svg></button>
+<button class="next" id="encore" aria-controls="citations" aria-label="Citation suivante"><svg class="ico"><use href="#next"/></svg></button>
+</div>
 </section>
 </div>
 <section id="album" class="words" aria-labelledby="titre-album">
@@ -529,7 +551,6 @@ all('dialog').forEach(box=>{
  box.onclick=e=>{if(e.target===box){const r=box.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)box.close()}}
 });
 if(/iPhone|iPad|Macintosh/.test(navigator.userAgent))all('.directions').forEach(a=>a.href='https://maps.apple.com/?daddr=155+bis+rue+de+la+Convention+75015+Paris');
-const quotes=['Ici, tout le monde est le bienvenu !','On a gagné deux Coupes du monde ici. Et on n’a pas bougé du comptoir.','Ici, le calva est servi en silo.','Ici, les stars sont reçues comme tout le monde. Avec amour.','Le vendredi, c’est couscous. Pour ceux qui ont raté le jeudi. Et ceux qui étaient là.','Ici, on déglace, on émince, on épluche… Bref, on cuisine !'];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 (()=>{
 const data=[
@@ -567,40 +588,11 @@ const data=[
   ["tous-les-chemins.webp","Tous les chemins mènent à La Madrague",864,1536],
   ["02-les-salades.webp","Deux grandes salades garnies de jambon, d’œuf et de fromage",1065,1420]
 ];
-const book=$('#loupe'),words=$('blockquote'),rest=$('#repos');
-let q=0,staticQ=reduced.matches,reading=false,started=false,timer,fadeTimer;
+const book=$('#loupe');
 function label(btn,stop,name){
  btn.setAttribute('aria-label',(stop?'Relancer les ':'Mettre les ')+name+(stop?'':' en pause'));
  btn.querySelector('use').setAttribute('href',stop?'#play':'#pause');
 }
-words.replaceChildren();
-const sayings=quotes.map(t=>{
- const line=document.createElement('span');line.className='saying';line.setAttribute('aria-hidden','true');
- let i=0;
- ('« '+t.replaceAll(' !',' !')+' »').split(' ').forEach((w,k)=>{
-  if(k)line.append(' ');
-  const box=document.createElement('b');
-  for(const a of w){const s=document.createElement('span');s.textContent=a;s.style.setProperty('--i',i++);box.append(s)}
-  line.append(box);
- });
- words.append(line);return line;
-});
-function showQuote(){
- sayings.forEach((s,i)=>{s.className='saying'+(i===q?' on':'');s.setAttribute('aria-hidden',i!==q)});
-}
-function plan(){
- clearTimeout(timer);clearTimeout(fadeTimer);sayings[q].classList.remove('fade');
- label(rest,staticQ,'citations');
- if(!staticQ&&reading&&!document.hidden&&!$('dialog[open]'))timer=setTimeout(nextQuote,4600+quotes[q].length*51);
-}
-function nextQuote(){
- clearTimeout(timer);clearTimeout(fadeTimer);
- const change=()=>{q=(q+1)%quotes.length;showQuote();plan()};
- if(reduced.matches)return change();
- sayings[q].classList.add('fade');fadeTimer=setTimeout(change,390);
-}
-$('#encore').onclick=nextQuote;
-rest.onclick=()=>{staticQ=!staticQ;plan()};
 const special='06-au-comptoir.webp', legend='avec Gérard 🎬❤️';
 const album=$('#album .ruban'), wall=$('#loupe .planches'), credit=$('#loupe .bardot-credit');
 for(const [src,alt,w,h] of data){
@@ -616,24 +608,39 @@ for(const [src,alt,w,h] of data){
  album.append(button);
 }
 
-// Les rubans et la loupe partagent le même défilement, à vitesse constante.
+// Même défilement pour les photos, les citations et la loupe.
 function defilement(container,track,zoom=false){
  const pause=container.querySelector('.avance .pause,#stopphotos');
  const left=container.querySelector('.avance .prev,#arriere,#moins');
  const right=container.querySelector('.avance .next,#avant,#plus');
  const modal=container.closest('dialog');
+ const prose=track.classList.contains('citations');
+ const readingTimes=prose?[...track.children].map(c=>3100+38*c.textContent.length):[];
+ let settleTimer;
  let stopped=reduced.matches,shown=false,hold=false,last=0,raf=0,delta=0,until=0;
  let n=0,period=0,points=[],active=-1;
  const mod=(a,b)=>((a%b)+b)%b;
  function refresh(){
   cancelAnimationFrame(raf);raf=0;last=0;
-  label(pause,stopped,'photos');
+  label(pause,stopped,prose?'citations':'photos');
   const unobstructed=modal?modal.open&&(zoom||!book.open):!$('dialog[open]');
   if(shown&&unobstructed&&!document.hidden&&!stopped)raf=requestAnimationFrame(tick);
  }
+ // Un mouvement doux au centre, plus rapide entre deux phrases.
+ function quoteSpeed(){
+  const width=period/n,position=track.scrollLeft/width,i=Math.round(position);
+  const a=Math.min(1,Math.max(0,(Math.abs(position-i)-.054)/.11));
+  return width*(.11/readingTimes[mod(i,n)]+.00088*a*a*(3-2*a));
+ }
+ function centerQuote(){
+  clearTimeout(settleTimer);
+  if(!period||hold)return;
+  track.scrollTo({left:points[nearest(track.scrollLeft)],behavior:reduced.matches?'instant':'smooth'});
+  delta=0;
+ }
  function tick(time){
   if(last&&!hold&&time>=until&&period&&(zoom||!track.querySelector(':focus-visible'))){
-   delta+=Math.min(time-last,90)*.034;
+   delta+=Math.min(time-last,90)*(prose?quoteSpeed():.034);
    if(delta>=1){
     let x=track.scrollLeft+Math.floor(delta);delta%=1;
     if(x>=period*(zoom?2:1))x-=period;
@@ -665,12 +672,15 @@ function defilement(container,track,zoom=false){
  function measure(){
   if(!track.clientWidth||!n)return;
   const frames=[...track.children],origin=frames[0].offsetLeft;
+  const before=period;
   period=frames[n].offsetLeft-origin;
+  if(prose&&before&&before!==period)track.scrollLeft*=period/before;
   points=frames.map(item=>zoom?item.offsetLeft+(item.offsetWidth-track.clientWidth)/2:item.offsetLeft-origin);
   if(zoom&&active>=0)track.scrollLeft=points[n+active%n];
  }
  function jump(direction){
   if(!period)return;
+  if(prose)clearTimeout(settleTimer);
   const x=track.scrollLeft,now=nearest(x);
   let target=now+direction;
   until=performance.now()+3400;
@@ -716,7 +726,11 @@ function defilement(container,track,zoom=false){
    indicate();refresh();
   }
  }
- pause.onclick=()=>{stopped=!stopped;until=0;refresh()};
+ pause.onclick=()=>{
+  stopped=!stopped;until=0;
+  if(prose&&stopped)centerQuote();
+  refresh();
+ };
  left.onclick=()=>jump(-1);right.onclick=()=>jump(1);
  container.addEventListener('keydown',e=>{
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();jump(e.key==='ArrowRight'?1:-1)}
@@ -724,15 +738,16 @@ function defilement(container,track,zoom=false){
  track.addEventListener('touchstart',()=>hold=true,{passive:true});
  for(const event of ['touchend','touchcancel','wheel'])track.addEventListener(event,()=>{
   hold=false;until=performance.now()+3200;
+  if(prose){clearTimeout(settleTimer);settleTimer=setTimeout(centerQuote,260)}
  },{passive:true});
  if(zoom)track.addEventListener('scroll',indicate,{passive:true});
  new ResizeObserver(measure).observe(track);
  new IntersectionObserver(([entry])=>{shown=entry.isIntersecting;if(shown)measure();refresh()}).observe(track);
- reduced.addEventListener('change',()=>{stopped=reduced.matches;refresh()});
+ reduced.addEventListener('change',()=>{stopped=reduced.matches;if(prose&&stopped)centerQuote();refresh()});
  if(!zoom)populate();
  return {refresh,populate};
 }
-const enlarged=defilement(book,wall,true),controllers=[enlarged];
+const enlarged=defilement(book,wall,true),controllers=[enlarged,defilement($('#comptoir'),$('.citations'))];
 function openPhoto(items,i){
  wall.replaceChildren();
  for(const button of items){
@@ -764,14 +779,12 @@ for(const track of all('.ruban')){
  controllers.push(defilement(track.parentElement,track));
 }
 function sync(){
- plan();controllers.forEach(c=>c.refresh());
+ controllers.forEach(c=>c.refresh());
  if($('dialog[open]'))$('video').pause();
 }
 const monitor=new MutationObserver(sync);
 all('dialog').forEach(d=>monitor.observe(d,{attributes:true,attributeFilter:['open']}));
 document.addEventListener('visibilitychange',sync);
-reduced.addEventListener('change',()=>{staticQ=reduced.matches;sync()});
-new IntersectionObserver(([e])=>{reading=e.isIntersecting;if(reading&&!started){started=true;showQuote()}plan()}).observe(words);
 sync();
 
 })();
