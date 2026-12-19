@@ -49,7 +49,7 @@ h1{font-size:clamp(2.5rem,4.85vw,5.55rem);letter-spacing:-.055em;padding-right:.
 .action:hover{background:var(--deep);transform:translateY(-2px)}
 .lead .action{min-width:192px}
 .gallery{position:relative;overflow:hidden;background:#503428;isolation:isolate;touch-action:pan-y pinch-zoom;color:white}
-.strip{display:flex;inset:0;position:absolute;transition:transform 1.25s cubic-bezier(.45,.02,.23,1)}
+.strip{inset:0;position:absolute}
 .strip figure{height:100%;flex:0 0 100%;min-width:0;position:relative}
 .strip img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% var(--y,50%);pointer-events:none}
 .strip figure:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent 8%,#210c0055 62%,#180900af)}
@@ -154,7 +154,7 @@ details{border-block:1px solid #a1202344;padding:12px 0}
 summary{cursor:pointer;font-weight:bold;color:var(--red)}
 details img{max-width:100%;display:block;margin:12px auto 0}
 .note{font-size:.92rem;margin:16px auto}
-#film,#plan{width:min(92vw,900px)}
+#plan{width:min(92vw,900px)}
 video{width:100%;max-height:69dvh;background:#160d06;display:block}
 #plan iframe{display:block;width:100%;height:60dvh;border:0}
 .dfoot{padding:15px;text-align:center}.dfoot .simple{margin-left:8px}
@@ -253,7 +253,7 @@ header,header .together{gap:2px}
 .ruban{display:flex;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;padding:14px 0 19px;--h:clamp(164px,45vw,282px)}
 .ruban::-webkit-scrollbar{display:none}
 .ruban button{flex:none;padding:6px 6px 14px;margin:0 7px;background:white;box-shadow:0 3px 8px #3a160023;transform:rotate(-1.6deg);transition:transform .28s}
-.ruban button:nth-child(even){transform:rotate(1.4deg)}
+.ruban button:nth-child(2n):nth-child(-n+27),.ruban button:nth-child(2n+29){transform:rotate(1.4deg)}
 .ruban img{display:block;height:var(--h);width:auto}
 @media(hover:hover){.ruban button:hover{transform:translateY(-5px)}}
 .avance{display:flex;justify-content:center;align-items:center;gap:14px;color:var(--red)}
@@ -269,10 +269,7 @@ header,header .together{gap:2px}
 
 /* Le cadrage laisse le nom du bistrot et les personnes dans le champ. */
 .hero .gallery:has(.front:not([inert])) .seal{visibility:hidden}
-.assiettes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:22px auto 16px}
-.assiettes img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
-.assiettes img+img{object-position:50% 80%}
-.assiettes .partage{grid-column:1/-1;aspect-ratio:16/9;object-position:50% 47%}
+.assiettes{margin:22px auto 16px}
 #album{padding-top:35px}
 .album-title{font-size:clamp(1.7rem,3.2vw,3.3rem);margin:0 auto 15px;line-height:1.13;padding:0 16px;text-wrap:balance;color:var(--deep)}
 #album .ruban button{line-height:0}
@@ -297,6 +294,48 @@ header,header .together{gap:2px}
 .hero .local-photo:after{background:linear-gradient(transparent 65%,#200900a1)}
 @media(max-width:1050px) and (min-width:741px){.hero .local-photo .bardot-title{bottom:4.7rem}}
 @media(max-width:740px){.hero .local-photo .bardot-title{bottom:1.3rem;left:1rem}}
+/* Le texte reste lisible pendant le passage d’une photo à la suivante. */
+.strip figure{position:absolute;inset:0;transform:translateX(210%);overflow:hidden}
+.strip figure:first-child:not([inert]){transform:none}
+.caption[hidden]{display:none}
+.caption{pointer-events:none}
+.controls{z-index:2}
+.controls button{background:#24130b70}
+.controls .pause{background:#24130b55}
+.house .strip .gerard img{object-fit:cover;object-position:50% 25%}
+.gerard-note{font-family:Caveat,"Apple Color Emoji","Segoe UI Emoji",cursive;white-space:nowrap}
+.assiettes{display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:6px;max-height:430px}
+.assiettes .strip img{aspect-ratio:auto;object-position:50% var(--y,50%)}
+.assiettes .caption{left:16px;bottom:18px;max-width:calc(100% - 155px)}
+.assiettes .caption .script{font-size:clamp(1.25rem,5.3vw,2rem)}
+.assiettes .controls{left:auto;right:10px;bottom:12px;gap:4px}
+.assiettes .controls button{width:37px;height:37px}
+#loupe .agrandie{width:100%;height:100%;min-height:0;background:#211712}
+#loupe .strip figure:after{content:none}
+#loupe .avance{gap:20px}
+#loupe .pause{border:1px solid #fff9;border-radius:50%}
+#loupe .caption{left:50%;transform:translateX(-50%);bottom:10px;max-width:none;padding:6px 15px 9px;border-radius:6px;background:#1a110bb8}
+#loupe .caption .script{font-size:clamp(1.45rem,3vw,2rem)}
+#album .ruban .souvenir{position:relative}
+#album .ruban .souvenir span{position:absolute;bottom:14px;left:6px;right:6px;padding:24px 12px 9px;color:white;font-size:clamp(1.3rem,2vw,1.8rem);text-align:left;background:linear-gradient(transparent,#190d03b8)}
+.soirees{display:grid;grid-template-columns:1.04fr 1fr;align-items:center;gap:4%;padding:clamp(32px,4vw,70px) var(--edge) 4px;max-width:1720px;margin:auto}
+.soirees .eyebrow{font-family:DM,sans-serif}
+#film{width:100%;max-width:790px;margin:auto}
+#film video{border-radius:8px;aspect-ratio:848/480;object-fit:contain;max-height:none;box-shadow:0 6px 18px #30130024}
+#comptoir{padding:10px 0}
+#comptoir blockquote{font-size:clamp(1.65rem,3.15vw,3.4rem);max-width:25ch}
+#album{padding-bottom:30px}
+#navigation{max-height:calc(100dvh - var(--head));overflow:auto}
+@media(max-width:740px){
+ .soirees{display:block;padding:32px 16px 0}
+ #comptoir{padding-top:36px}
+ #comptoir blockquote{font-size:clamp(1.65rem,7.3vw,2.4rem)}
+ .house .caption .gerard-note{font-size:clamp(1.13rem,6.3vw,1.8rem)}
+}
+@media(max-width:360px){
+ .assiettes .caption{bottom:59px;max-width:90%}
+}
+
 </style>
 </head>
 <body id="accueil">
@@ -323,8 +362,9 @@ header,header .together{gap:2px}
 <button data-show="carte">La carte</button>
 <a href="#acces">Nous trouver</a>
 <a href="#bistrot">Chez Karim et Faziah</a>
-<a href="#album">L’album de La Madrague</a>
+<a href="#film">Nos soirées</a>
 <a href="#comptoir">Les mots du comptoir</a>
+<a href="#album">L’album de La Madrague</a>
 <a href="tel:+33148288786">Réserver par téléphone</a>
 </nav>
 </header>
@@ -343,7 +383,7 @@ header,header .together{gap:2px}
 <svg viewBox="0 0 150 12" aria-hidden="true"><path d="M2 9Q65 -2 148 5Q64 4 16 11" fill="currentColor"/></svg></p>
 <button class="action" data-show="carte"><svg class="ico"><use href="#menu"/></svg>Voir la carte</button>
 </div>
-<div class="gallery" role="region" aria-label="Brigitte Bardot, la terrasse et nos assiettes" aria-roledescription="diaporama">
+<div class="gallery" role="region" aria-label="Brigitte Bardot, la terrasse et nos assiettes" aria-roledescription="rouleau de photos">
 <div class="strip">
 <figure class="frame front"><img fetchpriority="high" src="01-la-madrague.webp" style="--y:1%" alt="La devanture de La Madrague et ses tables au soleil rue de la Convention"><figcaption class="caption"><span class="script">Rue de la Convention</span></figcaption></figure>
 <figure class="frame "><img loading="lazy" src="08-salade-au-melon.webp" style="--y:52%" alt="Salade de melon, pastèque, concombre et tomates cerises"><figcaption class="caption"><span class="script">Melon et pastèque</span></figcaption></figure>
@@ -411,35 +451,42 @@ header,header .together{gap:2px}
 <figure><div class="portrait"><img loading="lazy" src="faziah.webp" alt="Faziah, souriante au comptoir"></div><figcaption class="script">Faziah</figcaption></figure>
 </div>
 <p>Le mardi, c’est tête de veau, sauce gribiche. Le jeudi et le vendredi, place au couscous. Les soirs de match, on donne de la voix. Au karaoké aussi.</p>
-<button class="action" data-show="film"><svg class="ico"><use href="#play"/></svg>Nos soirées · 12 s</button>
+<a class="action" href="#film"><svg class="ico"><use href="#play"/></svg>Nos soirées · 12 s</a>
 </div>
-<div class="gallery" role="region" aria-label="La vie du bistrot" aria-roledescription="diaporama">
+<div class="gallery" role="region" aria-label="La vie du bistrot" aria-roledescription="rouleau de photos">
 <div class="strip">
+<figure class="frame wide gerard"><img loading="lazy" src="06-au-comptoir.webp" style="--y:25%" alt="Faziah avec Gérard au comptoir, sous le portrait de Bardot"><figcaption class="caption"><span class="script gerard-note">avec Gérard 🎬❤️</span></figcaption></figure>
 <figure class="frame "><img loading="lazy" src="03-soiree-karaoke.webp" style="--y:50%" alt="Au karaoké, la salle se rassemble autour du micro"><figcaption class="caption"><span class="script">Soir de karaoké</span></figcaption></figure>
 <figure class="frame wide"><img loading="lazy" src="au-zinc.webp" style="--y:47%" alt="Des habitués lèvent leur verre au comptoir de La Madrague"><figcaption class="caption"><span class="script">Au zinc</span></figcaption></figure>
 <figure class="frame "><img loading="lazy" src="12-on-fete-ca.webp" style="--y:35%" alt="Éclats de rire et toques au comptoir"><figcaption class="caption"><span class="script">On fête ça !</span></figcaption></figure>
 <figure class="frame wide"><img loading="lazy" src="10-soir-de-match.webp" style="--y:20%" alt="Quatre supporters au comptoir, les joues bleu, blanc, rouge"><figcaption class="caption"><span class="script">Allez les Bleus !</span></figcaption></figure>
-<figure class="frame wide"><img loading="lazy" src="cafe.webp" style="--y:20%" alt="Des amis autour d’un café devant la cheminée à l’écran"><figcaption class="caption"><span class="script">Un petit café ?</span></figcaption></figure>
 <figure class="frame wide"><img loading="lazy" src="11-chapeaux-au-bar.webp" style="--y:46%" alt="Photo de groupe en noir et blanc, tous en chapeau autour du bar"><figcaption class="caption"><span class="script">Tous en chapeau</span></figcaption></figure>
 
 </div></div>
 </section>
 <div class="gingham"></div>
+<div class="soirees">
+<section id="film" aria-labelledby="titre-film">
+<h2 class="eyebrow" id="titre-film">Nos soirées</h2>
+<video playsinline controls preload="metadata" poster="03-soiree-karaoke.webp" src="soirees.mp4?v=son1" aria-label="Match et karaoké à La Madrague, 12 secondes avec le son de la salle"></video>
+</section>
 <section id="comptoir" class="words">
 <h2 class="eyebrow" style="font-family:DM">Les mots du comptoir</h2>
 <blockquote class="script">« Ici, tout le monde est le bienvenu ! »</blockquote>
 <div class="avance"><button class="simple" id="encore">Une autre !</button><button class="rond" id="repos" aria-label="Mettre les citations en pause"><svg class="ico"><use href="#pause"/></svg></button></div>
-<div id="album">
-<h2 class="album-title">Les copains de La Madrague</h2>
+</section>
+</div>
+<section id="album" class="words" aria-labelledby="titre-album">
+<h2 class="album-title" id="titre-album">Les copains de La Madrague</h2>
 <div class="ruban" role="group" aria-label="Photos de la maison"></div>
 <div class="avance">
 <button id="arriere" aria-label="Photo précédente"><svg class="ico"><use href="#prev"/></svg></button>
 <button class="rond" id="stopphotos" aria-label="Mettre les photos en pause"><svg class="ico"><use href="#pause"/></svg></button>
 <button id="avant" aria-label="Photo suivante"><svg class="ico"><use href="#next"/></svg></button>
-</div></div></section>
+</div></section>
 <dialog id="loupe" aria-label="Album de La Madrague">
 <button class="close" aria-label="Fermer la photo" autofocus><svg class="ico"><use href="#cross"/></svg></button>
-<img id="grand-format" alt="">
+<div class="gallery agrandie" role="region" aria-label="Photos en grand format"><div class="strip"></div></div>
 <div class="avance"><button id="moins" aria-label="Photo précédente"><svg class="ico"><use href="#prev"/></svg></button><span id="numero" aria-live="polite"></span><button id="plus" aria-label="Photo suivante"><svg class="ico"><use href="#next"/></svg></button></div>
 </dialog>
 </main>
@@ -472,16 +519,16 @@ header,header .together{gap:2px}
 <p>Moelleux aux pommes · Tarte de saison</p>
 </div>
 
-<div class="assiettes"><img loading="lazy" src="08-salade-au-melon.webp" alt="Salade de melon, pastèque, concombre et tomates cerises"><img loading="lazy" src="02-les-salades.webp" alt="Deux grandes salades garnies de jambon, d’œuf et de fromage"><img class="partage" loading="lazy" src="couscous-a-partager.webp" alt="Le couscous à partager avec la semoule et le bouillon de légumes"></div>
+<div class="gallery assiettes" role="region" aria-label="Nos assiettes" aria-roledescription="rouleau de photos"><div class="strip">
+<figure class="frame "><img loading="lazy" src="08-salade-au-melon.webp" style="--y:52%" alt="Salade de melon, pastèque, concombre et tomates cerises"><figcaption class="caption"><span class="script">Melon et pastèque</span></figcaption></figure>
+<figure class="frame "><img loading="lazy" src="couscous-a-partager.webp" style="--y:46%" alt="Le couscous à partager avec la semoule et le bouillon de légumes"><figcaption class="caption"><span class="script">Le couscous maison</span></figcaption></figure>
+<figure class="frame "><img loading="lazy" src="02-les-salades.webp" style="--y:92%" alt="Deux grandes salades garnies de jambon, d’œuf et de fromage"><figcaption class="caption"><span class="script">Les grandes salades</span></figcaption></figure>
+</div></div>
 <details><summary>Voir un exemple d’ardoise du midi</summary>
 <img loading="lazy" src="ardoise.webp" alt="Exemple d’ardoise du midi à 18 € avec croustillant d’agneau et filet de colin"></details>
 <p class="note">Pour connaître le menu du jour ou réserver</p>
 <a class="action" href="tel:+33148288786"><svg class="ico"><use href="#tel"/></svg>01 48 28 87 86</a>
 </div></dialog>
-<dialog id="film" aria-labelledby="titre-film">
-<div class="dhead"><h2 id="titre-film">Match et karaoké</h2><button class="close" aria-label="Fermer la vidéo" autofocus><svg class="ico"><use href="#cross"/></svg></button></div>
-<video playsinline muted controls preload="none" poster="03-soiree-karaoke.webp" src="soirees.mp4" aria-label="Extrait sans son de la salle un soir de match puis du karaoké"></video>
-</dialog>
 <dialog id="plan" aria-labelledby="titre-plan">
 <div class="dhead"><h2 id="titre-plan">La Madrague</h2><button class="close" aria-label="Fermer le plan" autofocus><svg class="ico"><use href="#cross"/></svg></button></div>
 <div class="dfoot">155 bis rue de la Convention, 75015 Paris</div>
@@ -497,6 +544,11 @@ function menu(open){
  toggle.querySelector('use').setAttribute('href',open?'#cross':'#nav');
 }
 toggle.onclick=()=>menu(nav.hidden);
+$('.house a[href="#film"]').addEventListener('click',e=>{
+ if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ const player=$('#film video');
+ player.play().catch(()=>player.focus({preventScroll:true}));
+});
 document.addEventListener('click',e=>{if(!toggle.contains(e.target))menu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!nav.hidden){menu(false);toggle.focus()}});
 document.addEventListener('focusin',e=>{if(!nav.hidden&&!e.target.closest('header'))menu(false)});
@@ -504,14 +556,12 @@ all('[data-show]').forEach(btn=>btn.onclick=()=>{
  const box=document.getElementById(btn.dataset.show);
  if(nav.contains(btn)){menu(false);toggle.focus()}
  box.showModal();box.scrollTop=0;
- if(box.id==='film')$('video').play().catch(()=>{});
  if(box.id==='plan'){const frame=$('#plan iframe');if(!frame.hasAttribute('src')) frame.src=frame.dataset.url}
 });
 all('dialog').forEach(box=>{
  box.querySelector('.close').onclick=()=>box.close();
  box.onclick=e=>{if(e.target===box){const r=box.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)box.close()}}
 });
-$('#film').onclose=()=>{const v=$('video');v.pause();v.currentTime=0};
 if(/iPhone|iPad|Macintosh/.test(navigator.userAgent))all('.directions').forEach(a=>a.href='https://maps.apple.com/?daddr=155+bis+rue+de+la+Convention+75015+Paris');
 const quotes=['Ici, tout le monde est le bienvenu !','On a gagné deux Coupes du monde ici. Et on n’a pas bougé du comptoir.','Ici, le calva est servi en silo.','Ici, les stars sont reçues comme tout le monde. Avec amour.','Le vendredi, c’est couscous. Pour ceux qui ont raté le jeudi. Et ceux qui étaient là.','Ici, on déglace, on émince, on épluche… Bref, on cuisine !'];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -522,7 +572,7 @@ const data=[
   ["faziah-aux-fleurs.webp","Faziah souriante, une guirlande de fleurs orange autour du cou",918,1300],
   ["12-on-fete-ca.webp","Éclats de rire et toques au comptoir",1152,1344],
   ["rire-au-comptoir.webp","Un homme en casquette rit devant la machine à café",1065,1420],
-  ["06-au-comptoir.webp","Deux sourires sous le portrait de Bardot",1320,990],
+  ["06-au-comptoir.webp","Faziah avec Gérard au comptoir, sous le portrait de Bardot",1320,990],
   ["deux-sourires.webp","Deux sourires à table, près de la fenêtre",1420,1202],
   ["05-les-amis.webp","Cinq amis réunis devant l’affiche de La Madrague",1080,1350],
   ["au-zinc.webp","Des habitués lèvent leur verre au comptoir de La Madrague",1480,1110],
@@ -535,7 +585,6 @@ const data=[
   ["13-a-trois.webp","À trois derrière les verres de rosé",1120,1256],
   ["a-table.webp","Un homme à lunettes raconte une histoire à table",1076,1420],
   ["09-devant-laffiche.webp","Trois amis sous l’affiche de La Madrague",1100,1240],
-  ["cafe.webp","Des amis autour d’un café devant la cheminée à l’écran",1480,1110],
   ["03-soiree-karaoke.webp","Au karaoké, la salle se rassemble autour du micro",1420,799],
   ["au-service.webp","Un homme tout sourire avec un plat au comptoir",1176,1420],
   ["04-terrasse-du-soir.webp","Les tables en terrasse à la tombée du jour",1152,1140],
@@ -546,9 +595,9 @@ const data=[
   ["ardoise.webp","Exemple d’ardoise du midi à 18 € avec croustillant d’agneau et filet de colin",1388,1850],
   ["02-les-salades.webp","Deux grandes salades garnies de jambon, d’œuf et de fromage",1065,1420]
 ].map(([src,alt,w,h])=>[src,src,alt,w,h]);
-const book=$('#loupe'), rail=$('.ruban'), frame=$('#grand-format'), words=$('blockquote');
+const book=$('#loupe'), rail=$('.ruban'), words=$('blockquote');
 const count=data.length, pause=$('#stopphotos'), rest=$('#repos');
-let photo=0, q=0, staticQ=reduced.matches, staticP=staticQ, running=false, reading=false, started=false, timer, fadeTimer, last=0, delta=0, raf, hold=false, until=0;
+let q=0, staticQ=reduced.matches, staticP=staticQ, running=false, reading=false, started=false, timer, fadeTimer, last=0, delta=0, raf, hold=false, until=0;
 function label(btn,stop,name){
  btn.setAttribute('aria-label',(stop?'Relancer les ':'Mettre les ')+name+(stop?'':' en pause'));
  btn.querySelector('use').setAttribute('href',stop?'#play':'#pause');
@@ -581,18 +630,30 @@ function nextQuote(){
 }
 $('#encore').onclick=nextQuote;
 rest.onclick=()=>{staticQ=!staticQ;plan()};
-function view(i){
- photo=(i+count)%count;
- const d=data[photo];frame.src=d[1];frame.alt=d[2];$('#numero').textContent=(photo+1)+' / '+count;
- if(!book.open)book.showModal();
+const special='06-au-comptoir.webp', legend='avec Gérard 🎬❤️';
+const large=book.querySelector('.strip');
+for(const [,src,alt,w,h] of data){
+ const photo=document.createElement('figure'),image=new Image(w,h);
+ image.loading='lazy';image.alt=alt;image.src=src;photo.append(image);
+ if(src===special){
+  const caption=document.createElement('figcaption'),title=document.createElement('span');
+  caption.className='caption';title.className='script gerard-note';title.textContent=legend;
+  caption.append(title);photo.append(caption);
+ }
+ large.append(photo);
 }
+const view=rouleau(book.querySelector('.gallery'));
 for(let j=0;j<2;j++)data.forEach(([small,big,alt,w,h],i)=>{
  const btn=document.createElement('button'),pic=new Image(w,h);
  pic.style.aspectRatio=w+'/'+h;
  pic.alt=alt;pic.loading='lazy';pic.src=small;btn.append(pic);
  btn.setAttribute('aria-label','Agrandir la photo '+(i+1)+' sur '+count+' · '+alt);
  if(j){btn.tabIndex=-1;btn.setAttribute('aria-hidden','true')}
- btn.onclick=()=>view(i);rail.append(btn);
+ if(big===special){
+  btn.className='souvenir';const note=document.createElement('span');
+  note.className='script gerard-note';note.textContent=legend;btn.append(note);
+ }
+ btn.onclick=()=>{view(i);book.showModal()};rail.append(btn);
 });
 function loop(now){
  if(last&&!hold&&now>until&&!rail.matches(':focus-visible')&&!rail.querySelector(':focus-visible')){
@@ -618,12 +679,7 @@ function jump(dir){
 $('#arriere').onclick=()=>jump(-1);$('#avant').onclick=()=>jump(1);
 rail.addEventListener('touchstart',()=>hold=true,{passive:true});
 for(const event of ['touchend','touchcancel','wheel'])rail.addEventListener(event,()=>{hold=false;until=performance.now()+3200},{passive:true});
-$('#moins').onclick=()=>view(photo-1);$('#plus').onclick=()=>view(photo+1);
-book.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight'].includes(e.key))view(photo+(e.key==='ArrowRight'?1:-1))});
-let finger;
-frame.addEventListener('touchstart',e=>{finger=e.touches.length===1?e.touches[0]:null},{passive:true});
-frame.addEventListener('touchend',e=>{if(!finger)return;const t=e.changedTouches[0],x=t.clientX-finger.clientX,y=t.clientY-finger.clientY;finger=null;if(Math.abs(x)>42&&Math.abs(x)>Math.abs(y)*1.4)view(photo+(x<0?1:-1))},{passive:true});
-function sync(){plan();play()}
+function sync(){plan();play();if(document.querySelector("dialog[open]"))$("video").pause()}
 const monitor=new MutationObserver(sync);all('dialog').forEach(d=>monitor.observe(d,{attributes:true,attributeFilter:['open']}));
 document.addEventListener('visibilitychange',sync);
 reduced.addEventListener('change',()=>{staticP=staticQ=reduced.matches;sync()});
@@ -644,58 +700,105 @@ function backupPhoto(){
 }
 archivePhoto.addEventListener('error',backupPhoto,{once:true});
 if(archivePhoto.complete&&!archivePhoto.naturalWidth)backupPhoto();
-all('.gallery').forEach(g=>{
+// Les galeries avancent en continu. Un tour correspond à la largeur d’une photo.
+function rouleau(g){
  const strip=g.querySelector('.strip'),slides=[...strip.children],n=slides.length;
- let wrapping=null,i=0,stopped=reduced.matches,visible=false,timer,point=null;
- const c=document.createElement('div'),p=document.createElement('div');
- c.className='controls';p.className='progress';
- p.innerHTML='<i></i>'.repeat(n);p.setAttribute('aria-hidden','true');
+ const dialog=g.closest('dialog'), zoom=dialog?.id==='loupe';
+ const c=zoom?dialog.querySelector('.avance'):document.createElement('div'),p=document.createElement('div');
+ const captions=slides.map(slide=>slide.querySelector('.caption'));
+ let phase=0,active=-1,previous=-1,stopped=reduced.matches,visible=false,raf=0,last=0,until=0,pointer=null,tween=null;
+ const mod=i=>(i%n+n)%n;
+ if(!zoom){
+  c.className='controls';p.className='progress';
+  p.innerHTML='<i></i>'.repeat(n);p.setAttribute('aria-hidden','true');
+  g.append(c,p);
+  for(const cap of captions)if(cap)g.append(cap);
+ }
  function control(icon,label,doit){
   const button=document.createElement('button');button.className=icon;button.setAttribute('aria-label',label);
   button.innerHTML='<svg class="ico" aria-hidden="true"><use href="#'+icon+'"/></svg>';
   button.onclick=doit;c.appendChild(button);return button;
  }
- const pause=control('pause','Mettre en pause',()=>{stopped=!stopped;refresh()});
- control('prev','Photo précédente',()=>step(-1,true));control('next','Photo suivante',()=>step(1,true));
- g.append(c,p);
+ const pause=control('pause','Mettre en pause',()=>{
+  stopped=!stopped;until=0;refresh();
+ });
+ if(zoom){
+  c.prepend(pause);$('#moins').onclick=()=>step(-1);$('#plus').onclick=()=>step(1);
+ }else{
+  control('prev','Photo précédente',()=>step(-1));control('next','Photo suivante',()=>step(1));
+ }
+ function render(){
+  const base=Math.floor(phase),left=mod(base),right=mod(base+1),f=phase-base;
+  // Ralentir au centre sans immobiliser le rouleau.
+  const part=f-.78*Math.sin(2*Math.PI*f)/(2*Math.PI);
+  if(left!==previous){
+   if(previous!==-1)for(const j of [previous,mod(previous+1)]){
+    if(j!==left&&j!==right)slides[j].style.transform='';
+   }
+   previous=left;
+  }
+  slides[left].style.transform='translate3d('+(-100*part)+'%,0,0)';
+  slides[right].style.transform='translate3d('+(100-100*part)+'%,0,0)';
+  const current=part<.5?left:right;
+  if(current!==active){
+   active=current;
+   slides.forEach((s,j)=>{
+    s.inert=j!==active;s.setAttribute('aria-hidden',j!==active);
+    if(!zoom)p.children[j].classList.toggle('current',j===active);
+    if(captions[j])captions[j].hidden=j!==active;
+   });
+   if(zoom){
+    $('#numero').textContent=(active+1)+' / '+n;
+    $('#grand-format')?.removeAttribute('id');
+    slides[active].querySelector('img').id='grand-format';
+   }
+  }
+ }
+ function tick(time){
+  raf=0;
+  if(tween){
+   const f=Math.min(1,Math.max(0,(time-tween.start)/420));
+   phase=tween.from+(tween.to-tween.from)*f*f*(3-2*f);
+   if(f>=1){phase=mod(tween.to);tween=null}
+  }else if(last&&time>=until&&!pointer&&!strip.contains(document.activeElement)){
+   phase=(phase+Math.min(80,time-last)/(zoom?14500:11200))%n;
+  }
+  last=time;render();
+  if(!stopped||tween)raf=requestAnimationFrame(tick);
+ }
  function refresh(){
-  clearTimeout(timer);
+  cancelAnimationFrame(raf);raf=0;last=0;
   pause.querySelector('use').setAttribute('href',stopped?'#play':'#pause');
   pause.setAttribute('aria-label',stopped?'Lancer le défilement':'Mettre en pause');
-  if(!stopped&&visible&&!document.hidden)timer=setTimeout(()=>{if($('dialog[open]')||strip.contains(document.activeElement))refresh();else step(1)},8500);
+  if(!visible||document.hidden||(dialog?!dialog.open:!!$('dialog[open]')))return;
+  if(!stopped||tween)raf=requestAnimationFrame(tick);
  }
- function show(){
-  strip.style.transform='translate3d(-'+i*100+'%,0,0)';
-  slides.forEach((s,j)=>{s.inert=j!==i;s.setAttribute('aria-hidden',j!==i);p.children[j].classList.toggle('current',j===i)});
+ function step(d){
+  const now=performance.now(),dest=(tween?tween.to:Math.round(phase))+d;
+  until=now+3800;
+  if(reduced.matches||stopped||tween){phase=mod(dest);tween=null;render()}
+  else tween={start:now,from:phase,to:dest};
   refresh();
  }
- function step(d,manual=false){
-  if(manual)stopped=true;
-  if(wrapping)wrapping();
-  const old=i;i=(i+d+n)%n;
-  if(!reduced.matches&&Math.abs(i-old)>1){
-   const el=slides[i];el.style.transform='translateX('+(d>0?n:-n)*100+'%)';
-   strip.style.transform='translate3d('+(-(old+d)*100)+'%,0,0)';
-   const reset=wrapping=()=>{wrapping=null;
-    strip.removeEventListener('transitionend',reset);clearTimeout(backup);
-    strip.style.transition='none';el.style.transform='';show();void strip.offsetWidth;strip.style.transition='';
-   };
-   const backup=setTimeout(reset,1400);
-   strip.addEventListener('transitionend',reset);
-   slides.forEach((s,j)=>{s.inert=j!==i;s.setAttribute('aria-hidden',j!==i);p.children[j].classList.toggle('current',j===i)});
-   refresh();return;
-  }
-  show();
- }
- g.addEventListener('touchstart',e=>{point=e.touches.length===1?e.touches[0]:null;clearTimeout(timer)},{passive:true});
- g.addEventListener('touchend',e=>{if(!point)return refresh();const end=e.changedTouches[0],x=end.clientX-point.clientX,y=end.clientY-point.clientY;point=null;if(Math.abs(x)>42&&Math.abs(x)>Math.abs(y)*1.5)step(x<0?1:-1,true);else refresh()},{passive:true});
- g.addEventListener('touchcancel',refresh);
- g.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1,true)}});
+ const keys=zoom?dialog:g;
+ keys.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}});
+ g.addEventListener('touchstart',e=>{pointer=e.touches.length===1?e.touches[0]:null},{passive:true});
+ g.addEventListener('touchend',e=>{
+  if(!pointer)return;
+  const t=e.changedTouches[0],x=t.clientX-pointer.clientX,y=t.clientY-pointer.clientY;pointer=null;
+  if(Math.abs(x)>36&&Math.abs(x)>Math.abs(y)*1.4)step(x<0?1:-1);
+ },{passive:true});
+ g.addEventListener('touchcancel',()=>pointer=null,{passive:true});
  document.addEventListener('visibilitychange',refresh);
- reduced.addEventListener('change',()=>{if(reduced.matches)stopped=true;refresh()});
- new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;refresh()},{threshold:.35}).observe(g);
- show();
-});
+ reduced.addEventListener('change',()=>{stopped=reduced.matches;if(stopped){phase=active;tween=null;render()}refresh()});
+ const watch=new MutationObserver(refresh);
+ all('dialog').forEach(box=>watch.observe(box,{attributes:true,attributeFilter:['open']}));
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;refresh()}).observe(g);
+ render();refresh();
+ return i=>{tween=null;phase=mod(i);until=0;render();refresh()};
+}
+all('.gallery:not(.agrandie)').forEach(rouleau);
+
 // Le croquis reste disponible hors connexion. Sur un site hébergé, les tuiles
 // du quartier s'affichent dès qu'elles sont toutes disponibles.
 if(location.protocol==='https:' && location.hostname!=='localhost'){
