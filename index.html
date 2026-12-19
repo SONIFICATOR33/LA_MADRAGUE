@@ -272,6 +272,7 @@ header,header .together{gap:2px}
 .assiettes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:22px auto 16px}
 .assiettes img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
 .assiettes img+img{object-position:50% 80%}
+.assiettes .partage{grid-column:1/-1;aspect-ratio:16/9;object-position:50% 47%}
 #album{padding-top:35px}
 .album-title{font-size:clamp(1.7rem,3.2vw,3.3rem);margin:0 auto 15px;line-height:1.13;padding:0 16px;text-wrap:balance;color:var(--deep)}
 #album .ruban button{line-height:0}
@@ -347,6 +348,8 @@ header,header .together{gap:2px}
 <figure class="frame front"><img fetchpriority="high" src="01-la-madrague.webp" style="--y:1%" alt="La devanture de La Madrague et ses tables au soleil rue de la Convention"><figcaption class="caption"><span class="script">Rue de la Convention</span></figcaption></figure>
 <figure class="frame "><img loading="lazy" src="08-salade-au-melon.webp" style="--y:52%" alt="Salade de melon, pastèque, concombre et tomates cerises"><figcaption class="caption"><span class="script">Melon et pastèque</span></figcaption></figure>
 <figure class="bardot-slide"><img src="https://media.gq.com/photos/5583c17409f0bee56442318a/master/w_1600%2Cc_limit/style-blogs-the-gq-eye-brigitte-bardot.jpg" loading="lazy" referrerpolicy="no-referrer" alt="Brigitte Bardot en robe noire, debout près d’une table, en noir et blanc"><figcaption class="bardot-title">La Madrague</figcaption><a class="bardot-credit" href="https://www.gq.com/story/brigitte-bardot" target="_blank" rel="noopener noreferrer">Photo publiée par GQ</a></figure>
+<figure class="frame "><img loading="lazy" src="couscous-a-partager.webp" style="--y:46%" alt="Le couscous à partager avec la semoule et le bouillon de légumes"><figcaption class="caption"><span class="script">Le couscous maison</span><small>Jeudi et vendredi</small></figcaption></figure>
+<figure class="frame front"><img loading="lazy" src="enseigne-le-soir.webp" style="--y:5%" alt="L’enseigne de La Madrague éclairée au-dessus de la terrasse"><figcaption class="caption"><span class="script">À la nuit tombée</span></figcaption></figure>
 <figure class="frame "><img loading="lazy" src="02-les-salades.webp" style="--y:92%" alt="Deux grandes salades garnies de jambon, d’œuf et de fromage"><figcaption class="caption"><span class="script">Les grandes salades</span></figcaption></figure>
 </div>
 <button class="seal" data-show="carte" aria-label="Découvrir la formule du midi à 18 euros">
@@ -413,8 +416,10 @@ header,header .together{gap:2px}
 <div class="gallery" role="region" aria-label="La vie du bistrot" aria-roledescription="diaporama">
 <div class="strip">
 <figure class="frame "><img loading="lazy" src="03-soiree-karaoke.webp" style="--y:50%" alt="Au karaoké, la salle se rassemble autour du micro"><figcaption class="caption"><span class="script">Soir de karaoké</span></figcaption></figure>
+<figure class="frame wide"><img loading="lazy" src="au-zinc.webp" style="--y:47%" alt="Des habitués lèvent leur verre au comptoir de La Madrague"><figcaption class="caption"><span class="script">Au zinc</span></figcaption></figure>
 <figure class="frame "><img loading="lazy" src="12-on-fete-ca.webp" style="--y:35%" alt="Éclats de rire et toques au comptoir"><figcaption class="caption"><span class="script">On fête ça !</span></figcaption></figure>
 <figure class="frame wide"><img loading="lazy" src="10-soir-de-match.webp" style="--y:20%" alt="Quatre supporters au comptoir, les joues bleu, blanc, rouge"><figcaption class="caption"><span class="script">Allez les Bleus !</span></figcaption></figure>
+<figure class="frame wide"><img loading="lazy" src="cafe.webp" style="--y:20%" alt="Des amis autour d’un café devant la cheminée à l’écran"><figcaption class="caption"><span class="script">Un petit café ?</span></figcaption></figure>
 <figure class="frame wide"><img loading="lazy" src="11-chapeaux-au-bar.webp" style="--y:46%" alt="Photo de groupe en noir et blanc, tous en chapeau autour du bar"><figcaption class="caption"><span class="script">Tous en chapeau</span></figcaption></figure>
 
 </div></div>
@@ -467,7 +472,9 @@ header,header .together{gap:2px}
 <p>Moelleux aux pommes · Tarte de saison</p>
 </div>
 
-<div class="assiettes"><img loading="lazy" src="08-salade-au-melon.webp" alt="Salade de melon, pastèque, concombre et tomates cerises"><img loading="lazy" src="02-les-salades.webp" alt="Deux grandes salades garnies de jambon, d’œuf et de fromage"></div>
+<div class="assiettes"><img loading="lazy" src="08-salade-au-melon.webp" alt="Salade de melon, pastèque, concombre et tomates cerises"><img loading="lazy" src="02-les-salades.webp" alt="Deux grandes salades garnies de jambon, d’œuf et de fromage"><img class="partage" loading="lazy" src="couscous-a-partager.webp" alt="Le couscous à partager avec la semoule et le bouillon de légumes"></div>
+<details><summary>Voir un exemple d’ardoise du midi</summary>
+<img loading="lazy" src="ardoise.webp" alt="Exemple d’ardoise du midi à 18 € avec croustillant d’agneau et filet de colin"></details>
 <p class="note">Pour connaître le menu du jour ou réserver</p>
 <a class="action" href="tel:+33148288786"><svg class="ico"><use href="#tel"/></svg>01 48 28 87 86</a>
 </div></dialog>
@@ -510,19 +517,33 @@ const quotes=['Ici, tout le monde est le bienvenu !','On a gagné deux Coupes du
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 (()=>{
 const data=[
+  ["bise-en-terrasse.webp","Une bise en terrasse, un homme rit aux éclats",1420,1065],
   ["11-chapeaux-au-bar.webp","Photo de groupe en noir et blanc, tous en chapeau autour du bar",1420,1035],
+  ["faziah-aux-fleurs.webp","Faziah souriante, une guirlande de fleurs orange autour du cou",918,1300],
   ["12-on-fete-ca.webp","Éclats de rire et toques au comptoir",1152,1344],
+  ["rire-au-comptoir.webp","Un homme en casquette rit devant la machine à café",1065,1420],
   ["06-au-comptoir.webp","Deux sourires sous le portrait de Bardot",1320,990],
+  ["deux-sourires.webp","Deux sourires à table, près de la fenêtre",1420,1202],
   ["05-les-amis.webp","Cinq amis réunis devant l’affiche de La Madrague",1080,1350],
+  ["au-zinc.webp","Des habitués lèvent leur verre au comptoir de La Madrague",1480,1110],
   ["10-soir-de-match.webp","Quatre supporters au comptoir, les joues bleu, blanc, rouge",1420,1065],
+  ["devant-le-match.webp","Trois clients en uniforme regardent le match au bar",1420,1003],
   ["07-sous-le-parasol.webp","Un parasol de paille pour la rue de la Convention",1065,1420],
+  ["lunettes-de-soleil.webp","Une femme en lunettes de soleil et veste de cuir dans la salle",1420,1065],
   ["14-chapeaux-au-comptoir.webp","Sept amis en chapeau au comptoir, en noir et blanc",1420,1021],
+  ["entre-amis.webp","Trois amis réunis au bistrot à la nuit tombée",1420,1257],
   ["13-a-trois.webp","À trois derrière les verres de rosé",1120,1256],
+  ["a-table.webp","Un homme à lunettes raconte une histoire à table",1076,1420],
   ["09-devant-laffiche.webp","Trois amis sous l’affiche de La Madrague",1100,1240],
+  ["cafe.webp","Des amis autour d’un café devant la cheminée à l’écran",1480,1110],
   ["03-soiree-karaoke.webp","Au karaoké, la salle se rassemble autour du micro",1420,799],
+  ["au-service.webp","Un homme tout sourire avec un plat au comptoir",1176,1420],
   ["04-terrasse-du-soir.webp","Les tables en terrasse à la tombée du jour",1152,1140],
+  ["enseigne-le-soir.webp","L’enseigne de La Madrague éclairée au-dessus de la terrasse",1065,1420],
   ["01-la-madrague.webp","La devanture de La Madrague et ses tables au soleil rue de la Convention",862,1028],
+  ["couscous-a-partager.webp","Le couscous à partager avec la semoule et le bouillon de légumes",1277,1317],
   ["08-salade-au-melon.webp","Salade de melon, pastèque, concombre et tomates cerises",768,824],
+  ["ardoise.webp","Exemple d’ardoise du midi à 18 € avec croustillant d’agneau et filet de colin",1388,1850],
   ["02-les-salades.webp","Deux grandes salades garnies de jambon, d’œuf et de fromage",1065,1420]
 ].map(([src,alt,w,h])=>[src,src,alt,w,h]);
 const book=$('#loupe'), rail=$('.ruban'), frame=$('#grand-format'), words=$('blockquote');
