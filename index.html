@@ -305,7 +305,7 @@ footer{flex-direction:column;gap:15px;padding:34px 16px}
 .assiettes{margin:12px auto 16px;padding:0}
 .gallery .avance{margin:6px auto 0}
 #album{padding-block:35px 30px}
-#album .ruban{margin:auto}
+#album .ruban{margin:auto;align-items:center}
 @media(max-width:740px){
  .hero .lead{padding:22px 14px 0}
  .lead .punch{margin-bottom:16px}
@@ -328,6 +328,12 @@ footer{flex-direction:column;gap:15px;padding:34px 16px}
 #loupe .avance{gap:20px}
 #loupe .pause{border:1px solid #fff9;border-radius:50%}
 #loupe figcaption{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#1a110bb8;padding:5px 13px 8px;border-radius:6px;font-size:clamp(1.25rem,3vw,2rem)}
+/* Le mot manuscrit reste dans la marge du tirage. */
+#album .polaroid{--note:clamp(48px,12vw,66px);color:var(--deep);container-type:inline-size;width:calc(var(--h) * 1076 / 1420 + 12px)}
+#album .polaroid .script{position:absolute;inset:auto 3px 0;height:var(--note);display:grid;place-content:center;text-align:center;font-size:clamp(18px,15cqw,26px);line-height:.96;text-wrap:balance}
+#loupe .planches .polaroid{display:flex;flex-direction:column;align-self:center;background:white;color:var(--deep);padding:10px 10px 0;max-height:100%;height:auto;flex-basis:min(95%,calc((100cqh - 74px) * var(--ratio) + 20px))}
+#loupe .planches .polaroid img{height:auto;min-height:0}
+#loupe .polaroid figcaption{position:static;transform:none;white-space:normal;background:none;text-align:center;padding:10px 0 14px;font-size:clamp(14px,min(7vw,7.5cqh),2.1rem);line-height:1.04}
 #loupe .bardot-credit{color:white;text-decoration:underline;font-size:.95rem;margin:auto}
 #loupe .barre-loupe{display:flex;justify-content:flex-end;align-items:center}
 
@@ -879,6 +885,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 (()=>{
 const data=[
   ["karim-et-faziah.webp","Karim et Faziha tout sourire au comptoir, près de la machine à café",1152,1536],
+  ["a-table.webp","Michel Chevalet à table, les deux mains levées",1076,1420],
   ["bise-en-terrasse.webp","Une bise en terrasse, un homme rit aux éclats",1420,1065],
   ["11-chapeaux-au-bar.webp","Photo de groupe en noir et blanc, tous en chapeau autour du bar",1420,1035],
   ["chapeaux-entre-amis.webp","Cinq amis en chapeau sous l’affiche de La Madrague, en noir et blanc",1536,820],
@@ -897,7 +904,6 @@ const data=[
   ["14-chapeaux-au-comptoir.webp","Sept amis en chapeau au comptoir, en noir et blanc",1420,1021],
   ["entre-amis.webp","Trois amis réunis au bistrot à la nuit tombée",1420,1257],
   ["13-a-trois.webp","À trois derrière les verres de rosé",1120,1256],
-  ["a-table.webp","Un homme à lunettes raconte une histoire à table",1076,1420],
   ["09-devant-laffiche.webp","Trois amis sous l’affiche de La Madrague",1100,1240],
   ["03-soiree-karaoke.webp","Au karaoké, la salle se rassemble autour du micro",1420,799],
   ["au-service.webp","Un homme tout sourire avec un plat au comptoir",1176,1420],
@@ -917,6 +923,7 @@ function label(btn,stop,name){
  btn.setAttribute('aria-label',(stop?'Relancer les ':'Mettre les ')+name+(stop?'':' en pause'));
  btn.querySelector('use').setAttribute('href',stop?'#play':'#pause');
 }
+const chevalet='a-table.webp', replique='Comment… ça marche ?';
 const special='06-au-comptoir.webp', legend='avec Gérard 🎬❤️';
 const album=$('#album .ruban'), wall=$('#loupe .planches'), credit=$('#loupe .bardot-credit');
 for(const [src,alt,w,h] of data){
@@ -924,6 +931,11 @@ for(const [src,alt,w,h] of data){
  if(album.children.length%2)button.className='incline';
  pic.style.aspectRatio=w+'/'+h;
  pic.alt=alt;pic.loading='lazy';pic.src=src;button.append(pic);
+ if(src===chevalet){
+  button.classList.add('polaroid');
+  const note=document.createElement('span');
+  note.className='script';note.textContent=replique;button.append(note);
+ }
  if(src===special){
   button.classList.add('souvenir');
   const note=document.createElement('span');
@@ -1020,7 +1032,7 @@ function defilement(container,track,zoom=false){
    track.scrollTo({left:points[target],behavior:reduced.matches?'instant':'smooth'});
   }
  }
- function populate(initial=0){
+ function populate(initial=0,still=false){
   n=track.children.length;active=-1;
   const originals=[...track.children];
   for(let copy=1;copy<=(zoom?2:1);copy++){
@@ -1046,6 +1058,7 @@ function defilement(container,track,zoom=false){
   }
   measure();
   if(zoom){
+   if(still)stopped=true;
    track.scrollLeft=points[n+initial];until=performance.now()+2300;
    indicate();refresh();
   }
@@ -1072,7 +1085,7 @@ function defilement(container,track,zoom=false){
  return {refresh,populate};
 }
 const enlarged=defilement(book,wall,true),controllers=[enlarged,defilement($('#comptoir'),$('.citations'))];
-function openPhoto(items,i){
+function openPhoto(items,i,still=false){
  wall.replaceChildren();
  for(const button of items){
   const fig=document.createElement('figure'),pic=button.querySelector('img').cloneNode();
@@ -1083,24 +1096,40 @@ function openPhoto(items,i){
    if(button.classList.contains('local-photo'))fig.classList.add('local-photo');
   }
   fig.append(pic);
+  if(button.classList.contains('polaroid')){
+   fig.classList.add('polaroid');
+   const cap=document.createElement('figcaption');
+   cap.className='script';cap.textContent=replique;fig.append(cap);
+  }
   if(pic.getAttribute('src')===special){
    const cap=document.createElement('figcaption');
    cap.className='script gerard-note';cap.textContent=legend;fig.append(cap);
   }
   wall.append(fig);
  }
- book.showModal();enlarged.populate(i);
+ book.showModal();enlarged.populate(i,still);
 }
 for(const track of all('.ruban')){
  const items=[...track.children];
  items.forEach((card,i)=>{
-  card.setAttribute('aria-label','Agrandir la photo '+(i+1)+' sur '+items.length+' · '+card.querySelector('img').alt);
+  card.setAttribute('aria-label','Agrandir la photo '+(i+1)+' sur '+items.length+' · '+card.querySelector('img').alt+(card.classList.contains('polaroid')?' · '+replique:''));
  });
  track.addEventListener('click',e=>{
   const card=e.target.closest('button');
   if(card)openPhoto(items,[...track.children].indexOf(card)%items.length);
  });
  controllers.push(defilement(track.parentElement,track));
+ if(track===album&&!$('dialog[open]')&&new URLSearchParams(location.search).get('photo')==='michel-chevalet'){
+  const pos=items.findIndex(card=>card.classList.contains('polaroid'));
+  if(pos>=0){
+   openPhoto(items,pos,true);
+   book.addEventListener('close',()=>{
+    const url=new URL(location.href);
+    url.searchParams.delete('photo');
+    history.replaceState(history.state,'',url);
+   },{once:true});
+  }
+ }
 }
 function sync(){
  controllers.forEach(c=>c.refresh());
