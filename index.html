@@ -113,7 +113,6 @@ address b{font-weight:bold}
 .house{background:var(--deep);color:var(--cream);min-height:clamp(480px,37vw,670px)}
 .house h2,.house .eyebrow{color:var(--cream)}
 .house p{margin:24px auto;max-width:36ch;line-height:1.6;font-size:1.14rem}
-.house .action{background:var(--cream);color:var(--deep)}
 .house .info{padding:42px 6% 44px}
 .house .eyebrow{font-family:DM,sans-serif;line-height:1.4;margin-bottom:26px}
 .hosts{display:flex;align-items:center;justify-content:center;gap:3%;max-width:500px;margin:0 auto}
@@ -495,7 +494,6 @@ footer{flex-direction:column;gap:15px;padding:34px 16px}
 <figure><div class="portrait"><img loading="lazy" src="faziah.webp" alt="Faziha, souriante au comptoir"></div><figcaption class="script">Faziha</figcaption></figure>
 </div>
 <p>Le mardi, c’est tête de veau, sauce gribiche. Le jeudi et le vendredi, place au couscous. Les soirs de match, on donne de la voix. Au karaoké aussi.</p>
-<a class="action" href="#film"><svg class="ico"><use href="#play"/></svg>Nos soirées · 12 s</a>
 </div>
 <div class="gallery" role="region" aria-label="La vie du bistrot" aria-roledescription="rouleau de photos">
 <div class="ruban">
@@ -843,11 +841,6 @@ function menu(open){
  toggle.querySelector('use').setAttribute('href',open?'#cross':'#nav');
 }
 toggle.onclick=()=>menu(nav.hidden);
-$('.house a[href="#film"]').addEventListener('click',e=>{
- if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
- const player=$('#film video');
- player.play().catch(()=>player.focus({preventScroll:true}));
-});
 document.addEventListener('click',e=>{if(!toggle.contains(e.target))menu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!nav.hidden){menu(false);toggle.focus()}});
 document.addEventListener('focusin',e=>{if(!nav.hidden&&!e.target.closest('header'))menu(false)});
