@@ -399,6 +399,17 @@ footer{flex-direction:column;gap:15px;padding:34px 16px}
 .volumes dl div{flex:1 0 3.65rem;max-width:7rem;background:#f8ecdc;border-radius:4px;padding:4px 0;font-size:clamp(.82rem,3.7vw,1rem)}
 .volumes dt{color:#624c41;font-size:.86em;font-weight:400}
 @media(max-width:350px){.rubriques{padding-inline:4px}.famille summary{font-size:1.12rem}#carte .dbody{padding-inline:12px}}
+
+footer .equipe{display:inline-flex;align-items:center;gap:6px;color:#71594b;padding:10px 6px;font-size:.88rem;min-height:44px}
+.equipe:hover{color:var(--red)}
+.ardoise-jour[hidden]{display:none}
+.ardoise-jour{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:min(100%,16rem);margin:14px auto 0;padding:9px 22px 10px;background:#233c34;color:#fffaf0;border:4px solid #aa774d;border-radius:4px;box-shadow:0 3px 6px #391c0026}
+.ardoise-jour span{font:700 1.8rem/1.1 Caveat,cursive}
+.ardoise-jour small{font-size:.92rem}
+#carte .ardoise-jour{margin:0 auto 16px}
+#ardoise{width:min(96vw,920px);max-height:94dvh}
+#ardoise h2{font-size:clamp(1.3rem,6.6vw,2rem)}
+.tirage-jour img{display:block;width:100%;height:auto;touch-action:pan-x pan-y pinch-zoom}
 </style>
 </head>
 <body id="accueil">
@@ -448,6 +459,7 @@ footer{flex-direction:column;gap:15px;padding:34px 16px}
 <button class="seal" data-show="carte" aria-label="Découvrir la formule du midi à 18 euros">
 <span class="seal-ink" aria-hidden="true">Formule<strong>18<span>€</span></strong>du midi</span>
 </button></div>
+<button type="button" class="ardoise-jour" data-show="ardoise" hidden><span>L’ardoise du jour</span><small></small></button>
 </div>
 <div class="gallery" role="region" aria-label="La salle, la terrasse, Brigitte Bardot et nos assiettes" aria-roledescription="rouleau de photos">
 <div class="ruban">
@@ -580,7 +592,8 @@ footer{flex-direction:column;gap:15px;padding:34px 16px}
 </dialog>
 </main>
 <footer><a href="#accueil" class="brand">LA MADRAGUE</a><a href="#acces">155 bis rue de la Convention, Paris 15ᵉ</a>
-<div><p>Réservation par téléphone</p><a class="phone" href="tel:+33148288786"><svg class="ico"><use href="#tel"/></svg>01 48 28 87 86</a></div></footer>
+<div><p>Réservation par téléphone</p><a class="phone" href="tel:+33148288786"><svg class="ico"><use href="#tel"/></svg>01 48 28 87 86</a></div><a class="equipe" href="https://ardoise-madrague-paris.wholebaton9.chatgpt.site/" referrerpolicy="no-referrer" aria-label="Équipe · Publier l’ardoise"><svg class="ico" aria-hidden="true"><rect x="2" y="6" width="20" height="15" rx="3"/><path d="M7 6l2-3h6l2 3"/><circle cx="12" cy="13" r="4"/></svg>Équipe</a></footer>
+<dialog id="ardoise" aria-labelledby="titre-ardoise"><div class="dhead"><h2 id="titre-ardoise">L’ardoise du jour</h2><button class="close" aria-label="Fermer l’ardoise" autofocus><svg class="ico"><use href="#cross"/></svg></button></div><div class="tirage-jour"></div></dialog>
 <dialog id="carte" aria-labelledby="titre-carte">
 <div class="carte-haut">
 <div class="dhead"><h2 id="titre-carte">La carte</h2><button class="close" aria-label="Fermer la carte" autofocus><svg class="ico"><use href="#cross"/></svg></button></div>
@@ -588,6 +601,7 @@ footer{flex-direction:column;gap:15px;padding:34px 16px}
 </div>
 <div class="dbody">
 <section id="carte-cuisine" aria-label="Cuisine">
+<button type="button" class="ardoise-jour" data-show="ardoise" hidden><span>L’ardoise du jour</span><small></small></button>
 <div class="midi">
 <h3 class="menuprice">Formule du midi · 18 €</h3>
 <p><strong>Du lundi au samedi midi</strong></p>
@@ -622,7 +636,7 @@ footer{flex-direction:column;gap:15px;padding:34px 16px}
 <details class="famille"><summary><span>Entrées</span></summary>
 <p class="precisions"><b class="etoile">✱</b> Au choix dans la formule du midi à 18 €</p>
 <ul class="tarifs">
-<li><span>Entrée du jour <b class="etoile" aria-label="Formule du midi">✱</b><small>Voir l’ardoise</small></span><strong>6,50 €</strong></li>
+<li><span>Entrée du jour <b class="etoile" aria-label="Formule du midi">✱</b></span><strong>6,50 €</strong></li>
 <li><span>Œufs durs mayonnaise maison <b class="etoile" aria-label="Formule du midi">✱</b></span><strong>6 €</strong></li>
 <li><span>Pâté de campagne <b class="etoile" aria-label="Formule du midi">✱</b><small>Cornichons</small></span><strong>6 €</strong></li>
 <li><span>Filet de hareng <b class="etoile" aria-label="Formule du midi">✱</b><small>Pommes à l’huile</small></span><strong>7,50 €</strong></li>
@@ -631,7 +645,7 @@ footer{flex-direction:column;gap:15px;padding:34px 16px}
 </details>
 <details class="famille"><summary><span>Plats</span></summary>
 <ul class="tarifs">
-<li><span>Plat du jour<small>Voir l’ardoise</small></span><strong>15 €</strong></li>
+<li><span>Plat du jour</span><strong>15 €</strong></li>
 <li><span>Poulet fermier rôti et son jus</span><strong>17 €</strong></li>
 <li><span>Andouillette grillée AAAAA<small>Moutarde</small></span><strong>17 €</strong></li>
 <li><span>Pièce du boucher<small>Frites maison, salade</small></span><strong>18 €</strong></li>
@@ -853,8 +867,6 @@ footer{flex-direction:column;gap:15px;padding:34px 16px}
 </div>
 <div class="avance"><button class="prev" aria-label="Photo précédente"><svg class="ico"><use href="#prev"/></svg></button><button class="pause rond" aria-label="Mettre les photos en pause"><svg class="ico"><use href="#pause"/></svg></button><button class="next" aria-label="Photo suivante"><svg class="ico"><use href="#next"/></svg></button></div>
 </div>
-<details><summary>Voir un exemple d’ardoise du midi</summary>
-<img loading="lazy" src="ardoise.webp" alt="Exemple d’ardoise du midi à 18 € avec croustillant d’agneau et filet de colin"></details>
 <p class="note">Pour connaître le menu du jour ou réserver</p>
 <a class="action" href="tel:+33148288786"><svg class="ico"><use href="#tel"/></svg>01 48 28 87 86</a>
 </div></dialog>
@@ -906,6 +918,42 @@ all('dialog').forEach(box=>{
  box.onclick=e=>{if(e.target===box){const r=box.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)box.close()}}
 });
 if(/iPhone|iPad|Macintosh/.test(navigator.userAgent))all('.directions').forEach(a=>a.href='https://maps.apple.com/?daddr=155+bis+rue+de+la+Convention+75015+Paris');
+// L’ardoise ne devient visible qu’après réception d’une photo du jour.
+(()=>{
+ const triggers=all('.ardoise-jour'), viewer=$('#ardoise'), slot=$('.tirage-jour');
+ const calendar=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric'});
+ const label=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',weekday:'long',day:'numeric',month:'long'});
+ let displayed='',sequence=0,last=0;
+ function clearBoard(){
+  displayed='';triggers.forEach(b=>b.hidden=true);
+  if(viewer.open)viewer.close();
+  slot.replaceChildren();
+ }
+ function check(force=false){
+  const now=new Date(),date=calendar.format(now);
+  if(displayed&&displayed!==date)clearBoard();
+  if(document.hidden||(!force&&Date.now()-last<180000))return;
+  last=Date.now();
+  const id=++sequence,photo=new Image();
+  photo.referrerPolicy='no-referrer';
+  photo.alt='Ardoise du '+label.format(now)+' à La Madrague';
+  photo.onload=()=>{
+   if(id!==sequence)return;
+   if(date!==calendar.format(new Date())||!photo.naturalWidth)return clearBoard();
+   displayed=date;slot.replaceChildren(photo);
+   triggers.forEach(b=>{b.querySelector('small').textContent=label.format(now);b.hidden=false});
+  };
+  photo.onerror=()=>{if(id===sequence)clearBoard()};
+  photo.src='https://ardoise-madrague-paris.wholebaton9.chatgpt.site/jour.jpg?v='+last;
+ }
+ function tick(){
+  check();
+  setTimeout(tick,60010-Date.now()%60000);
+ }
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)check(true)});
+ window.addEventListener('pageshow',e=>{if(e.persisted)check(true)});
+ tick();
+})();
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 (()=>{
 const data=[
@@ -939,7 +987,6 @@ const data=[
   ["banquette.webp","Tables dressées le long de la banquette, sous les miroirs et les appliques",709,1536],
   ["couscous-a-partager.webp","Le couscous à partager avec la semoule et le bouillon de légumes",1277,1317],
   ["08-salade-au-melon.webp","Salade de melon, pastèque, concombre et tomates cerises",768,824],
-  ["ardoise.webp","Exemple d’ardoise du midi à 18 € avec croustillant d’agneau et filet de colin",1388,1850],
   ["tous-les-chemins.webp","Tous les chemins mènent à La Madrague",864,1536],
   ["02-les-salades.webp","Deux grandes salades garnies de jambon, d’œuf et de fromage",1065,1420]
 ];
