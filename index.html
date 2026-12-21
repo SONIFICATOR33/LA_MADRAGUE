@@ -405,10 +405,16 @@ footer .equipe{display:inline-flex;align-items:center;gap:6px;color:#71594b;padd
 .ardoise-jour[hidden]{display:none}
 .ardoise-jour{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:min(100%,16rem);margin:14px auto 0;padding:9px 22px 10px;background:#233c34;color:#fffaf0;border:4px solid #aa774d;border-radius:4px;box-shadow:0 3px 6px #391c0026}
 .ardoise-jour span{font:700 1.8rem/1.1 Caveat,cursive}
-.ardoise-jour small{font-size:.92rem}
+.ardoise-jour time{display:block;color:#ffdf91;font-size:clamp(1.05rem,4.6vw,1.3rem);font-weight:700;line-height:1.2;text-align:center;border-top:1px solid #fffaf05c;margin-top:6px;padding:7px 0 2px;width:100%;text-wrap:balance}
+.ardoise-jour{max-width:100%;padding-inline:13px}
+#ardoise .dhead{background:#233c34;color:var(--cream);padding-block:12px}
+#ardoise .close{color:inherit}
+#ardoise .close:hover{background:#ffffff20}
+#ardoise .dhead time{display:block;color:#ffdf91;font-size:clamp(1.12rem,5vw,1.55rem);font-weight:700;line-height:1.2;margin-top:4px;text-wrap:balance}
+#ardoise .dhead h2{color:var(--cream);font:700 clamp(1.55rem,6.6vw,2.1rem)/1.08 Caveat,cursive;letter-spacing:normal}
+#ardoise .dhead .close{flex-shrink:0}
 #carte .ardoise-jour{margin:0 auto 16px}
 #ardoise{width:min(96vw,920px);max-height:94dvh}
-#ardoise h2{font-size:clamp(1.3rem,6.6vw,2rem)}
 .tirage-jour img{display:block;width:100%;height:auto;touch-action:pan-x pan-y pinch-zoom}
 </style>
 </head>
@@ -459,7 +465,7 @@ footer .equipe{display:inline-flex;align-items:center;gap:6px;color:#71594b;padd
 <button class="seal" data-show="carte" aria-label="Découvrir la formule du midi à 18 euros">
 <span class="seal-ink" aria-hidden="true">Formule<strong>18<span>€</span></strong>du midi</span>
 </button></div>
-<button type="button" class="ardoise-jour" data-show="ardoise" hidden><span>L’ardoise du jour</span><small></small></button>
+<button type="button" class="ardoise-jour" data-show="ardoise" hidden><span>L’ardoise du jour</span><time></time></button>
 </div>
 <div class="gallery" role="region" aria-label="La salle, la terrasse, Brigitte Bardot et nos assiettes" aria-roledescription="rouleau de photos">
 <div class="ruban">
@@ -593,7 +599,7 @@ footer .equipe{display:inline-flex;align-items:center;gap:6px;color:#71594b;padd
 </main>
 <footer><a href="#accueil" class="brand">LA MADRAGUE</a><a href="#acces">155 bis rue de la Convention, Paris 15ᵉ</a>
 <div><p>Réservation par téléphone</p><a class="phone" href="tel:+33148288786"><svg class="ico"><use href="#tel"/></svg>01 48 28 87 86</a></div><a class="equipe" href="https://ardoise-madrague-paris.wholebaton9.chatgpt.site/" referrerpolicy="no-referrer" aria-label="Équipe · Publier l’ardoise"><svg class="ico" aria-hidden="true"><rect x="2" y="6" width="20" height="15" rx="3"/><path d="M7 6l2-3h6l2 3"/><circle cx="12" cy="13" r="4"/></svg>Équipe</a></footer>
-<dialog id="ardoise" aria-labelledby="titre-ardoise"><div class="dhead"><h2 id="titre-ardoise">L’ardoise du jour</h2><button class="close" aria-label="Fermer l’ardoise" autofocus><svg class="ico"><use href="#cross"/></svg></button></div><div class="tirage-jour"></div></dialog>
+<dialog id="ardoise" aria-labelledby="titre-ardoise date-ardoise"><div class="dhead"><div><h2 id="titre-ardoise">L’ardoise du jour</h2><time id="date-ardoise"></time></div><button class="close" aria-label="Fermer l’ardoise" autofocus><svg class="ico"><use href="#cross"/></svg></button></div><div class="tirage-jour"></div></dialog>
 <dialog id="carte" aria-labelledby="titre-carte">
 <div class="carte-haut">
 <div class="dhead"><h2 id="titre-carte">La carte</h2><button class="close" aria-label="Fermer la carte" autofocus><svg class="ico"><use href="#cross"/></svg></button></div>
@@ -601,7 +607,7 @@ footer .equipe{display:inline-flex;align-items:center;gap:6px;color:#71594b;padd
 </div>
 <div class="dbody">
 <section id="carte-cuisine" aria-label="Cuisine">
-<button type="button" class="ardoise-jour" data-show="ardoise" hidden><span>L’ardoise du jour</span><small></small></button>
+<button type="button" class="ardoise-jour" data-show="ardoise" hidden><span>L’ardoise du jour</span><time></time></button>
 <div class="midi">
 <h3 class="menuprice">Formule du midi · 18 €</h3>
 <p><strong>Du lundi au samedi midi</strong></p>
@@ -941,10 +947,15 @@ if(/iPhone|iPad|Macintosh/.test(navigator.userAgent))all('.directions').forEach(
    if(id!==sequence)return;
    if(date!==calendar.format(new Date())||!photo.naturalWidth)return clearBoard();
    displayed=date;slot.replaceChildren(photo);
-   triggers.forEach(b=>{b.querySelector('small').textContent=label.format(now);b.hidden=false});
+   const readable=label.format(now);
+   all('.ardoise-jour time,#date-ardoise').forEach(t=>{
+    t.dateTime=date;
+    t.textContent=readable.charAt(0).toUpperCase()+readable.slice(1);
+   });
+   triggers.forEach(b=>b.hidden=false);
   };
   photo.onerror=()=>{if(id===sequence)clearBoard()};
-  photo.src='https://ardoise-madrague-paris.wholebaton9.chatgpt.site/jour.jpg?v='+last;
+  photo.src='https://ardoise-madrague-paris.wholebaton9.chatgpt.site/jour.jpg?v='+last+'&day='+date;
  }
  function tick(){
   check();
