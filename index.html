@@ -163,10 +163,6 @@ body:has(dialog[open]){overflow:hidden}
 .semaine h4{margin:16px auto 2px;color:var(--deep);font-size:.87rem;letter-spacing:.08em;text-transform:uppercase}
 .semaine .recettes{font-size:.95rem;max-width:23rem;margin:5px auto 0}
 @media(max-width:375px){.horaires{font-size:.92rem}.semaine h3{font-size:1.35rem}.hors{font-size:.88rem}}
-.menulist{margin:24px auto}
-.menulist h3{margin:24px auto 10px;font-size:1.5rem;letter-spacing:-.03em}
-.menulist p{margin:5px 0;line-height:1.35}
-.menulist small{display:block;font-size:.95rem;margin-top:3px}
 details{border-block:1px solid #a1202344;padding:12px 0}
 summary{cursor:pointer;font-weight:bold;color:var(--red)}
 details img{max-width:100%;display:block;margin:12px auto 0}
@@ -318,6 +314,38 @@ header,header .together{gap:2px}
 #loupe figcaption{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#1a110bb8;padding:5px 13px 8px;border-radius:6px;font-size:clamp(1.25rem,3vw,2rem)}
 #loupe .bardot-credit{color:white;text-decoration:underline;font-size:.95rem;margin:auto}
 #loupe .barre-loupe{display:flex;justify-content:flex-end;align-items:center}
+
+/* Carte du bistrot */
+#carte{scroll-padding-top:8rem}
+.carte-haut{position:sticky;top:0;z-index:5;background:var(--cream)}
+.carte-haut .dhead{position:static;border:0;padding-bottom:3px}
+.rubriques{display:grid;grid-template-columns:1fr 1.1fr 1.1fr .7fr;gap:2px;padding:0 10px 8px;border-bottom:1px solid #ae252445}
+.rubriques button{min-height:44px;font-size:clamp(.83rem,3.8vw,1.05rem);font-weight:bold;color:var(--deep);border-radius:6px}
+.rubriques button[aria-pressed=true]{color:white;background:var(--red)}
+#carte .midi{padding:14px 6px;line-height:1.35}
+.midi hr{border:0;border-top:1px dashed #ae252459;margin:13px 10%}
+#carte .semaine{border:0;padding:0;margin:20px auto 12px}
+#carte .semaine h4{margin-top:10px}
+.autres{font-size:.94rem;margin:10px auto 20px;text-wrap:balance}
+.chapitre{font-size:clamp(1.25rem,5vw,1.6rem);margin:0 auto 15px;letter-spacing:-.03em}
+.famille{text-align:left;padding:0}
+.famille+.famille{border-top:0}
+.famille summary{display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;padding:14px 3px;font:700 1.23rem/1.2 Fraunces,Georgia,serif;letter-spacing:-.025em}
+.famille summary::-webkit-details-marker{display:none}
+.famille summary:after{content:"+";font:400 1.55rem/1 DM,sans-serif}
+.famille[open] summary:after{content:"−"}
+.famille small,.precisions{display:block;color:#624c41;font:400 .93rem/1.35 DM,Arial,sans-serif;letter-spacing:normal;margin-top:3px}
+.etoile{color:var(--red);font-size:.88em}
+.precisions{margin:0 3px 8px}
+.tarifs{list-style:none;margin:0;padding:0 3px 10px;line-height:1.32}
+.tarifs li{display:flex;gap:12px;justify-content:space-between;align-items:baseline;padding:10px 0;font-weight:700}
+.tarifs li+li{border-top:1px dotted #ae252445}
+.tarifs strong,.tarifs dd{color:var(--deep);font-variant-numeric:tabular-nums;white-space:nowrap;margin:0}
+.volumes li{display:block}
+.volumes dl{display:flex;flex-wrap:wrap;gap:4px;margin:9px 0 0;text-align:center}
+.volumes dl div{flex:1 0 3.65rem;max-width:7rem;background:#f8ecdc;border-radius:4px;padding:4px 0;font-size:clamp(.82rem,3.7vw,1rem)}
+.volumes dt{color:#624c41;font-size:.86em;font-weight:400}
+@media(max-width:350px){.rubriques{padding-inline:4px}.famille summary{font-size:1.12rem}#carte .dbody{padding-inline:12px}}
 </style>
 </head>
 <body id="accueil">
@@ -502,45 +530,269 @@ header,header .together{gap:2px}
 <footer><a href="#accueil" class="brand">LA MADRAGUE</a><a href="#acces">155 bis rue de la Convention, Paris 15ᵉ</a>
 <div><p>Réservation par téléphone</p><a class="phone" href="tel:+33148288786"><svg class="ico"><use href="#tel"/></svg>01 48 28 87 86</a></div></footer>
 <dialog id="carte" aria-labelledby="titre-carte">
+<div class="carte-haut">
 <div class="dhead"><h2 id="titre-carte">La carte</h2><button class="close" aria-label="Fermer la carte" autofocus><svg class="ico"><use href="#cross"/></svg></button></div>
+<div class="rubriques" role="group" aria-label="Rubriques de la carte"><button aria-pressed="true" aria-controls="carte-cuisine">Cuisine</button><button aria-pressed="false" aria-controls="carte-desserts">Desserts</button><button aria-pressed="false" aria-controls="carte-boissons">Boissons</button><button aria-pressed="false" aria-controls="carte-vins">Vins</button></div>
+</div>
 <div class="dbody">
-<section class="midi" aria-labelledby="titre-midi">
-<h3 class="menuprice" id="titre-midi">Formule du midi · 18 €</h3>
+<section id="carte-cuisine" aria-label="Cuisine">
+<div class="midi">
+<h3 class="menuprice">Formule du midi · 18 €</h3>
 <p><strong>Du lundi au samedi midi</strong></p>
 <p class="choix">Entrée + plat du jour<br><em>ou</em> plat du jour + dessert</p>
 <p class="hors">Hors tête de veau et couscous</p>
-</section>
-<section class="semaine" aria-labelledby="titre-semaine">
-<h3 id="titre-semaine">Les spécialités</h3>
-<h4>Mardi</h4>
-<p>Tête de veau, sauce gribiche</p>
-<p><strong>18 €</strong> le plat seul</p>
-<h4>Jeudi et vendredi</h4>
-<p>Couscous traditionnel maison</p>
-<p>9 recettes de <strong>13,50 € à 29 €</strong></p>
-<p class="recettes">Légumes, merguez, poulet, kefta, agneau, duo, mixte, méchoui ou royal.</p>
-<h4>Les autres jours</h4>
-<p>Plat du jour à <strong>15 €</strong> ou à la carte</p>
-</section>
-<p class="script" style="font-size:1.55rem;margin-top:8px;color:var(--red)">Ici, on déglace, on émince, on épluche…<br>Bref, on cuisine !</p>
-<p class="note">La sélection du midi varie selon l’ardoise.<br>Voici quelques classiques de la maison.</p><div class="menulist">
-<h3>Les entrées</h3>
-<p>Œuf mayonnaise maison</p>
-<p>Filet de hareng, pommes à l’huile</p>
-<p>Pâté de campagne et cornichons</p>
-<p>Millefeuille d’aubergines, jambon et fromage</p>
-<h3>Les plats</h3>
-<p>Croustillant d’agneau aux épices<small>Purée de patate douce</small></p>
-<p>Filet de colin<small>Fondue de poireaux et riz</small></p>
-<p>Bœuf bourguignon</p>
-<p>Onglet à l’échalote</p>
-<p>Les burgers de ouf</p>
-<h3>Les desserts</h3>
-<p>Mousse au chocolat · Crème brûlée</p>
-<p>Tiramisu · Île flottante</p>
-<p>Moelleux aux pommes · Tarte de saison</p>
+<hr>
+<h3 class="menuprice">Formule Express · 20 €</h3>
+<p>Salade aux noix<br>Pièce du boucher, frites maison<br><strong>Café offert</strong></p>
 </div>
-
+<section class="semaine" aria-label="Les spécialités">
+<h3>Les spécialités</h3>
+<h4>Le mardi</h4>
+<p>Tête de veau, sauce gribiche<br><strong>18 €</strong> le plat seul</p>
+</section>
+<details class="famille"><summary><span>Couscous maison<small>Jeudi et vendredi · 9 recettes de 13,50 € à 29 €</small></span></summary>
+<ul class="tarifs">
+<li><span>Légumes</span><strong>13,50 €</strong></li>
+<li><span>Merguez</span><strong>15 €</strong></li>
+<li><span>Poulet fermier</span><strong>17 €</strong></li>
+<li><span>Kefta<small>Boulettes de bœuf</small></span><strong>17 €</strong></li>
+<li><span>Brochette d’agneau</span><strong>18 €</strong></li>
+<li><span>Duo<small>Poulet ou kefta + 2 merguez</small></span><strong>18 €</strong></li>
+<li><span>Mixte<small>1 brochette d’agneau et 2 merguez</small></span><strong>19 €</strong></li>
+<li><span>Méchoui<small>Épaule d’agneau</small></span><strong>25 €</strong></li>
+<li><span>Royal<small>4 viandes</small></span><strong>29 €</strong></li>
+<li><span>Supplément merguez</span><strong>1,50 €</strong></li>
+<li><span>Supplément kefta</span><strong>2,50 €</strong></li>
+</ul>
+</details>
+<p class="autres">Les autres jours, plat du jour à <strong>15 €</strong> ou à la carte.</p>
+<h3 class="chapitre">À la carte</h3>
+<details class="famille"><summary><span>Entrées</span></summary>
+<p class="precisions"><b class="etoile">✱</b> Au choix dans la formule du midi à 18 €</p>
+<ul class="tarifs">
+<li><span>Entrée du jour <b class="etoile" aria-label="Formule du midi">✱</b><small>Voir l’ardoise</small></span><strong>6,50 €</strong></li>
+<li><span>Œufs durs mayonnaise maison <b class="etoile" aria-label="Formule du midi">✱</b></span><strong>6 €</strong></li>
+<li><span>Pâté de campagne <b class="etoile" aria-label="Formule du midi">✱</b><small>Cornichons</small></span><strong>6 €</strong></li>
+<li><span>Filet de hareng <b class="etoile" aria-label="Formule du midi">✱</b><small>Pommes à l’huile</small></span><strong>7,50 €</strong></li>
+<li><span>Tomates, mozzarella di bufala</span><strong>9 €</strong></li>
+</ul>
+</details>
+<details class="famille"><summary><span>Plats</span></summary>
+<ul class="tarifs">
+<li><span>Plat du jour<small>Voir l’ardoise</small></span><strong>15 €</strong></li>
+<li><span>Poulet fermier rôti et son jus</span><strong>17 €</strong></li>
+<li><span>Andouillette grillée AAAAA<small>Moutarde</small></span><strong>17 €</strong></li>
+<li><span>Pièce du boucher<small>Frites maison, salade</small></span><strong>18 €</strong></li>
+<li><span>Steak à cheval<small>Frites maison, salade</small></span><strong>17,50 €</strong></li>
+<li><span>Burger au cheddar<small>Frites maison</small></span><strong>17 €</strong></li>
+<li><span>Crispy burger au poulet<small>Frites maison</small></span><strong>17 €</strong></li>
+<li><span>Tartare de bœuf</span><strong>18 €</strong></li>
+<li><span>Pavé de saumon<small>Pommes vapeur</small></span><strong>17,50 €</strong></li>
+<li><span>Carpaccio de bœuf<small>Parmesan et huile d’olive</small></span><strong>18,50 €</strong></li>
+<li><span>Burger végétarien<small>Frites maison</small></span><strong>17 €</strong></li>
+<li><span>Entrecôte grillée (300 g)<small>Sauce au poivre</small></span><strong>25 €</strong></li>
+<li><span>Côte de bœuf (1,2 kg)<small>Sur commande</small></span><strong>75 €</strong></li>
+</ul>
+</details>
+<details class="famille"><summary><span>Salades</span></summary>
+<ul class="tarifs">
+<li><span>Végétarienne<small>Légumes du marché</small></span><strong>15 €</strong></li>
+<li><span>Parisienne<small>Jambon blanc, emmental</small></span><strong>15,50 €</strong></li>
+<li><span>Chèvre chaud<small>Chèvre chaud sur toast</small></span><strong>16 €</strong></li>
+<li><span>César poulet<small>Poulet grillé, croûtons, parmesan</small></span><strong>16 €</strong></li>
+<li><span>Auvergnate<small>Jambon de pays, cantal</small></span><strong>17 €</strong></li>
+<li><span>Italienne<small>Jambon cru, tomates séchées, légumes grillés, mozzarella</small></span><strong>17 €</strong></li>
+</ul>
+</details>
+<details class="famille"><summary><span>Omelettes<small>Avec frites maison ou salade verte</small></span></summary>
+<ul class="tarifs">
+<li><span>Nature</span><strong>12,50 €</strong></li>
+<li><span>Fromage</span><strong>13,50 €</strong></li>
+<li><span>Jambon blanc</span><strong>14 €</strong></li>
+<li><span>Mixte</span><strong>15 €</strong></li>
+</ul>
+</details>
+<details class="famille"><summary><span>Croques<small>Avec frites maison ou salade verte</small></span></summary>
+<ul class="tarifs">
+<li><span>Croque-monsieur</span><strong>12,50 €</strong></li>
+<li><span>Croque-madame</span><strong>14 €</strong></li>
+</ul>
+</details>
+<details class="famille"><summary><span>Planches à partager</span></summary>
+<ul class="tarifs">
+<li><span>Charcuterie ou fromage</span><strong>17 €</strong></li>
+<li><span>La mixte</span><strong>19 €</strong></li>
+</ul>
+</details>
+<p class="script" style="font-size:1.55rem;margin:20px auto;color:var(--red)">Ici, on déglace, on émince, on épluche…<br>Bref, on cuisine !</p>
+</section>
+<section id="carte-desserts" aria-label="Desserts" hidden>
+<details class="famille" open><summary><span>Desserts</span></summary>
+<p class="precisions"><b class="etoile">✱</b> Au choix dans la formule du midi à 18 €</p>
+<ul class="tarifs">
+<li><span>Dessert du jour <b class="etoile" aria-label="Formule du midi">✱</b></span><strong>7 €</strong></li>
+<li><span>Crème brûlée <b class="etoile" aria-label="Formule du midi">✱</b></span><strong>7 €</strong></li>
+<li><span>Mousse au chocolat <b class="etoile" aria-label="Formule du midi">✱</b></span><strong>7 €</strong></li>
+<li><span>Tiramisu <b class="etoile" aria-label="Formule du midi">✱</b></span><strong>7 €</strong></li>
+<li><span>Île flottante <b class="etoile" aria-label="Formule du midi">✱</b></span><strong>7 €</strong></li>
+<li><span>Café gourmand</span><strong>9 €</strong></li>
+</ul>
+</details>
+<details class="famille" open><summary><span>Glaces et sorbets</span></summary>
+<ul class="tarifs">
+<li><span>1 boule</span><strong>3 €</strong></li>
+<li><span>2 boules</span><strong>5,50 €</strong></li>
+<li><span>3 boules</span><strong>7,50 €</strong></li>
+</ul>
+</details>
+<details class="famille" open><summary><span>Fromages<small>Saint-nectaire, camembert, cantal, emmental, bleu d’Auvergne, chèvre</small></span></summary>
+<ul class="tarifs">
+<li><span>Assiette de fromage</span><strong>5,50 €</strong></li>
+<li><span>Assortiment de 3 fromages</span><strong>9,50 €</strong></li>
+</ul>
+</details>
+</section>
+<section id="carte-boissons" aria-label="Boissons" hidden>
+<h3 class="chapitre">Happy Hours · 16 h à 21 h</h3>
+<details class="famille"><summary><span>Boissons fraîches</span></summary>
+<ul class="tarifs">
+<li><span>Coca-Cola, Coca Zero · 33 cl</span><strong>5 €</strong></li>
+<li><span>Perrier · 33 cl</span><strong>5 €</strong></li>
+<li><span>Orangina, Schweppes · 25 cl</span><strong>4,50 €</strong></li>
+<li><span>Jus de fruits · 25 cl</span><strong>4,50 €</strong></li>
+<li><span>Ice Tea · 25 cl</span><strong>4,50 €</strong></li>
+<li><span>Limonade, Vittel sirop, diabolo · 25 cl</span><strong>4,50 €</strong></li>
+<li><span>Fruits pressés</span><strong>5,50 €</strong></li>
+</ul>
+</details>
+<details class="famille"><summary><span>Eaux minérales</span></summary>
+<ul class="tarifs volumes">
+<li><span>Vittel<small>Eau plate</small></span><dl><div><dt>50 cl</dt><dd>5 €</dd></div><div><dt>100 cl</dt><dd>7 €</dd></div></dl></li>
+<li><span>San Pellegrino<small>Eau gazeuse</small></span><dl><div><dt>50 cl</dt><dd>6 €</dd></div><div><dt>100 cl</dt><dd>8 €</dd></div></dl></li>
+</ul>
+</details>
+<details class="famille"><summary><span>Boissons chaudes</span></summary>
+<ul class="tarifs">
+<li><span>Café expresso</span><strong>2,50 €</strong></li>
+<li><span>Café allongé, décaféiné, noisette</span><strong>2,70 €</strong></li>
+<li><span>Café américain</span><strong>5 €</strong></li>
+<li><span>Petit crème</span><strong>4 €</strong></li>
+<li><span>Grand crème</span><strong>4,50 €</strong></li>
+<li><span>Chocolat chaud</span><strong>4,50 €</strong></li>
+<li><span>Cappuccino</span><strong>6 €</strong></li>
+<li><span>Thés et infusions</span><strong>4,50 €</strong></li>
+<li><span>Viennoiserie et tartine</span><strong>2,50 €</strong></li>
+</ul>
+</details>
+<details class="famille"><summary><span>Apéritifs</span></summary>
+<ul class="tarifs">
+<li><span>Ricard, Pastis, Casanis · 2 cl</span><strong>4 €</strong></li>
+<li><span>Martini rosso ou bianco · 5 cl</span><strong>5 €</strong></li>
+<li><span>Campari, Suze, Porto · 5 cl</span><strong>5 €</strong></li>
+<li><span>Américano maison · 8 cl</span><strong>9 €</strong></li>
+<li><span>Kir sauvignon · 14 cl<small>IGP Pays d’Oc</small></span><strong>5 €</strong></li>
+<li><span>Kir royal · 12 cl<small>Au champagne AOC</small></span><strong>9 €</strong></li>
+<li><span>Champagne AOC Hourdry<small>Coupe de 12 cl</small></span><strong>8,50 €</strong></li>
+<li><span>Champagne AOC Hourdry<small>Bouteille de 75 cl</small></span><strong>50 €</strong></li>
+</ul>
+</details>
+<details class="famille"><summary><span>Bières pression</span></summary>
+<ul class="tarifs volumes">
+<li><span>Stella Artois</span><dl><div><dt>25 cl</dt><dd>4 €</dd></div><div><dt>50 cl</dt><dd>7 €</dd></div></dl></li>
+<li><span>1664</span><dl><div><dt>25 cl</dt><dd>5 €</dd></div><div><dt>50 cl</dt><dd>9 €</dd></div></dl></li>
+<li><span>Leffe</span><dl><div><dt>25 cl</dt><dd>5,50 €</dd></div><div><dt>50 cl</dt><dd>9,50 €</dd></div></dl></li>
+<li><span>Monaco</span><dl><div><dt>25 cl</dt><dd>4,30 €</dd></div><div><dt>50 cl</dt><dd>7,50 €</dd></div></dl></li>
+<li><span>Picon bière</span><dl><div><dt>25 cl</dt><dd>4,50 €</dd></div><div><dt>50 cl</dt><dd>8 €</dd></div></dl></li>
+</ul>
+</details>
+<details class="famille"><summary><span>Bières en bouteille · 25 cl</span></summary>
+<ul class="tarifs">
+<li><span>Super Bock</span><strong>4 €</strong></li>
+<li><span>Heineken</span><strong>5 €</strong></li>
+<li><span>Hoegaarden blanche</span><strong>4,50 €</strong></li>
+<li><span>Desperados</span><strong>5 €</strong></li>
+<li><span>1664 Pur sans alcool</span><strong>4 €</strong></li>
+</ul>
+</details>
+<details class="famille"><summary><span>Cocktails<small>Minimum 4 cl d’alcool par cocktail</small></span></summary>
+<ul class="tarifs">
+<li><span>Cuba Libre<small>Rhum blanc, Coca, citron vert</small></span><strong>8 €</strong></li>
+<li><span>Tequila Sunrise<small>Tequila, jus d’orange, grenadine</small></span><strong>8 €</strong></li>
+<li><span>Mojito<small>Rhum, menthe fraîche, sucre de canne, citron vert, eau gazeuse</small></span><strong>9,50 €</strong></li>
+<li><span>Long Island<small>Tequila, gin, vodka, rhum, Cointreau, Coca, jus de citron</small></span><strong>9,50 €</strong></li>
+<li><span>Paloma<small>Tequila, limonade, pamplemousse, jus de citron</small></span><strong>8 €</strong></li>
+<li><span>Spritz Prosecco<small>Aperol, prosecco, orange, eau gazeuse</small></span><strong>8 €</strong></li>
+<li><span>Spritz Champagne<small>Aperol, champagne, orange, eau gazeuse</small></span><strong>9,50 €</strong></li>
+<li><span>Spritz St-Germain<small>St-Germain, prosecco, eau gazeuse, citron</small></span><strong>9,50 €</strong></li>
+</ul>
+</details>
+<details class="famille"><summary><span>Whiskies · 4 cl</span></summary>
+<ul class="tarifs">
+<li><span>J&amp;B Blended</span><strong>7 €</strong></li>
+<li><span>Clan Campbell Blended</span><strong>7 €</strong></li>
+<li><span>Jameson<small>Irlande</small></span><strong>8 €</strong></li>
+<li><span>Johnnie Walker Red Label<small>Blended</small></span><strong>8 €</strong></li>
+<li><span>Jack Daniel’s<small>Tennessee Whiskey</small></span><strong>8 €</strong></li>
+<li><span>Four Roses<small>Bourbon</small></span><strong>8 €</strong></li>
+<li><span>Chivas Regal Blended</span><strong>9,50 €</strong></li>
+<li><span>Johnnie Walker Black Label<small>Blended</small></span><strong>9,50 €</strong></li>
+<li><span>Aberlour Single Malt</span><strong>10 €</strong></li>
+</ul>
+</details>
+<details class="famille"><summary><span>Spiritueux · 4 cl</span></summary>
+<ul class="tarifs">
+<li><span>Gin, vodka, tequila</span><strong>8 €</strong></li>
+<li><span>Rhum blanc</span><strong>8 €</strong></li>
+<li><span>Vodka Absolut</span><strong>8,50 €</strong></li>
+<li><span>Gin Bombay Sapphire</span><strong>9,50 €</strong></li>
+<li><span>Rhum Don Papa</span><strong>9,50 €</strong></li>
+<li><span>Rhum Diplomático</span><strong>9,50 €</strong></li>
+</ul>
+</details>
+<details class="famille"><summary><span>Digestifs · 5 cl</span></summary>
+<ul class="tarifs">
+<li><span>Limoncello</span><strong>7 €</strong></li>
+<li><span>Get 27, Get 31</span><strong>7 €</strong></li>
+<li><span>Baileys, Malibu</span><strong>7 €</strong></li>
+<li><span>Cointreau</span><strong>7 €</strong></li>
+<li><span>Calvados VS</span><strong>7,50 €</strong></li>
+<li><span>Armagnac, cognac VSOP</span><strong>9,50 €</strong></li>
+<li><span>Poire Williams</span><strong>9,50 €</strong></li>
+</ul>
+</details>
+<p class="note">L’abus d’alcool est dangereux pour la santé. À consommer avec modération.</p>
+</section>
+<section id="carte-vins" aria-label="Vins" hidden>
+<details class="famille"><summary><span>Rouges<small>7 vins</small></span></summary>
+<ul class="tarifs volumes">
+<li><span>Côtes du Rhône AOP · Pure Garrigue<small>Souple et fruité, fruit compoté.</small></span><dl><div><dt>14 cl</dt><dd>4,50 €</dd></div><div><dt>25 cl</dt><dd>7,50 €</dd></div><div><dt>50 cl</dt><dd>15 €</dd></div></dl></li>
+<li><span>Bordeaux AOP · Moulin de Labordes<small>Charnu et enrobé, nez de fruits noirs et de torréfaction.</small></span><dl><div><dt>14 cl</dt><dd>5 €</dd></div><div><dt>25 cl</dt><dd>8,50 €</dd></div><div><dt>50 cl</dt><dd>16,50 €</dd></div><div><dt>75 cl</dt><dd>24 €</dd></div></dl></li>
+<li><span>Brouilly AOP · Château de Corcelles, Vieilles Vignes<small>Arômes gourmands de fruits bien mûrs, souple, frais et charnu.</small></span><dl><div><dt>14 cl</dt><dd>5 €</dd></div><div><dt>25 cl</dt><dd>8,50 €</dd></div><div><dt>50 cl</dt><dd>16,50 €</dd></div><div><dt>75 cl</dt><dd>25 €</dd></div></dl></li>
+<li><span>Bourgueil AOP · Prestige et Tradition<small>Fruité et croquant, nez de bois de ronce et de framboise.</small></span><dl><div><dt>14 cl</dt><dd>5 €</dd></div><div><dt>25 cl</dt><dd>8,50 €</dd></div><div><dt>50 cl</dt><dd>16,50 €</dd></div><div><dt>75 cl</dt><dd>25 €</dd></div></dl></li>
+<li><span>IGP Pays d’Oc · Le Versant, pinot noir<small>Souple, léger et fruité, nez de framboise.</small></span><dl><div><dt>75 cl</dt><dd>27 €</dd></div></dl></li>
+<li><span>Pic Saint-Loup AOP · Château Lancyre, Clos des Combes<small>Souple et plein, tanins soyeux, cerise à l’eau-de-vie, notes mentholées.</small></span><dl><div><dt>75 cl</dt><dd>32 €</dd></div></dl></li>
+<li><span>Crozes-Hermitage AOP · Famille Belle, Cuvée du Peizon<small>Tanins bien enrobés, nez de fruits rouges et de fève de cacao.</small></span><dl><div><dt>75 cl</dt><dd>36 €</dd></div></dl></li>
+</ul>
+</details>
+<details class="famille"><summary><span>Blancs<small>4 vins</small></span></summary>
+<ul class="tarifs volumes">
+<li><span>IGP Pays d’Oc · Saint Clair, sauvignon<small>Sec et frais, notes d’agrumes.</small></span><dl><div><dt>14 cl</dt><dd>4,50 €</dd></div><div><dt>25 cl</dt><dd>7,50 €</dd></div><div><dt>50 cl</dt><dd>15 €</dd></div></dl></li>
+<li><span>IGP Pays d’Oc · Eden Roc, chardonnay<small>Souple, frais, floral.</small></span><dl><div><dt>14 cl</dt><dd>5 €</dd></div><div><dt>25 cl</dt><dd>8,50 €</dd></div><div><dt>50 cl</dt><dd>16,50 €</dd></div><div><dt>75 cl</dt><dd>25 €</dd></div></dl></li>
+<li><span>IGP Pays d’Oc · Le Versant, viognier<small>Souple et frais, nez d’abricot et de citron.</small></span><dl><div><dt>14 cl</dt><dd>5 €</dd></div><div><dt>25 cl</dt><dd>8,50 €</dd></div><div><dt>50 cl</dt><dd>16,50 €</dd></div><div><dt>75 cl</dt><dd>25 €</dd></div></dl></li>
+<li><span>Petit Chablis AOP · Christophe Patrice</span><dl><div><dt>14 cl</dt><dd>7 €</dd></div><div><dt>25 cl</dt><dd>12 €</dd></div><div><dt>50 cl</dt><dd>22 €</dd></div><div><dt>75 cl</dt><dd>34 €</dd></div></dl></li>
+</ul>
+</details>
+<details class="famille"><summary><span>Rosés<small>4 vins</small></span></summary>
+<ul class="tarifs volumes">
+<li><span>IGP Pays d’Oc · Le Sudiste, cinsault<small>Très pâle, très frais, nez de baies acidulées.</small></span><dl><div><dt>14 cl</dt><dd>5 €</dd></div><div><dt>25 cl</dt><dd>8,50 €</dd></div><div><dt>50 cl</dt><dd>16,50 €</dd></div><div><dt>75 cl</dt><dd>25 €</dd></div></dl></li>
+<li><span>IGP Méditerranée · Ponton n° 7<small>Très pâle, frais et croquant, une vraie gourmandise !</small></span><dl><div><dt>14 cl</dt><dd>6 €</dd></div><div><dt>25 cl</dt><dd>9,50 €</dd></div><div><dt>50 cl</dt><dd>18 €</dd></div><div><dt>75 cl</dt><dd>27 €</dd></div></dl></li>
+<li><span>Côtes de Provence AOP · Château La Tour de l’Évêque, Sainte-Anne<small>Soyeux et tendre, notes d’agrumes, de pêche et finale réglissée.</small></span><dl><div><dt>75 cl</dt><dd>30 €</dd></div></dl></li>
+<li><span>Boulaouane Gris · Maroc</span><dl><div><dt>14 cl</dt><dd>5 €</dd></div><div><dt>25 cl</dt><dd>8,50 €</dd></div><div><dt>50 cl</dt><dd>16,50 €</dd></div><div><dt>75 cl</dt><dd>25 €</dd></div></dl></li>
+</ul>
+</details>
+<p class="note">L’abus d’alcool est dangereux pour la santé. À consommer avec modération.</p>
+</section>
+<p class="note">Prix nets en euros, taxes et service compris.<br>Carte bancaire à partir de 5 €.</p>
 <div class="gallery assiettes" role="region" aria-label="Nos assiettes" aria-roledescription="rouleau de photos">
 <div class="ruban">
 <button class="tirage"><img loading="lazy" src="08-salade-au-melon.webp" width="768" height="824" style="aspect-ratio:768/824" alt="Salade de melon, pastèque, concombre et tomates cerises"><span class="legende"><span class="script" style="--size:12cqw">Melon et pastèque</span></span></button>
@@ -577,6 +829,25 @@ $('.house a[href="#film"]').addEventListener('click',e=>{
 document.addEventListener('click',e=>{if(!toggle.contains(e.target))menu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!nav.hidden){menu(false);toggle.focus()}});
 document.addEventListener('focusin',e=>{if(!nav.hidden&&!e.target.closest('header'))menu(false)});
+
+const carte=$('#carte'), rubriques=all('.rubriques button');
+function choisirRubrique(active){
+ for(const btn of rubriques){
+  btn.setAttribute('aria-pressed',String(btn===active));
+  document.getElementById(btn.getAttribute('aria-controls')).hidden=btn!==active;
+ }
+ carte.scrollTop=0;
+}
+rubriques.forEach(btn=>btn.onclick=()=>choisirRubrique(btn));
+carte.addEventListener('close',()=>{
+ choisirRubrique(rubriques[0]);
+ const url=new URL(location.href);
+ if(url.searchParams.has('carte')){
+  url.searchParams.delete('carte');
+  history.replaceState(history.state,'',url);
+ }
+});
+if(new URLSearchParams(location.search).has('carte'))carte.showModal();
 all('[data-show]').forEach(btn=>btn.onclick=()=>{
  const box=document.getElementById(btn.dataset.show);
  if(nav.contains(btn)){menu(false);toggle.focus()}
