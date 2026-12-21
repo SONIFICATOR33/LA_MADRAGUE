@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>
 // Arrivée sur l’accueil, y compris via les anciens liens vers une rubrique.
@@ -21,7 +22,7 @@ if(performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){
 }
 </script>
 <title>La Madrague · Bistrot de quartier à Paris 15ᵉ</title>
-<meta name="theme-color" content="#fff9ee">
+<meta name="theme-color" content="#fffaf0">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="La Madrague, le bistrot de quartier de Karim et Faziha au 155 bis rue de la Convention à Paris. La carte, les horaires, l’itinéraire et le téléphone pour réserver.">
 <style>
@@ -29,7 +30,8 @@ if(performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){
 @font-face{font-display:swap;font-family:DM;src:url(dm-sans.woff)}
 @font-face{font-display:swap;font-family:DM;src:url(dm-sans-bold.woff);font-weight:700}
 @font-face{font-display:swap;font-family:Caveat;src:url(caveat-bold.woff);font-weight:700}
-:root{--red:#af2324;--deep:#851a1f;--cream:#fffaf0;--ink:#30251e;--edge:clamp(20px,4.7vw,100px);--head:84px;--paper:#fbf4e7;scroll-behavior:smooth;scroll-padding-top:var(--head)}
+/* Conserver les couleurs du bistrot quand le navigateur propose un thème sombre automatique. */
+:root{color-scheme:only light;background:var(--cream);--red:#af2324;--deep:#851a1f;--cream:#fffaf0;--ink:#30251e;--edge:clamp(20px,4.7vw,100px);--head:84px;--paper:#fbf4e7;scroll-behavior:smooth;scroll-padding-top:var(--head)}
 *{box-sizing:border-box}
 body,h1,h2,h3,p,figure,blockquote{margin:0}
 body{background:var(--cream);font:1rem/1.5 DM,Arial,sans-serif;color:var(--ink)}
@@ -68,7 +70,14 @@ h1{font-size:clamp(2.5rem,4.85vw,5.55rem);letter-spacing:-.055em;padding-right:.
 .lead .action{min-width:192px}
 .seal{width:clamp(120px,10.4vw,182px);position:absolute;right:5.4%;top:7%;transform:rotate(9deg);color:var(--red);transition:transform .2s;filter:drop-shadow(0 3px 4px #391c0036)}
 .seal:hover{transform:rotate(2deg) scale(1.04)}
-.seal svg{width:100%;height:auto}
+/* Fond et prix partagent la même palette, y compris si Android recolore les textes. */
+.seal-ink{display:flex;flex-direction:column;justify-content:center;align-items:center;width:100%;aspect-ratio:1;position:relative;background:var(--deep);color:var(--cream);text-transform:uppercase;font:700 11px/1.1 DM,Arial,sans-serif;letter-spacing:.07em;
+ --bord:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 140'%3E%3Cpath d='M136.00 70.00Q142.38 79.53 133.75 87.08Q137.44 97.94 127.16 103.00Q127.91 114.44 116.67 116.67Q114.44 127.91 103.00 127.16Q97.94 137.44 87.08 133.75Q79.53 142.38 70.00 136.00Q60.47 142.38 52.92 133.75Q42.06 137.44 37.00 127.16Q25.56 127.91 23.33 116.67Q12.09 114.44 12.84 103.00Q2.56 97.94 6.25 87.08Q-2.38 79.53 4.00 70.00Q-2.38 60.47 6.25 52.92Q2.56 42.06 12.84 37.00Q12.09 25.56 23.33 23.33Q25.56 12.09 37.00 12.84Q42.06 2.56 52.92 6.25Q60.47 -2.38 70.00 4.00Q79.53 -2.38 87.08 6.25Q97.94 2.56 103.00 12.84Q114.44 12.09 116.67 23.33Q127.91 25.56 127.16 37.00Q137.44 42.06 133.75 52.92Q142.38 60.47 136.00 70.00Z'/%3E%3C/svg%3E");
+ -webkit-mask:var(--bord) center/contain no-repeat;mask:var(--bord) center/contain no-repeat}
+.seal-ink::before{content:"";position:absolute;inset:7%;border-radius:50%;border:1px solid currentColor;opacity:.72}
+.seal-ink strong{font:700 2.8em/1.08 Fraunces,Georgia,serif;letter-spacing:-.05em}
+.seal-ink strong span{font-size:.77em;margin-left:.08em}
+@media(forced-colors:active){.seal-ink{-webkit-mask:none;mask:none}.seal-ink::before{display:none}}
 .gingham{height:30px;background-color:#fffaf0;background-image:repeating-linear-gradient(90deg,#c02c32a6 0 15px,transparent 15px 30px),repeating-linear-gradient(#c02c327a 0 15px,transparent 15px 30px);position:relative}
 .gingham:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent 0 1px,#fffcf124 1px 2px)}
 .find{grid-template-columns:55fr 45fr;min-height:400px}
@@ -228,9 +237,13 @@ footer{flex-direction:column;gap:15px;padding:34px 16px}
 .dhead{padding:6px 8px 6px 18px}
 .dhead h2{font-size:1.75rem}
 }
+@media(max-width:425px){
+ header{padding-inline:clamp(10px,calc(10vw - 26px),16px)}
+ header,header .together{gap:clamp(2px,calc(5vw - 16px),5px)}
+ header .brand{font-size:min(7.5vw,calc(13vw - 20px))}
+}
 @media(max-width:375px){
 :root{--edge:12px}
-header,header .together{gap:2px}
 .actions .action{font-size:.9rem;padding-inline:9px}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::after{transition:none!important}}
@@ -267,7 +280,7 @@ header,header .together{gap:2px}
 /* Bouton de la carte et prix du midi */
 .lead-actions{display:flex;align-items:center;justify-content:center;gap:clamp(13px,1.35vw,25px)}
 .lead .punch{margin-bottom:20px}
-.lead .seal{position:static;width:clamp(86px,7vw,114px);flex:none}
+.lead .seal{position:static;width:clamp(96px,7vw,114px);flex:none}
 .hero .lead{padding-block:32px}
 /* La même bande de tirages défile dans chaque rubrique. */
 .gallery{min-width:0;width:100%;display:flex;flex-direction:column;justify-content:center;align-items:stretch;padding:22px 0}
@@ -296,7 +309,10 @@ header,header .together{gap:2px}
 @media(max-width:740px){
  .hero .lead{padding:22px 14px 0}
  .lead .punch{margin-bottom:16px}
- .lead .seal{width:78px}
+ .lead .seal{width:clamp(84px,23vw,94px)}
+ .seal-ink{font-size:clamp(9px,2.52vw,10px)}
+ .lead-actions{max-width:100%;flex-wrap:wrap}
+ .lead .action{padding-inline:18px}
  .house .info{padding-bottom:10px}
  .gallery{padding:4px 0 22px}
  .hero .ruban,.house .ruban{--h:clamp(155px,45vw,269px)}
@@ -393,7 +409,7 @@ header,header .together{gap:2px}
 <svg viewBox="0 0 150 12" aria-hidden="true"><path d="M2 9Q65 -2 148 5Q64 4 16 11" fill="currentColor"/></svg></p>
 <div class="lead-actions"><button class="action" data-show="carte"><svg class="ico"><use href="#menu"/></svg>Voir la carte</button>
 <button class="seal" data-show="carte" aria-label="Découvrir la formule du midi à 18 euros">
-<svg viewBox="0 0 140 140" aria-hidden="true"><path fill="var(--cream)" d="M136.00 70.00Q142.38 79.53 133.75 87.08Q137.44 97.94 127.16 103.00Q127.91 114.44 116.67 116.67Q114.44 127.91 103.00 127.16Q97.94 137.44 87.08 133.75Q79.53 142.38 70.00 136.00Q60.47 142.38 52.92 133.75Q42.06 137.44 37.00 127.16Q25.56 127.91 23.33 116.67Q12.09 114.44 12.84 103.00Q2.56 97.94 6.25 87.08Q-2.38 79.53 4.00 70.00Q-2.38 60.47 6.25 52.92Q2.56 42.06 12.84 37.00Q12.09 25.56 23.33 23.33Q25.56 12.09 37.00 12.84Q42.06 2.56 52.92 6.25Q60.47 -2.38 70.00 4.00Q79.53 -2.38 87.08 6.25Q97.94 2.56 103.00 12.84Q114.44 12.09 116.67 23.33Q127.91 25.56 127.16 37.00Q137.44 42.06 133.75 52.92Q142.38 60.47 136.00 70.00Z"/><circle cx="70" cy="70" r="60.5" fill="none" stroke="currentColor" stroke-width="1.3"/><g text-anchor="middle" fill="currentColor" font-family="DM" font-weight="700" font-size="13" letter-spacing="1.6"><text x="70" y="43">FORMULE</text><text x="69" y="87" font-family="Fraunces" font-size="45" letter-spacing="-2">18<tspan font-size="34" dx="3">€</tspan></text><text x="70" y="107">DU MIDI</text></g></svg>
+<span class="seal-ink" aria-hidden="true">Formule<strong>18<span>€</span></strong>du midi</span>
 </button></div>
 </div>
 <div class="gallery" role="region" aria-label="La salle, la terrasse, Brigitte Bardot et nos assiettes" aria-roledescription="rouleau de photos">
