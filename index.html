@@ -23,7 +23,7 @@ if(performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){
 <title>La Madrague · Bistrot de quartier à Paris 15ᵉ</title>
 <meta name="theme-color" content="#fff9ee">
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="La Madrague, le bistrot de quartier de Karim et Faziha au 155 bis rue de la Convention à Paris. La carte, l’itinéraire et le téléphone pour réserver.">
+<meta name="description" content="La Madrague, le bistrot de quartier de Karim et Faziha au 155 bis rue de la Convention à Paris. La carte, les horaires, l’itinéraire et le téléphone pour réserver.">
 <style>
 @font-face{font-display:swap;font-family:Fraunces;src:url(fraunces-bold.woff);font-weight:700}
 @font-face{font-display:swap;font-family:DM;src:url(dm-sans.woff)}
@@ -146,7 +146,23 @@ body:has(dialog[open]){overflow:hidden}
 .close:hover{background:#f9e6d9}
 .dbody{padding:22px 30px 28px;text-align:center}
 .menuprice{font:700 1.65rem/1.2 Fraunces,Georgia,serif;color:var(--red);margin:0 0 6px}
-.menuprice+p{font-size:1.08rem}
+.horaires{max-width:23rem;margin:26px auto 0}
+.horaires h3,.semaine h3{display:flex;align-items:center;gap:14px;font-size:1.55rem;letter-spacing:-.03em}
+.horaires h3:before,.horaires h3:after,.semaine h3:before,.semaine h3:after{content:"";flex:1;height:1px;background:#ae252452}
+.horaires dl{margin:8px 0 0}
+.horaires dl div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:4px 0;text-align:left}
+.horaires dt{font-weight:700}
+.horaires dd{margin:0;text-align:right}
+.horaires dl div+div{border-top:1px dotted #ae252447}
+.midi{background:var(--paper);border:1px solid #ae252440;border-radius:8px;padding:16px 6px}
+.midi h3{font-size:clamp(1.3rem,6.2vw,1.65rem);letter-spacing:-.03em}
+.choix{margin:7px 0}
+.choix em{font-family:Fraunces,Georgia,serif;color:var(--red)}
+.hors{font-size:.94rem;color:var(--deep);font-weight:700}
+.semaine{max-width:28rem;margin:24px auto 16px;border-bottom:1px solid #ae252452;padding-bottom:18px;text-wrap:balance}
+.semaine h4{margin:16px auto 2px;color:var(--deep);font-size:.87rem;letter-spacing:.08em;text-transform:uppercase}
+.semaine .recettes{font-size:.95rem;max-width:23rem;margin:5px auto 0}
+@media(max-width:375px){.horaires{font-size:.92rem}.semaine h3{font-size:1.35rem}.hors{font-size:.88rem}}
 .menulist{margin:24px auto}
 .menulist h3{margin:24px auto 10px;font-size:1.5rem;letter-spacing:-.03em}
 .menulist p{margin:5px 0;line-height:1.35}
@@ -319,14 +335,14 @@ header,header .together{gap:2px}
 <symbol id="map" viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17"/></symbol>
 </defs></svg>
 <header>
-<a href="#acces" class="location" aria-label="Accès au 155 bis rue de la Convention, Paris 15e"><svg class="ico"><use href="#pin"/></svg><span>155 bis rue de la Convention, Paris 15ᵉ</span></a>
+<a href="#acces" class="location" aria-label="Accès et horaires au 155 bis rue de la Convention, Paris 15e"><svg class="ico"><use href="#pin"/></svg><span>155 bis rue de la Convention, Paris 15ᵉ</span></a>
 <a class="brand" href="#accueil">LA MADRAGUE</a>
 <div class="together"><a class="phone" href="tel:+33148288786" aria-label="Appeler le 01 48 28 87 86 pour réserver"><svg class="ico"><use href="#tel"/></svg><span>01 48 28 87 86</span></a>
 <button class="hamb" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navigation"><svg class="ico"><use href="#nav"/></svg></button></div>
 <nav id="navigation" hidden aria-label="Rubriques">
 <a href="#accueil">Notre cuisine</a>
 <button data-show="carte">La carte</button>
-<a href="#acces">Nous trouver</a>
+<a href="#acces">Accès et horaires</a>
 <a href="#bistrot">Chez Karim et Faziha</a>
 <a href="#film">Nos soirées</a>
 <a href="#comptoir">Les mots du comptoir</a>
@@ -411,6 +427,14 @@ header,header .together{gap:2px}
 <div class="actions">
 <a class="action directions" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&amp;destination=La+Madrague+155+bis+rue+de+la+Convention+75015+Paris"><svg class="ico"><use href="#route"/></svg>Itinéraire</a>
 <a class="action outline" href="tel:+33148288786"><svg class="ico"><use href="#tel"/></svg>01 48 28 87 86</a></div>
+<div class="horaires">
+<h3>Horaires</h3>
+<dl>
+<div><dt>Lundi</dt><dd>Midi uniquement</dd></div>
+<div><dt>Du mardi au samedi</dt><dd>Midi et soir</dd></div>
+<div><dt>Dimanche</dt><dd>Fermé</dd></div>
+</dl>
+</div>
 </div>
 </section>
 <section class="house split" id="bistrot" aria-labelledby="vie">
@@ -480,8 +504,24 @@ header,header .together{gap:2px}
 <dialog id="carte" aria-labelledby="titre-carte">
 <div class="dhead"><h2 id="titre-carte">La carte</h2><button class="close" aria-label="Fermer la carte" autofocus><svg class="ico"><use href="#cross"/></svg></button></div>
 <div class="dbody">
-<p class="menuprice">Formule du midi · 18 €</p>
-<p>Entrée + plat ou plat + dessert</p>
+<section class="midi" aria-labelledby="titre-midi">
+<h3 class="menuprice" id="titre-midi">Formule du midi · 18 €</h3>
+<p><strong>Du lundi au samedi midi</strong></p>
+<p class="choix">Entrée + plat du jour<br><em>ou</em> plat du jour + dessert</p>
+<p class="hors">Hors tête de veau et couscous</p>
+</section>
+<section class="semaine" aria-labelledby="titre-semaine">
+<h3 id="titre-semaine">Les spécialités</h3>
+<h4>Mardi</h4>
+<p>Tête de veau, sauce gribiche</p>
+<p><strong>18 €</strong> le plat seul</p>
+<h4>Jeudi et vendredi</h4>
+<p>Couscous traditionnel maison</p>
+<p>9 recettes de <strong>13,50 € à 29 €</strong></p>
+<p class="recettes">Légumes, merguez, poulet, kefta, agneau, duo, mixte, méchoui ou royal.</p>
+<h4>Les autres jours</h4>
+<p>Plat du jour à <strong>15 €</strong> ou à la carte</p>
+</section>
 <p class="script" style="font-size:1.55rem;margin-top:8px;color:var(--red)">Ici, on déglace, on émince, on épluche…<br>Bref, on cuisine !</p>
 <p class="note">La sélection du midi varie selon l’ardoise.<br>Voici quelques classiques de la maison.</p><div class="menulist">
 <h3>Les entrées</h3>
@@ -495,9 +535,6 @@ header,header .together{gap:2px}
 <p>Bœuf bourguignon</p>
 <p>Onglet à l’échalote</p>
 <p>Les burgers de ouf</p>
-<h3>Les rendez-vous de la semaine</h3>
-<p><strong>Mardi</strong> · Tête de veau, sauce gribiche</p>
-<p><strong>Jeudi et vendredi</strong> · Couscous maison</p>
 <h3>Les desserts</h3>
 <p>Mousse au chocolat · Crème brûlée</p>
 <p>Tiramisu · Île flottante</p>
