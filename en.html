@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="color-scheme" content="only light">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>
+// Arrivée sur l’accueil, y compris via les anciens liens vers une rubrique.
+// Les ancres du menu et les retours dans l’historique restent utilisables.
+if(performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){
+ if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);
+ if('scrollRestoration' in history)history.scrollRestoration='manual';
+ let interaction=false;
+ const touched=()=>{interaction=true};
+ const events=['pointerdown','touchstart','keydown','wheel'];
+ for(const ev of events)window.addEventListener(ev,touched,{passive:true,once:true});
+ window.addEventListener('pageshow',event=>{
+  for(const ev of events)window.removeEventListener(ev,touched);
+  if(!interaction&&!location.hash&&!event.persisted)window.scrollTo({top:0,behavior:'instant'});
+  requestAnimationFrame(()=>{if('scrollRestoration' in history)history.scrollRestoration='auto'});
+ },{once:true});
+}
+</script>
+<title>La Madrague · Neighbourhood bistro in Paris’s 15th arrondissement</title>
+<meta name="theme-color" content="#fffaf0">
+<link rel="canonical" href="https://lamadrague.fr/en.html">
+<link rel="alternate" hreflang="fr" href="https://lamadrague.fr/">
+<link rel="alternate" hreflang="en" href="https://lamadrague.fr/en.html">
+<link rel="alternate" hreflang="x-default" href="https://lamadrague.fr/">
+<meta name="description" content="Visit Karim and Faziha’s Paris bistro at 155 bis rue de la Convention for home cooking, a €18 set lunch and traditional couscous on Thursdays and Fridays.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:url" content="https://lamadrague.fr/en.html">
+<meta property="og:title" content="La Madrague · Neighbourhood bistro in Paris’s 15th arrondissement">
+<meta property="og:description" content="Join Karim and Faziha at 155 bis rue de la Convention. See the menu, check opening hours and call to book a table.">
+<meta property="og:image" content="https://lamadrague.fr/la-madrague-karim-faziha.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1152">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="Karim and Faziha smiling behind the bar at La Madrague">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="La Madrague · Neighbourhood bistro in Paris’s 15th arrondissement">
+<meta name="twitter:description" content="Join Karim and Faziha at 155 bis rue de la Convention. See the menu, check opening hours and call to book a table.">
+<meta name="twitter:image" content="https://lamadrague.fr/la-madrague-karim-faziha.jpg">
+<meta name="twitter:image:alt" content="Karim and Faziha smiling behind the bar at La Madrague">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "@id": "https://lamadrague.fr/#restaurant",
+  "name": "La Madrague",
+  "url": "https://lamadrague.fr/en.html",
+  "image": [
+    "https://lamadrague.fr/01-la-madrague.webp",
+    "https://lamadrague.fr/grande-table.webp",
+    "https://lamadrague.fr/02-les-salades.webp"
+  ],
+  "telephone": "+33148288786",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "155 bis rue de la Convention",
+    "postalCode": "75015",
+    "addressLocality": "Paris",
+    "addressCountry": "FR"
+  },
+  "servesCuisine": "French bistro cooking",
+  "priceRange": "€€",
+  "menu": "https://lamadrague.fr/en.html?carte"
+}
+</script>
+<style>
+@font-face{font-display:swap;font-family:Fraunces;src:url(fraunces-bold.woff);font-weight:700}
+@font-face{font-display:swap;font-family:DM;src:url(dm-sans.woff)}
+@font-face{font-display:swap;font-family:DM;src:url(dm-sans-bold.woff);font-weight:700}
+@font-face{font-display:swap;font-family:Caveat;src:url(caveat-bold.woff);font-weight:700}
+/* Conserver les couleurs du bistrot quand le navigateur propose un thème sombre automatique. */
+:root{color-scheme:only light;background:var(--cream);--red:#af2324;--deep:#851a1f;--cream:#fffaf0;--ink:#30251e;--edge:clamp(20px,4.7vw,100px);--head:84px;--paper:#fbf4e7;scroll-behavior:smooth;scroll-padding-top:var(--head)}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure,blockquote{margin:0}
+body{background:var(--cream);font:1rem/1.5 DM,Arial,sans-serif;color:var(--ink)}
+button,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{border:none;background:none;padding:0}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #337db0;outline-offset:3px}
+svg{display:block;flex-shrink:0}
+.ico{width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+h1,h2,h3,.brand,.serif{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.03;color:var(--red);letter-spacing:-.05em}
+.script{font:700 2rem/1.08 Caveat,cursive}
+header{height:var(--head);display:grid;grid-template-columns:1fr auto 1fr;column-gap:12px;align-items:center;padding:0 var(--edge);background:var(--cream);border-bottom:1px solid #b642394f;position:sticky;top:0;z-index:10}
+.brand{font-size:clamp(2.15rem,3.55vw,3.95rem);letter-spacing:-.042em;white-space:nowrap;line-height:1}
+.location,.phone,.together{display:flex;gap:.6em;align-items:center;font-weight:700}
+.location,.phone{min-height:44px;width:fit-content}
+header .location span{text-wrap:balance}
+.location .ico,.phone .ico,.hamb{color:var(--red)}
+.location:hover,.phone:hover,.simple:hover{color:var(--red);text-decoration:underline;text-underline-offset:4px}
+.together{justify-self:end;gap:clamp(18px,2.6vw,48px)}
+.hamb,.close{width:46px;height:46px;display:grid;place-items:center}
+.hamb{margin-right:-9px}
+.hamb .ico{width:30px;height:30px}
+#navigation{position:absolute;right:var(--edge);top:calc(100% - 1px);background:var(--cream);box-shadow:0 12px 25px #2b0d0524;border:1px solid #b6423966;width:min(320px,100%);padding:10px 24px 12px;border-radius:0 0 7px 7px}
+#navigation>*{display:block;text-align:left;width:100%;padding:14px 0;color:var(--deep);font:bold 1.35rem Fraunces,serif}
+#navigation>*+*{border-top:1px solid #b6423933}
+#navigation>*:hover{color:var(--red);text-decoration:underline}
+.split{display:grid;grid-template-columns:45fr 55fr}
+.hero{min-height:clamp(485px,39vw,680px)}
+.lead{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:42px 18px 48px;background:var(--cream)}
+.cloche{color:var(--red);width:clamp(128px,10.6vw,184px);height:auto;margin-bottom:18px}
+h1{font-size:clamp(2.5rem,4.85vw,5.55rem);letter-spacing:-.055em;padding-right:.05em}
+.action{display:inline-flex;gap:11px;align-items:center;justify-content:center;padding:0 26px;min-height:52px;color:var(--cream);background:var(--red);border-radius:7px;font-size:1.05rem;font-weight:700;transition:background .2s,transform .2s}
+.action:hover{background:var(--deep);transform:translateY(-2px)}
+.lead .action{min-width:192px}
+.seal{width:clamp(120px,10.4vw,182px);position:absolute;right:5.4%;top:7%;transform:rotate(9deg);color:var(--red);transition:transform .2s;filter:drop-shadow(0 3px 4px #391c0036)}
+.seal:hover{transform:rotate(2deg) scale(1.04)}
+/* Fond et prix partagent la même palette, y compris si Android recolore les textes. */
+.seal-ink{display:flex;flex-direction:column;justify-content:center;align-items:center;width:100%;aspect-ratio:1;position:relative;background:var(--deep);color:var(--cream);text-transform:uppercase;font:700 11px/1.1 DM,Arial,sans-serif;letter-spacing:.07em;
+ --bord:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 140'%3E%3Cpath d='M136.00 70.00Q142.38 79.53 133.75 87.08Q137.44 97.94 127.16 103.00Q127.91 114.44 116.67 116.67Q114.44 127.91 103.00 127.16Q97.94 137.44 87.08 133.75Q79.53 142.38 70.00 136.00Q60.47 142.38 52.92 133.75Q42.06 137.44 37.00 127.16Q25.56 127.91 23.33 116.67Q12.09 114.44 12.84 103.00Q2.56 97.94 6.25 87.08Q-2.38 79.53 4.00 70.00Q-2.38 60.47 6.25 52.92Q2.56 42.06 12.84 37.00Q12.09 25.56 23.33 23.33Q25.56 12.09 37.00 12.84Q42.06 2.56 52.92 6.25Q60.47 -2.38 70.00 4.00Q79.53 -2.38 87.08 6.25Q97.94 2.56 103.00 12.84Q114.44 12.09 116.67 23.33Q127.91 25.56 127.16 37.00Q137.44 42.06 133.75 52.92Q142.38 60.47 136.00 70.00Z'/%3E%3C/svg%3E");
+ -webkit-mask:var(--bord) center/contain no-repeat;mask:var(--bord) center/contain no-repeat}
+.seal-ink::before{content:"";position:absolute;inset:7%;border-radius:50%;border:1px solid currentColor;opacity:.72}
+.seal-ink strong{font:700 2.8em/1.08 Fraunces,Georgia,serif;letter-spacing:-.05em}
+.seal-ink strong span{font-size:.77em;margin-left:.08em}
+@media(forced-colors:active){.seal-ink{-webkit-mask:none;mask:none}.seal-ink::before{display:none}}
+.gingham{height:30px;background-color:#fffaf0;background-image:repeating-linear-gradient(90deg,#c02c32a6 0 15px,transparent 15px 30px),repeating-linear-gradient(#c02c327a 0 15px,transparent 15px 30px);position:relative}
+.gingham:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent 0 1px,#fffcf124 1px 2px)}
+.find{grid-template-columns:55fr 45fr;min-height:400px}
+.map{position:relative;overflow:hidden;background:#efe8d5;isolation:isolate;min-height:380px}
+.sketch,.tiles,.mapnote{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.map{--scale:clamp(650px,66vw,1200px)}
+.sketch{width:var(--scale);height:auto;aspect-ratio:960/500;left:46%;top:42%;transform:translate(-50%,-50%)}
+.walk{position:absolute;left:46%;top:42%;width:calc(var(--scale)*295/960);height:auto}
+.diagram{position:absolute;right:9px;bottom:6px;color:#625b50;font-size:12px;background:#fffaf0eb;padding:2px 6px}
+.map.live .walk,.map.live .diagram{display:none}
+@media(min-width:741px) and (max-width:980px){.map{--scale:610px}}
+@media(max-width:740px){.map{--scale:clamp(525px,155vw,810px)}.metro{font-size:.92rem}}
+@media(max-width:375px){.map{--scale:490px}.metro{font-size:.86rem;gap:5px}}
+
+.tiles{opacity:0;transition:opacity .4s;filter:saturate(.6) sepia(.24) brightness(1.02)}
+.tiles img{position:absolute;width:256px;height:256px}
+.mapnote{color:var(--red);top:calc(42% - 128px);left:calc(46% - 21px);width:208px;height:136px;filter:drop-shadow(0 1px 1px #fffaee)}
+.mapcontrol{position:absolute;left:20px;bottom:22px;background:var(--cream);box-shadow:0 2px 8px #2a170533;padding:11px 15px;border-radius:5px;display:flex;align-items:center;gap:9px;color:var(--deep);font-weight:700}
+.credit{position:absolute;bottom:0;right:0;background:#fffc;font-size:12px;padding:1px 5px}
+.info{padding:58px 25px 60px;text-align:center;align-self:center}
+h2{font-size:clamp(3rem,4.85vw,5.6rem)}
+#ou{font-size:min(4.5vw,5.6rem)}
+@media(max-width:740px){#ou{font-size:min(10vw,3rem)}}
+address{font-style:normal;line-height:1.45;font-size:clamp(1.2rem,1.55vw,1.65rem);margin:18px 0 14px}
+address b{font-weight:bold}
+.metro{display:flex;align-items:center;justify-content:center;gap:7px;font-size:1rem}
+.metro b{width:24px;height:24px;line-height:24px;text-align:center;display:inline-block;background:#087663;color:white;border-radius:50%;font-size:.92rem}
+.metro .m{color:#20234d;background:transparent;border:2px solid;line-height:20px}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+.outline{color:var(--red);background:transparent;border:1.5px solid var(--red)}
+.outline:hover{color:white}
+.actions .action{padding:0 20px}
+.eyebrow{font-size:.875rem;letter-spacing:.14em;text-transform:uppercase;font-weight:bold;color:var(--red);display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:13px}
+.eyebrow:before,.eyebrow:after{content:'';height:1px;width:32px;background:currentColor}
+.house{background:var(--deep);color:var(--cream);min-height:clamp(480px,37vw,670px)}
+.house h2,.house .eyebrow{color:var(--cream)}
+.house .info{padding:42px 6% 44px}
+.house .eyebrow{font-family:DM,sans-serif;line-height:1.4;margin-bottom:26px}
+.hosts{width:min(94%,clamp(300px,27vw,435px));margin:0 auto;background:var(--cream);padding:clamp(7px,.75vw,12px);padding-bottom:4px;box-shadow:1px 5px 14px #28040550;transform:rotate(-2deg);color:var(--deep)}
+.hosts img{display:block;width:100%;height:auto}
+.hosts .script{padding:7px 0 3px}
+@media(max-width:740px){
+ .house .eyebrow{font-size:.875rem}
+ .hosts{width:min(92%,360px)}
+}
+@media(min-width:741px) and (max-width:1050px){
+ .house .info{padding-inline:4%}
+ h1{font-size:5.25vw}
+}
+
+.house .script{font-size:clamp(1.65rem,2.2vw,2.65rem)}
+.words{padding:60px 20px 70px;text-align:center}
+.simple{font-weight:bold;color:var(--red);text-decoration:underline;text-underline-offset:5px;padding:8px}
+footer{padding:42px var(--edge);background:var(--paper);text-align:center;display:flex;justify-content:space-between;align-items:center;gap:24px}
+footer .brand{font-size:1.65rem}
+footer .phone{margin:auto}
+footer p{font-size:.95rem}
+dialog{border:none;padding:0;background:var(--cream);color:var(--ink);border-radius:10px;width:min(94vw,640px);max-width:96vw;max-height:90dvh;overscroll-behavior:contain}
+dialog::backdrop{background:#251308ae}
+body:has(dialog[open]){overflow:hidden}
+.dhead{position:sticky;top:0;background:var(--cream);z-index:2;display:flex;align-items:center;justify-content:space-between;padding:10px 15px 10px 28px;border-bottom:1px solid #ae252436}
+.dhead h2{font-size:2rem}
+.close{color:var(--red);border-radius:50%}
+.close:hover{background:#f9e6d9}
+.dbody{padding:22px 30px 28px;text-align:center}
+.menuprice{font:700 1.65rem/1.2 Fraunces,Georgia,serif;color:var(--red);margin:0 0 6px}
+.horaires{max-width:23rem;margin:26px auto 0}
+.horaires h3,.semaine h3{display:flex;align-items:center;gap:14px;font-size:1.55rem;letter-spacing:-.03em}
+.horaires h3:before,.horaires h3:after,.semaine h3:before,.semaine h3:after{content:"";flex:1;height:1px;background:#ae252452}
+.horaires dl{margin:8px 0 0}
+.horaires dl div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:4px 0;text-align:left}
+.horaires dt{font-weight:700}
+.horaires dd{margin:0;text-align:right}
+.horaires dl div+div{border-top:1px dotted #ae252447}
+.midi{background:var(--paper);border:1px solid #ae252440;border-radius:8px;padding:16px 6px}
+.midi h3{font-size:clamp(1.3rem,6.2vw,1.65rem);letter-spacing:-.03em}
+.choix{margin:7px 0}
+.choix em{font-family:Fraunces,Georgia,serif;color:var(--red)}
+.semaine{max-width:28rem;margin:24px auto 16px;border-bottom:1px solid #ae252452;padding-bottom:18px;text-wrap:balance}
+.semaine h4{margin:16px auto 2px;color:var(--deep);font-size:.87rem;letter-spacing:.08em;text-transform:uppercase}
+.semaine .recettes{font-size:.95rem;max-width:23rem;margin:5px auto 0}
+@media(max-width:375px){.horaires{font-size:.92rem}.semaine h3{font-size:1.35rem}}
+details{border-block:1px solid #a1202344;padding:12px 0}
+summary{cursor:pointer;font-weight:bold;color:var(--red)}
+details img{max-width:100%;display:block;margin:12px auto 0}
+.note{font-size:.92rem;margin:16px auto}
+#plan{width:min(92vw,900px)}
+video{width:100%;max-height:69dvh;background:#160d06;display:block}
+#plan iframe{display:block;width:100%;height:60dvh;border:0}
+.dfoot{padding:15px;text-align:center}.dfoot .simple{margin-left:8px}
+@media(min-width:1650px){:root{--head:98px}}
+@media(max-width:1050px){
+:root{--edge:28px;--head:74px}
+header .location{font-size:.92rem}
+.hero,.house,.find{grid-template-columns:1fr 1.08fr}
+.find{grid-template-columns:1.08fr 1fr}
+.lead{padding:35px 8px}
+.actions .action{padding:0 13px;font-size:.95rem}
+.info{padding:43px 16px}
+.eyebrow{font-size:.8rem}
+}
+@media(max-width:850px){
+header .location span{display:none}
+header .location:after{content:'Paris 15th'}
+.action{min-height:48px}
+.hamb .ico{width:26px}
+.together{gap:12px}
+.phone{font-size:.92rem}
+}
+@media(max-width:740px){
+:root{--head:66px;--edge:18px}
+header{grid-template-columns:auto 1fr auto;gap:8px}
+header .location:after,header .phone span{display:none}
+header .location{order:2;justify-self:end}
+header .together{order:3;gap:8px}
+header .phone,header .location{width:37px;justify-content:center;font-size:1.08rem}
+header .hamb{width:42px}
+.brand{font-size:min(7.5vw,2.5rem)}
+#navigation{right:0}
+.split{display:flex;flex-direction:column}
+.hero,.house,.find{min-height:0}
+.lead{padding:22px 14px 26px}
+.cloche{width:82px;margin-bottom:9px}
+h1{font-size:clamp(2rem,10.6vw,3.8rem);line-height:1.04}
+.lead .action{min-width:172px;font-size:1rem;min-height:46px}
+.seal{width:105px;right:4%;top:5%}
+.gingham{height:22px;background-size:22px 22px;background-image:linear-gradient(90deg,#c02c32a6 50%,transparent 50%),linear-gradient(#c02c327a 50%,transparent 50%)}
+.find .info{order:0}
+.info{padding:32px 12px}
+.map{order:1;min-height:295px}
+.mapnote{left:calc(46% - 17px);top:calc(42% - 104px);width:168px;height:110px}
+address{margin:12px 0 10px;font-size:1.18rem}
+.actions{margin-top:20px;gap:8px}
+.actions .action{font-size:.95rem;padding:0 14px;gap:7px}
+.house .info{padding:42px 22px}
+.words{padding:44px 18px}
+footer{flex-direction:column;gap:15px;padding:34px 16px}
+.dbody{padding:20px 16px}
+.dhead{padding:6px 8px 6px 18px}
+.dhead h2{font-size:1.75rem}
+}
+@media(max-width:425px){
+ header{padding-inline:clamp(10px,calc(10vw - 26px),16px)}
+ header,header .together{gap:clamp(2px,calc(5vw - 16px),5px)}
+ header .brand{font-size:min(7.5vw,calc(13vw - 20px))}
+}
+@media(max-width:375px){
+:root{--edge:12px}
+.actions .action{font-size:.9rem;padding-inline:9px}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::after{transition:none!important}}
+
+/* Le cadre garde la hauteur de la citation la plus longue. */
+#comptoir{min-width:0;padding:10px 0}
+.citations{display:flex;position:relative;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;overflow-anchor:none;width:100%;margin:12px auto;color:var(--deep);font-size:clamp(1.65rem,3.15vw,3.4rem);line-height:1.1}
+.citations::-webkit-scrollbar{display:none}
+.citations blockquote{margin:0;box-sizing:border-box;flex:0 0 100%;min-width:0;display:grid;place-items:center;padding:12px 8%;text-align:center;text-wrap:balance}
+.citations span{display:block;max-width:25ch;transform:rotate(-2deg)}
+#album{padding-top:27px}
+.avance{display:flex;justify-content:center;align-items:center;gap:14px;color:var(--red)}
+.avance button{min-height:44px;min-width:44px;display:grid;place-items:center}
+.avance .rond{border:1px solid #af232455;border-radius:50%;width:44px}
+#loupe{max-width:none;max-height:none;width:100vw;height:100vh;height:100dvh;background:#211712;color:white;border-radius:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#loupe[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#loupe .close{color:white;justify-self:end;margin:4px 10px}
+#loupe .close:hover{background:#ffffff20}
+#loupe img{width:100%;height:100%;object-fit:contain;touch-action:pan-y pinch-zoom}
+#loupe .avance{color:white;padding:8px;gap:26px;font-variant-numeric:tabular-nums}
+
+.album-title{font-size:clamp(1.7rem,3.2vw,3.3rem);margin:0 auto 15px;line-height:1.13;padding:0 16px;text-wrap:balance;color:var(--deep)}
+.soirees{display:grid;grid-template-columns:1.04fr 1fr;align-items:center;gap:4%;padding:clamp(32px,4vw,70px) var(--edge) 4px;max-width:1720px;margin:auto}
+.soirees .eyebrow{font-family:DM,sans-serif}
+#film{width:100%;max-width:790px;margin:auto}
+#film video{border-radius:8px;aspect-ratio:848/480;object-fit:contain;max-height:none;box-shadow:0 6px 18px #30130024}
+#album{padding-bottom:30px}
+#navigation{max-height:calc(100dvh - var(--head));overflow:auto}
+@media(max-width:740px){
+ .soirees{display:block;padding:32px 16px 0}
+ #comptoir{padding-top:36px}
+ .citations{font-size:clamp(1.65rem,7.3vw,2.4rem)}
+}
+/* Bouton de la carte et prix du midi */
+.lead-actions{display:flex;align-items:center;justify-content:center;gap:clamp(13px,1.35vw,25px)}
+.lead .seal{position:static;width:clamp(96px,7vw,114px);flex:none}
+.hero .lead{padding-block:32px}
+/* La même bande de tirages défile dans chaque rubrique. */
+.gallery{min-width:0;width:100%;display:flex;flex-direction:column;justify-content:center;align-items:stretch;padding:22px 0}
+.ruban,.planches{display:flex;position:relative;width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;overflow-anchor:none}
+.ruban::-webkit-scrollbar,.planches::-webkit-scrollbar{display:none}
+.ruban{padding:16px 0 19px;--h:clamp(164px,45vw,282px);--note:14px}
+.ruban button{position:relative;display:block;flex:none;padding:6px 6px var(--note);margin:0 7px;background:white;box-shadow:0 3px 8px #3a160023;transform:rotate(-1.6deg);transition:transform .28s;line-height:0}
+.ruban .incline{transform:rotate(1.4deg)}
+.ruban img{display:block;max-width:none;height:var(--h);width:auto;pointer-events:none}
+.ruban img.plat{object-fit:cover}
+@supports(width:1cqh){#loupe .planches img.plat{position:absolute;inset:0;margin:auto;width:min(100%,calc(100cqh * var(--ratio)));height:auto;max-height:100%;object-fit:cover}}
+@media(hover:hover){.ruban button:hover{transform:translateY(-5px)}}
+.hero .ruban{--h:max(185px,23vw)}
+.house .ruban{--h:clamp(152px,19.4vw,352px)}
+.house .avance{color:var(--cream)}
+.house .avance .rond{border-color:#fffaf083}
+.assiettes .ruban{--h:clamp(165px,43vw,232px)}
+.gallery .ruban{--note:clamp(36px,3.3vw,54px)}
+.legende{position:absolute;inset:auto 4px 0;display:grid;place-items:center;height:var(--note);container-type:inline-size}
+.legende .script{font-size:clamp(14px,var(--size,13cqw),min(31px,calc(var(--note) * .75)));white-space:nowrap;color:var(--deep)}
+.ruban .bardot-title{position:absolute;right:9px;top:6px;height:var(--h);display:grid;place-items:center;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;color:white;font:700 calc(var(--h)*.132)/1.1 Fraunces,Georgia,serif;text-shadow:0 1px 5px #000b}
+.gerard-note{font-family:Caveat,"Apple Color Emoji","Segoe UI Emoji",cursive;white-space:nowrap}
+.assiettes{margin:12px auto 16px;padding:0}
+.gallery .avance{margin:6px auto 0}
+#album{padding-block:35px 30px}
+#album .ruban{margin:auto;align-items:center}
+@media(max-width:740px){
+ .hero .lead{padding:22px 14px 0}
+ .lead .seal{width:clamp(84px,23vw,94px)}
+ .seal-ink{font-size:clamp(9px,2.52vw,10px)}
+ .lead-actions{max-width:100%;flex-wrap:wrap}
+ .lead .action{padding-inline:18px}
+ .house .info{padding-bottom:10px}
+ .gallery{padding:4px 0 22px}
+ .hero .ruban,.house .ruban{--h:clamp(155px,45vw,269px)}
+ .hero .ruban{--h:max(155px,45vw)}
+ .gallery .avance{margin-top:0}
+ .house .gallery{padding-bottom:30px}
+ .assiettes{padding:0}
+}
+/* Même mouvement en grand format, avec centrage de la photo choisie. */
+#loupe .planches{container-type:size;height:100%;align-items:center;gap:18px}
+.planches figure{position:relative;flex:0 0 100%;height:100%;min-width:0}
+@supports(width:1cqh){.planches figure{flex-basis:clamp(35%,calc(100cqh * var(--ratio)),100%)}}
+#loupe .planches img{display:block;object-fit:contain;max-width:none;width:100%;height:100%;touch-action:auto}
+#loupe .avance{gap:20px}
+#loupe .pause{border:1px solid #fff9;border-radius:50%}
+#loupe figcaption{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#1a110bb8;padding:5px 13px 8px;border-radius:6px;font-size:clamp(1.25rem,3vw,2rem)}
+/* Le mot manuscrit reste dans la marge du tirage. */
+.house .polaroid{--note:clamp(48px,12vw,66px);color:var(--deep);container-type:inline-size;width:calc(var(--h) * 1076 / 1420 + 12px)}
+.house .polaroid .script{position:absolute;inset:auto 3px 0;height:var(--note);display:grid;place-content:center;text-align:center;font-size:clamp(18px,15cqw,26px);line-height:.96;text-wrap:balance}
+#loupe .planches .polaroid{display:flex;flex-direction:column;align-self:center;background:white;color:var(--deep);padding:10px 10px 0;max-height:100%;height:auto;flex-basis:min(95%,calc((100cqh - 74px) * var(--ratio) + 20px))}
+#loupe .planches .polaroid img{height:auto;min-height:0}
+#loupe .polaroid figcaption{position:static;transform:none;white-space:normal;background:none;text-align:center;padding:10px 0 14px;font-size:clamp(14px,min(7vw,7.5cqh),2.1rem);line-height:1.04}
+#loupe .bardot-credit{color:white;text-decoration:underline;font-size:.95rem;margin:auto}
+#loupe .barre-loupe{display:flex;justify-content:flex-end;align-items:center}
+
+/* Carte du bistrot */
+#carte{scroll-padding-top:8rem}
+.carte-haut{position:sticky;top:0;z-index:5;background:var(--cream)}
+.carte-haut .dhead{position:static;border:0;padding-bottom:3px}
+.rubriques{display:grid;grid-template-columns:1fr 1.1fr 1.1fr .7fr;gap:2px;padding:0 10px 8px;border-bottom:1px solid #ae252445}
+.rubriques button{min-height:44px;font-size:clamp(.83rem,3.8vw,1.05rem);font-weight:bold;color:var(--deep);border-radius:6px}
+.rubriques button[aria-pressed=true]{color:white;background:var(--red)}
+#carte .midi{padding:14px 6px;line-height:1.35}
+.midi hr{border:0;border-top:1px dashed #ae252459;margin:13px 10%}
+#carte .semaine{border:0;padding:0;margin:20px auto 12px}
+#carte .semaine h4{margin-top:10px}
+.autres{font-size:.94rem;margin:10px auto 20px;text-wrap:balance}
+.chapitre{font-size:clamp(1.25rem,5vw,1.6rem);margin:0 auto 15px;letter-spacing:-.03em}
+.famille{text-align:left;padding:0}
+.famille+.famille{border-top:0}
+.famille summary{display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;padding:14px 3px;font:700 1.23rem/1.2 Fraunces,Georgia,serif;letter-spacing:-.025em}
+.famille summary::-webkit-details-marker{display:none}
+.famille summary:after{content:"+";font:400 1.55rem/1 DM,sans-serif}
+.famille[open] summary:after{content:"−"}
+.famille small,.precisions{display:block;color:#624c41;font:400 .93rem/1.35 DM,Arial,sans-serif;letter-spacing:normal;margin-top:3px}
+.etoile{color:var(--red);font-size:.88em}
+.precisions{margin:0 3px 8px}
+.tarifs{list-style:none;margin:0;padding:0 3px 10px;line-height:1.32}
+.tarifs li{display:flex;gap:12px;justify-content:space-between;align-items:baseline;padding:10px 0;font-weight:700}
+.tarifs li+li{border-top:1px dotted #ae252445}
+.tarifs strong,.tarifs dd{color:var(--deep);font-variant-numeric:tabular-nums;white-space:nowrap;margin:0}
+.volumes li{display:block}
+.volumes dl{display:flex;flex-wrap:wrap;gap:4px;margin:9px 0 0;text-align:center}
+.volumes dl div{flex:1 0 3.65rem;max-width:7rem;background:#f8ecdc;border-radius:4px;padding:4px 0;font-size:clamp(.82rem,3.7vw,1rem)}
+.volumes dt{color:#624c41;font-size:.86em;font-weight:400}
+@media(max-width:350px){.rubriques{padding-inline:4px}.famille summary{font-size:1.12rem}#carte .dbody{padding-inline:12px}}
+
+footer .equipe{display:inline-flex;align-items:center;gap:6px;color:#71594b;padding:10px 6px;font-size:.88rem;min-height:44px}
+.equipe:hover{color:var(--red)}
+.ardoise-jour[hidden]{display:none}
+.ardoise-jour{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:min(100%,16rem);margin:14px auto 0;padding:9px 22px 10px;background:#233c34;color:#fffaf0;border:4px solid #aa774d;border-radius:4px;box-shadow:0 3px 6px #391c0026}
+.ardoise-jour span{font:700 1.8rem/1.1 Caveat,cursive}
+.ardoise-jour time{display:block;color:#ffdf91;font-size:clamp(1.05rem,4.6vw,1.3rem);font-weight:700;line-height:1.2;text-align:center;border-top:1px solid #fffaf05c;margin-top:6px;padding:7px 0 2px;width:100%;text-wrap:balance}
+.ardoise-jour{max-width:100%;padding-inline:13px}
+#ardoise .dhead{background:#233c34;color:var(--cream);padding-block:12px}
+#ardoise .close{color:inherit}
+#ardoise .close:hover{background:#ffffff20}
+#ardoise .dhead time{display:block;color:#ffdf91;font-size:clamp(1.12rem,5vw,1.55rem);font-weight:700;line-height:1.2;margin-top:4px;text-wrap:balance}
+#ardoise .dhead h2{color:var(--cream);font:700 clamp(1.55rem,6.6vw,2.1rem)/1.08 Caveat,cursive;letter-spacing:normal}
+#ardoise .dhead .close{flex-shrink:0}
+#carte .ardoise-jour{margin:0 auto 16px}
+#ardoise{width:min(96vw,920px);max-height:94dvh}
+.tirage-jour img{display:block;width:100%;height:auto;touch-action:pan-x pan-y pinch-zoom}
+.rendezvous{margin:17px auto 10px;font-size:clamp(.96rem,1.21vw,1.32rem);line-height:1.55;text-wrap:balance;letter-spacing:-.012em}
+.rendezvous h2{display:flex;align-items:center;justify-content:center;gap:12px;letter-spacing:0;font-size:clamp(1.8rem,2.7vw,3rem);margin-bottom:6px;white-space:nowrap}
+.rendezvous h2::before,.rendezvous h2::after{content:"";height:1px;background:currentColor;opacity:.65;width:1.25em}
+.lien-couscous{display:inline-block;padding-block:5px;margin-block:-5px}
+.lien-couscous span{color:var(--red);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1.5px}
+.lien-couscous:hover span{color:var(--deep);text-decoration-thickness:2px}
+.rendezvous strong{color:var(--deep);white-space:nowrap}
+.house #best-of{margin:0 0 8px}
+.stations{display:grid;gap:9px;margin:18px auto 0;width:min(100%,21rem)}
+.stations .metro{display:grid;grid-template-columns:24px 24px 1fr auto;text-align:left;gap:6px;line-height:1.25}
+.metro .ligne8{color:#281a3c;background:#d5a5dc}
+.metro small{font-size:.9em}
+.metro strong{font-size:.92em;white-space:nowrap}
+.metro .marche{font-size:1.4em;line-height:1;vertical-align:middle}
+.privatisation{border-top:1px solid #af232449;padding-top:12px;margin-top:8px}
+.privatisation h2{font-size:1.4rem;letter-spacing:-.03em;margin-bottom:6px;color:var(--deep)}
+.privatisation p{display:flex;justify-content:center;flex-wrap:wrap;column-gap:.8em}
+.privatisation span{display:inline-flex;align-items:center;gap:.45em}
+.privatisation span::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--red)}
+footer>a[href="#acces"]{text-wrap:balance}
+@media(max-width:390px){.rendezvous h2{gap:7px;font-size:1.72rem}.rendezvous h2::before,.rendezvous h2::after{width:7vw}}
+@media(max-width:365px){.privatisation p{flex-direction:column;align-items:center;row-gap:2px}.privatisation span::before{display:none}}
+.privatisation span{white-space:nowrap}
+@media(max-width:415px){.privatisation p{font-size:.88rem;column-gap:.6em}}
+@media(min-width:741px) and (max-width:1100px){
+ footer{display:grid;grid-template-columns:1fr 1.4fr auto;gap:10px 24px}
+ footer .reservation{grid-area:1/2/3/3}
+ footer .equipe{grid-area:1/3/3/4}
+ footer .brand{align-self:end}
+ footer>a[href="#acces"]{align-self:start;text-wrap:balance}
+}
+@media(max-width:740px){
+ .rendezvous{font-size:clamp(.875rem,4.1vw,1.06rem);margin:14px auto 8px}
+ .house #best-of{margin:24px auto 0}
+ .stations .metro{font-size:clamp(.86rem,4vw,1rem)}
+}
+.ruban .equipe-photo{--note:12px}
+.ruban .equipe-photo img{min-width:calc(var(--h)*.82);max-width:calc(var(--h)*1.8);object-fit:cover}
+.ruban .equipe-photo:has(span){--note:clamp(54px,4.4vw,70px)}
+.ruban .equipe-photo .script{position:absolute;inset:auto 5px 0;display:grid;place-items:center;height:var(--note);font-size:clamp(16px,1.55vw,24px);line-height:1;text-align:center;text-wrap:balance;overflow-wrap:anywhere;color:var(--deep)}
+#loupe .ajout{max-width:95%;white-space:normal;text-align:center;overflow-wrap:anywhere}
+
+/* Choix de langue, également accessible quand la carte est ouverte. */
+.langues{display:inline-flex;flex:none;align-items:center;gap:0;isolation:isolate;color:var(--deep);border:1px solid var(--red);border-radius:8px;line-height:1;font-size:.88rem;font-weight:700;letter-spacing:.025em}
+.langues>*{display:grid;place-items:center;min-width:40px;min-height:36px;border-radius:6px}
+.langues [aria-current]{background:var(--red);color:white}
+.langues a:hover{background:#f8e6dd}
+.langues a:focus-visible{outline-offset:1px}
+.carte-haut .langues{margin-left:auto;margin-right:8px}
+header .together{gap:clamp(10px,1.55vw,28px)}
+header .phone span{white-space:nowrap}
+@media(min-width:741px) and (max-width:1020px){
+ header .phone span{display:none}
+ header .phone{width:38px;justify-content:center}
+ header .location span{display:none}
+ header .location:after{content:'Paris 15th'}
+}
+@media(max-width:740px){
+ header{padding-inline:clamp(9px,3vw,18px);container-type:inline-size;
+  --icon:clamp(32px,9vw,42px);--switch:clamp(32px,9vw,40px);--gap:clamp(3px,1vw,8px)}
+ header,header .together{gap:var(--gap)}
+ header .brand{
+  font-size:min(4.7vw,2.5rem);
+  font-size:clamp(14px,calc((100cqw - 3 * var(--icon) - 2 * var(--switch) - 4 * var(--gap)) / 7.7),2.5rem)
+ }
+ header .location,header .phone,header .hamb{width:var(--icon)}
+ html:lang(en) h1{font-size:min(10vw,3.8rem)}
+ header .hamb{margin-right:-4px}
+ header .hamb .ico{width:24px}
+ .langues{font-size:.81rem}
+ .langues>*{min-width:clamp(32px,9vw,40px);min-height:36px}
+}
+@media(max-width:319px){
+ header .location{display:none}
+ header{grid-template-columns:1fr auto}
+ header .brand{font-size:5.1vw}
+}
+</style>
+</head>
+<body id="accueil">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<!-- Courbes de lumière des photos de cuisine, selon l’éclairage à la prise de vue. -->
+<filter id="lumiere-cuisine" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%"><feComponentTransfer><feFuncR type="table" tableValues="0 0.32 0.615 0.848 0.995"/><feFuncG type="table" tableValues="0 0.342 0.65 0.888 1"/><feFuncB type="table" tableValues="0.006 0.39 0.714 0.939 1"/></feComponentTransfer></filter>
+<filter id="lumiere-ombre" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%"><feComponentTransfer><feFuncR type="table" tableValues="0 0.35 0.64 0.859 0.99"/><feFuncG type="table" tableValues="0 0.371 0.676 0.91 1"/><feFuncB type="table" tableValues="0.005 0.42 0.76 0.966 1"/></feComponentTransfer></filter>
+<filter id="lumiere-salle" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%"><feComponentTransfer><feFuncR type="table" tableValues="0 0.297 0.56 0.81 0.993"/><feFuncG type="table" tableValues="0 0.32 0.597 0.855 1"/><feFuncB type="table" tableValues="0.004 0.37 0.681 0.935 1"/></feComponentTransfer></filter>
+<filter id="lumiere-planche" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%"><feComponentTransfer><feFuncR type="table" tableValues="0 0.248 0.506 0.748 0.988"/><feFuncG type="table" tableValues="0 0.265 0.548 0.8 1"/><feFuncB type="table" tableValues="0.01 0.31 0.632 0.889 1"/></feComponentTransfer></filter>
+<filter id="lumiere-cafe" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%"><feComponentTransfer><feFuncR type="table" tableValues="0 0.274 0.53 0.78 0.994"/><feFuncG type="table" tableValues="0 0.327 0.652 0.922 1"/><feFuncB type="table" tableValues="0.01 0.452 0.81 0.976 1"/></feComponentTransfer></filter>
+<filter id="lumiere-chou" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%"><feComponentTransfer><feFuncR type="table" tableValues="0 0.305 0.588 0.832 0.993"/><feFuncG type="table" tableValues="0 0.317 0.604 0.863 1"/><feFuncB type="table" tableValues="0 0.355 0.672 0.925 1"/></feComponentTransfer></filter>
+
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-6 10-8 12C10 20 4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+<symbol id="tel" viewBox="0 0 24 24"><path d="M5 2.5h3l2 5-2.6 2.4c1.4 3.2 3.4 5.2 6.7 6.7l2.4-2.6 5 2v3c0 1.6-1.6 2.8-3.1 2.6C9.7 20.6 3.4 14.3 2.4 5.6 2.2 4.1 3.4 2.5 5 2.5Z"/></symbol>
+<symbol id="nav" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M2 4q6-2 10 1 4-3 10-1v16q-6-2-10 1-4-3-10-1ZM12 5v16M5.5 8h3m-3 4h3m7-4h3m-3 4h3"/></symbol>
+<symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.5"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z" fill="currentColor"/></symbol>
+<symbol id="route" viewBox="0 0 24 24"><path d="m2 10 20-8-8 20-3-9Z"/></symbol>
+<symbol id="map" viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17"/></symbol>
+</defs></svg>
+<header>
+<a href="#acces" class="location" aria-label="Directions and opening hours for 155 bis rue de la Convention, Paris 15th"><svg class="ico"><use href="#pin"/></svg><span>155 bis rue de la Convention, Paris 15th</span></a>
+<a class="brand" href="#accueil">LA MADRAGUE</a>
+<div class="together"><a class="phone" href="tel:+33148288786" aria-label="Call +33 1 48 28 87 86 to book a table"><svg class="ico"><use href="#tel"/></svg><span>+33 1 48 28 87 86</span></a>
+<nav class="langues" aria-label="Language"><a lang="fr" hreflang="fr" href="./" aria-label="Français">FR</a><span lang="en" aria-current="true" aria-label="English">EN</span></nav>
+<button class="hamb" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation"><svg class="ico"><use href="#nav"/></svg></button></div>
+<nav id="navigation" hidden aria-label="Explore La Madrague">
+<button data-show="carte">Menu</button>
+<a href="#acces">Directions &amp; opening hours</a>
+<a href="tel:+33148288786">Call to book</a>
+<a href="#album">Our friends</a>
+</nav>
+</header>
+<main>
+<section class="hero split" aria-labelledby="titre">
+<div class="lead">
+<svg class="cloche" viewBox="0 0 180 94" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M9 74q65 2 161-1l-9 5q-5 3-14 3-56 2-115 0-13 0-23-7ZM26 69c5-32 31-50 64-50 32 0 59 19 63 50ZM85 18l-1-3q-7-8 5-9 11 0 7 8l-3 4"/>
+<path d="M32 65q3-9 6-14m2-4q12-19 37-22m-44 42h114M22 86h134M5 86h10m147 0h12M51 90h50M12 38l9 8M29 22l6 11M52 11l3 9m72-9-5 9m28 0-9 12m25 5-10 7" stroke-width="2.1"/>
+<path d="M106 24q36 12 41 41l-20 1c-1-20-10-32-21-42Z" fill="currentColor" stroke-width=".7"/>
+<path d="M103 28l5 4m-1 0 6 5m-3 0 6 6m-4-1 7 7m-6-2 7 8m-6-3 7 8m-5-2 6 6m-39-54 9 2" stroke-width="1.5"/>
+<path d="M41 78h92" stroke-width="2.6"/></svg>
+<h1 id="titre">Everything’s fresh<br>and homemade</h1>
+<div class="rendezvous">
+<h2 class="script">Every week</h2>
+<p><strong>Tuesdays</strong> · Calf’s head with gribiche sauce</p>
+<p><a class="lien-couscous" href="?carte=couscous" aria-haspopup="dialog" aria-controls="carte" aria-label="Thursdays and Fridays · See all nine traditional couscous dishes and prices"><strong>Thursdays &amp; Fridays</strong> · <span>Traditional couscous</span></a></p>
+</div>
+<div class="lead-actions"><button class="action" data-show="carte"><svg class="ico"><use href="#menu"/></svg>See the menu</button>
+<button class="seal" data-show="carte" aria-label="See our €18 set lunch">
+<span class="seal-ink" aria-hidden="true">Set<strong><span>€</span>18</strong>lunch</span>
+</button></div>
+<button type="button" class="ardoise-jour" data-show="ardoise" hidden><span>Today’s specials</span><time></time></button>
+</div>
+<div class="gallery" role="region" aria-label="Our dishes" aria-roledescription="photo carousel">
+<div class="ruban">
+<button class="tirage incline"><img class="plat" fetchpriority="high" src="tartiflette.webp" width="1448" height="1086" style="aspect-ratio:4/3" alt="Golden baked tartiflette with green salad and a wedge of tomato"><span class="legende"><span class="script" style="--size:13cqw">Tartiflette</span></span></button>
+<button class="tirage"><img class="plat" loading="lazy" src="croque-madame.webp" width="1536" height="1152" style="aspect-ratio:8/5;object-position:50% 77%;filter:url(#lumiere-cuisine)" alt="Croque-madame topped with a fried egg, served with chips and salad"><span class="legende"><span class="script" style="--size:11cqw">Croque-madame</span></span></button>
+<button class="tirage incline"><img class="plat" loading="lazy" src="planche-mixte.webp" width="709" height="1536" style="aspect-ratio:3/5;object-position:50% 35%;filter:url(#lumiere-planche)" alt="Sharing board of cured meats, cheeses and gherkins"><span class="legende"><span class="script" style="--size:17cqw">Mixed board</span></span></button>
+<button class="tirage"><img class="plat" loading="lazy" src="tete-de-veau.webp" width="1536" height="1152" style="aspect-ratio:7/5;object-position:50% 90%;filter:url(#lumiere-cuisine)" alt="Tuesday’s calf’s head with gribiche sauce, potatoes and carrots"><span class="legende"><span class="script" style="--size:8cqw">Calf’s head with gribiche sauce</span></span></button>
+<button class="tirage incline"><img loading="lazy" src="08-salade-au-melon.webp" width="768" height="824" style="aspect-ratio:768/824" alt="Melon, watermelon, cucumber and cherry tomato salad"><span class="legende"><span class="script" style="--size:12cqw">Melon salad</span></span></button>
+<button class="tirage"><img class="plat" loading="lazy" src="raie-aux-capres.webp" width="1536" height="1152" style="aspect-ratio:10/7;object-position:50% 92%;filter:url(#lumiere-salle)" alt="Skate wing with capers, potatoes and salad"><span class="legende"><span class="script" style="--size:11cqw">Skate with capers</span></span></button>
+<button class="tirage incline"><img class="plat" loading="lazy" src="chou-farci.webp" width="1152" height="1536" style="aspect-ratio:6/5;object-position:50% 60%;filter:url(#lumiere-chou)" alt="Stuffed cabbage with its cooking juices and diced vegetables"><span class="legende"><span class="script" style="--size:11cqw">Stuffed cabbage</span></span></button>
+<button class="tirage"><img loading="lazy" src="couscous-a-partager.webp" width="1277" height="1317" style="aspect-ratio:1277/1317" alt="Couscous to share, with semolina and vegetable broth"><span class="legende"><span class="script" style="--size:11cqw">House couscous</span></span></button>
+<button class="tirage incline"><img class="plat" loading="lazy" src="gratin-et-champignons.webp" width="1536" height="1152" style="aspect-ratio:10/7;object-position:50% 90%;filter:url(#lumiere-ombre)" alt="Meat in mushroom sauce with potato gratin and salad"><span class="legende"><span class="script" style="--size:11cqw">With potato gratin</span></span></button>
+<button class="tirage"><img class="plat" loading="lazy" src="veloute.webp" width="1536" height="1152" style="aspect-ratio:4/3;object-position:50% 50%;filter:url(#lumiere-ombre)" alt="A bowl of cream soup topped with cheese on toast"><span class="legende"><span class="script" style="--size:11cqw">Cream soup</span></span></button>
+<button class="tirage incline"><img loading="lazy" src="02-les-salades.webp" width="1065" height="1420" style="aspect-ratio:1065/1420" alt="Two generous salads with ham, egg and cheese"><span class="legende"><span class="script" style="--size:11cqw">Big salads</span></span></button>
+<button class="tirage"><img class="plat" loading="lazy" src="fish-and-chips.webp" width="1536" height="1152" style="aspect-ratio:8/5;object-position:50% 72%;filter:url(#lumiere-cuisine)" alt="Battered fish fillet, chips, salad and dipping sauce"><span class="legende"><span class="script" style="--size:11cqw">Fish &amp; chips</span></span></button>
+<button class="tirage incline"><img class="plat" loading="lazy" src="mijote-au-riz.webp" width="1152" height="1536" style="aspect-ratio:1/1;object-position:50% 39%;filter:url(#lumiere-salle)" alt="Slow-cooked meat with carrots, herb rice and salad"><span class="legende"><span class="script" style="--size:11cqw">Slow-cooked stew</span></span></button>
+<button class="tirage"><img class="plat" loading="lazy" src="cafe-gourmand.webp" width="1536" height="1152" style="aspect-ratio:7/5;object-position:50% 50%;filter:url(#lumiere-cafe)" alt="Espresso, chocolate cake and two miniature desserts in glass bowls"><span class="legende"><span class="script" style="--size:11cqw">Coffee &amp; treats</span></span></button>
+</div>
+<div class="avance"><button class="prev" aria-label="Previous photo"><svg class="ico"><use href="#prev"/></svg></button><button class="pause rond" aria-label="Pause photos"><svg class="ico"><use href="#pause"/></svg></button><button class="next" aria-label="Next photo"><svg class="ico"><use href="#next"/></svg></button></div>
+</div>
+</section>
+<div class="gingham"></div>
+<section class="house split" id="bistrot" aria-labelledby="vie">
+<div class="info">
+<h2 class="eyebrow" id="vie">Behind the bar</h2>
+<figure class="hosts">
+<img loading="lazy" src="faziha-et-karim.webp" width="955" height="912" alt="Faziha and Karim standing back to back behind the bar at La Madrague">
+<figcaption class="script">Faziha &amp; Karim</figcaption>
+</figure>
+</div>
+<div class="gallery" role="region" aria-labelledby="best-of" aria-roledescription="photo carousel">
+<h3 class="eyebrow" id="best-of">Highlights &amp; guests</h3>
+<div class="ruban">
+<button class="tirage incline"><img loading="lazy" src="hors-antenne.webp" width="916" height="1536" style="aspect-ratio:916/1536" alt="Christophe Beaugrand and Faziha smiling at the bar at La Madrague"><span class="legende"><span class="script" style="--size:14cqw">Cricri d’amour</span></span></button>
+<button class="tirage"><img loading="lazy" src="06-au-comptoir.webp" width="1320" height="990" style="aspect-ratio:1320/990" alt="Faziha with Gérard at the bar beneath a portrait of Bardot"><span class="legende"><span class="script gerard-note" style="--size:12cqw">With Gérard 🎬❤️</span></span></button>
+<button class="tirage incline polaroid"><img loading="lazy" src="a-table.webp" width="1076" height="1420" style="aspect-ratio:1076/1420" alt="Michel Chevalet at a table, both hands raised"><span class="script">How… does it work?</span></button>
+<button class="tirage"><img loading="lazy" src="01-la-madrague.webp" width="862" height="1028" style="aspect-ratio:862/1028" alt="The front of La Madrague and its sunny pavement tables on rue de la Convention"><span class="legende"><span class="script" style="--size:11.4cqw">Rue de la Convention</span></span></button>
+<button class="tirage incline bardot-slide"><img loading="lazy" referrerpolicy="no-referrer" src="https://media.gq.com/photos/5583c17409f0bee56442318a/master/w_1600%2Cc_limit/style-blogs-the-gq-eye-brigitte-bardot.jpg" width="635" height="627" style="aspect-ratio:635/627" alt="Black-and-white photo of Brigitte Bardot in a black dress beside a table"><span class="bardot-title">La Madrague</span><span class="legende"><span class="script" style="--size:13cqw">Brigitte Bardot</span></span></button>
+<button class="tirage"><img loading="lazy" src="karim-et-faziah.webp" width="1152" height="1536" style="aspect-ratio:1152/1536" alt="Karim and Faziha smiling by the coffee machine behind the bar"><span class="legende"><span class="script" style="--size:13cqw">Karim &amp; Faziha</span></span></button>
+<button class="tirage incline"><img loading="lazy" src="03-soiree-karaoke.webp" width="1420" height="799" style="aspect-ratio:1420/799" alt="Guests gather around the microphone on karaoke night"><span class="legende"><span class="script" style="--size:13cqw">Karaoke night</span></span></button>
+<button class="tirage"><img loading="lazy" src="04-terrasse-du-soir.webp" width="1152" height="1140" style="aspect-ratio:1152/1140" alt="Outdoor tables at dusk"><span class="legende"><span class="script" style="--size:14cqw">The terrace</span></span></button>
+<button class="tirage incline"><img loading="lazy" src="banquette.webp" width="709" height="1536" style="aspect-ratio:709/1536" alt="Tables set along the banquette beneath mirrors and wall lights"><span class="legende"><span class="script" style="--size:18cqw">A cosy corner</span></span></button>
+<button class="tirage"><img loading="lazy" src="faziah-aux-fleurs.webp" width="918" height="1300" style="aspect-ratio:918/1300" alt="A smiling Faziha wearing a garland of orange flowers"><span class="legende"><span class="script" style="--size:12cqw">Faziha in bloom</span></span></button>
+<button class="tirage incline"><img loading="lazy" src="grande-table.webp" width="709" height="1536" style="aspect-ratio:709/1536" alt="The long wooden table and cane chairs by the window"><span class="legende"><span class="script" style="--size:20cqw">Dining room</span></span></button>
+<button class="tirage"><img loading="lazy" src="10-soir-de-match.webp" width="1420" height="1065" style="aspect-ratio:1420/1065" alt="Four fans at the bar with French flags painted on their cheeks"><span class="legende"><span class="script" style="--size:13cqw">Go France!</span></span></button>
+<button class="tirage incline"><img loading="lazy" src="07-sous-le-parasol.webp" width="1065" height="1420" style="aspect-ratio:1065/1420" alt="A straw parasol on rue de la Convention"><span class="legende"><span class="script" style="--size:12cqw">In the shade</span></span></button>
+<button class="tirage"><img loading="lazy" src="enseigne-le-soir.webp" width="1065" height="1420" style="aspect-ratio:1065/1420" alt="The illuminated La Madrague sign above the terrace"><span class="legende"><span class="script" style="--size:13cqw">After dark</span></span></button>
+<button class="tirage incline"><img loading="lazy" src="tous-les-chemins.webp" width="864" height="1536" style="aspect-ratio:864/1536" alt="All roads lead to La Madrague"><span class="legende"><span class="script" style="--size:15cqw">La Madrague</span></span></button>
+</div>
+<div class="avance"><button class="prev" aria-label="Previous photo"><svg class="ico"><use href="#prev"/></svg></button><button class="pause rond" aria-label="Pause photos"><svg class="ico"><use href="#pause"/></svg></button><button class="next" aria-label="Next photo"><svg class="ico"><use href="#next"/></svg></button></div>
+</div>
+</section>
+<div class="gingham"></div>
+<div class="soirees">
+<section id="film" aria-labelledby="titre-film">
+<h2 class="eyebrow" id="titre-film">Nights at La Madrague</h2>
+<video playsinline controls preload="metadata" poster="03-soiree-karaoke.webp" src="soirees.mp4?v=son1" aria-label="Football and karaoke at La Madrague, a 12-second video with sound from the bar"></video>
+</section>
+<section id="comptoir" class="words" aria-labelledby="titre-citations">
+<h2 class="eyebrow" id="titre-citations">Overheard at the bar</h2>
+<div class="citations script" id="citations" role="group" aria-label="Bistro quotes">
+<blockquote><span>“Everyone’s welcome here!”</span></blockquote>
+<blockquote><span>“We’ve won two World Cups here. Never left the bar.”</span></blockquote>
+<blockquote><span>“Our Calvados comes straight from the silo.”</span></blockquote>
+<blockquote><span>“We treat celebrities just like everyone else. With love.”</span></blockquote>
+<blockquote><span>“Friday’s couscous is for anyone who missed Thursday’s. And for everyone who didn’t.”</span></blockquote>
+<blockquote><span>“We peel, we slice, we deglaze… In short, we cook!”</span></blockquote>
+</div>
+<div class="avance">
+<button class="prev" id="precedente" aria-controls="citations" aria-label="Previous quote"><svg class="ico"><use href="#prev"/></svg></button>
+<button class="rond pause" id="repos" aria-controls="citations" aria-label="Pause quotes"><svg class="ico"><use href="#pause"/></svg></button>
+<button class="next" id="encore" aria-controls="citations" aria-label="Next quote"><svg class="ico"><use href="#next"/></svg></button>
+</div>
+</section>
+</div>
+<section id="album" class="words" aria-labelledby="titre-album">
+<h2 class="album-title" id="titre-album">Friends of La Madrague</h2>
+<div class="ruban" role="group" aria-label="Photos of our friends"></div>
+<div class="avance">
+<button id="arriere" aria-label="Previous photo"><svg class="ico"><use href="#prev"/></svg></button>
+<button class="rond" id="stopphotos" aria-label="Pause photos"><svg class="ico"><use href="#pause"/></svg></button>
+<button id="avant" aria-label="Next photo"><svg class="ico"><use href="#next"/></svg></button>
+</div></section>
+<div class="gingham"></div>
+<section class="find split" id="acces" aria-labelledby="ou">
+<div class="map" role="region" aria-label="Map of the bistro in the 15th arrondissement of Paris">
+<div class="sketch">
+<svg viewBox="-480 -250 960 500" width="100%" height="100%" aria-hidden="true">
+<rect x="-480" y="-250" width="960" height="500" fill="#ede7d9"/>
+<g fill="#c6d6ad"><path d="M385 -250H480v130l-35 22-98-82Z"/><path d="m-60 216 110-88 38 55-88 67h-35Z"/><path d="M-289 -7l39-30 52 48-38 32Z"/></g>
+<g stroke="#fffdf5" fill="none" stroke-width="7">
+<path d="M-484 -43 -180 -256M-480 61 -30-260M-464 151 72-250M-190 260 40 95 264-99 480-220M24 270 492-65M248 260 486 82M-500-222l373 475M-371-259l400 513M43-280l449 541M178-275l354 403M-510-77l258 327M-120-267l449 526M-18-274 394 201M-500 39l163 213M-272-260l306 425M-492-134l432 7M-475 243l335-239 111-120 210-158"/>
+<path stroke="#dbd0ba" stroke-width="23" d="M-450-270 450 270M-312 263 249-270M65 269 505 25"/>
+<path stroke-width="20" d="M-450-270 450 270M-312 263 249-270M65 269 505 25"/>
+</g>
+<g font-family="DM" font-size="15" font-weight="700" fill="#6d6150" text-anchor="middle">
+<text transform="translate(-121 -67) rotate(31)">Rue de la Convention</text>
+<text transform="translate(-151 117) rotate(-43.5)">Rue Lecourbe</text>
+<text transform="translate(378 102) rotate(-29)">Rue de Vaugirard</text>
+<text x="-35" y="-136" fill="#887f70" font-size="18" letter-spacing="3">PARIS 15TH</text>
+</g></svg></div>
+<svg class="walk" viewBox="0 0 295 177" aria-hidden="true">
+<path d="M4 3 260 156" stroke="#af2324" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/>
+<circle cx="264" cy="158" r="17" stroke="white" stroke-width="2" fill="#097666"/><text x="264" y="163" fill="white" text-anchor="middle" font-family="DM" font-weight="bold" font-size="15">12</text>
+<text x="240" y="165" text-anchor="end" font-size="17" font-weight="700" stroke="var(--cream)" stroke-width="5" paint-order="stroke" fill="#30251e" font-family="DM">Convention</text>
+</svg>
+<span class="diagram">Sketch map</span>
+<div class="tiles" aria-hidden="true"></div>
+<svg class="mapnote" viewBox="0 0 208 136" fill="none" aria-hidden="true">
+<g transform="rotate(-8,125,39)">
+<text x="124" y="42" font-size="41" font-family="Caveat" font-weight="700" fill="currentColor" text-anchor="middle" stroke="var(--cream)" stroke-width="6" paint-order="stroke">Right here!</text>
+<path d="M69 51Q129 44 179 51" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></g>
+<path d="M151 64c-9 38-65 41-102 21l19-3m-19 3 11 17" stroke="var(--cream)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M151 64c-9 38-65 41-102 21l19-3m-19 3 11 17" stroke="currentColor" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="21" cy="129" rx="13" ry="3" fill="#4a2d222b"/>
+<path d="M21 129C14 118 1 107 1 93a20 20 0 1 1 40 0c0 13-13 26-20 36Z" fill="currentColor" stroke="var(--cream)" stroke-width="2"/><circle cx="21" cy="93" r="7" fill="var(--cream)"/>
+</svg>
+<button class="mapcontrol" data-show="plan"><svg class="ico"><use href="#map"/></svg>Interactive map</button>
+<a class="credit" target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/copyright" hidden>© OpenStreetMap</a>
+</div>
+<div class="info">
+<h2 id="ou">Find us</h2>
+<address><b>155 bis rue de la Convention</b><br>75015 Paris</address>
+<div class="stations">
+<p class="metro"><b class="m" aria-label="Metro">M</b><b>12</b><span>Convention <small>· exit 1</small></span><strong>4 min <span class="marche" role="img" aria-label="on foot">🚶‍♀️</span></strong></p>
+<p class="metro"><b class="m" aria-label="Metro">M</b><b class="ligne8">8</b><span>Boucicaut</span><strong>6 min <span class="marche" role="img" aria-label="on foot">🚶‍♀️</span></strong></p>
+</div>
+<div class="actions">
+<a class="action directions" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&amp;destination=La+Madrague+155+bis+rue+de+la+Convention+75015+Paris"><svg class="ico"><use href="#route"/></svg>Directions</a>
+<a class="action outline" href="tel:+33148288786"><svg class="ico"><use href="#tel"/></svg>+33 1 48 28 87 86</a></div>
+<div class="horaires">
+<h3>Opening hours</h3>
+<dl>
+<div><dt>Monday</dt><dd>Lunch only</dd></div>
+<div><dt>Tuesday–Saturday</dt><dd>Lunch and dinner</dd></div>
+<div><dt>Sunday</dt><dd>Closed</dd></div>
+</dl>
+</div>
+</div>
+</section>
+<dialog id="loupe" aria-label="La Madrague photo album">
+<div class="barre-loupe"><a class="bardot-credit" href="https://www.gq.com/story/brigitte-bardot" target="_blank" rel="noopener noreferrer" hidden>Photo published by GQ</a><button class="close" aria-label="Close photo" autofocus><svg class="ico"><use href="#cross"/></svg></button></div>
+<div class="planches" role="group" aria-label="Full-size photos"></div>
+<div class="avance"><button class="pause rond" aria-label="Pause photos"><svg class="ico"><use href="#pause"/></svg></button><button id="moins" aria-label="Previous photo"><svg class="ico"><use href="#prev"/></svg></button><span id="numero" aria-live="polite"></span><button id="plus" aria-label="Next photo"><svg class="ico"><use href="#next"/></svg></button></div>
+</dialog>
+</main>
+<footer><a href="#accueil" class="brand">LA MADRAGUE</a><a href="#acces">155 bis rue de la Convention, Paris 15th</a>
+<div class="reservation"><p>Call to book a table</p><a class="phone" href="tel:+33148288786"><svg class="ico"><use href="#tel"/></svg>+33 1 48 28 87 86</a>
+<div class="privatisation"><h2>Private hire</h2>
+<p><span>Birthdays</span><span>After-work drinks</span><span>Leaving parties</span></p></div></div>
+<a class="equipe" href="https://ardoise-madrague-paris.wholebaton9.chatgpt.site/" referrerpolicy="no-referrer" aria-label="Staff · Post today’s specials or photos"><svg class="ico" aria-hidden="true"><rect x="2" y="6" width="20" height="15" rx="3"/><path d="M7 6l2-3h6l2 3"/><circle cx="12" cy="13" r="4"/></svg>Staff</a></footer>
+<dialog id="ardoise" aria-labelledby="titre-ardoise date-ardoise"><div class="dhead"><div><h2 id="titre-ardoise">Today’s specials</h2><time id="date-ardoise"></time></div><button class="close" aria-label="Close today’s specials" autofocus><svg class="ico"><use href="#cross"/></svg></button></div><div class="tirage-jour"></div></dialog>
+<dialog id="carte" aria-labelledby="titre-carte">
+<div class="carte-haut">
+<div class="dhead"><h2 id="titre-carte">Menu</h2><nav class="langues" aria-label="Language"><a lang="fr" hreflang="fr" href="./?carte" aria-label="Français">FR</a><span lang="en" aria-current="true" aria-label="English">EN</span></nav><button class="close" aria-label="Close menu" autofocus><svg class="ico"><use href="#cross"/></svg></button></div>
+<div class="rubriques" role="group" aria-label="Menu sections"><button aria-pressed="true" aria-controls="carte-cuisine">Food</button><button aria-pressed="false" aria-controls="carte-desserts">Desserts</button><button aria-pressed="false" aria-controls="carte-boissons">Drinks</button><button aria-pressed="false" aria-controls="carte-vins">Wine</button></div>
+</div>
+<div class="dbody">
+<section id="carte-cuisine" aria-label="Food">
+<button type="button" class="ardoise-jour" data-show="ardoise" hidden><span>Today’s specials</span><time></time></button>
+<div class="midi">
+<h3 class="menuprice">Set lunch · €18</h3>
+<p><strong>Monday to Saturday at lunchtime</strong></p>
+<p class="choix">Starter + dish of the day<br><em>or</em> dish of the day + dessert</p>
+<hr>
+<h3 class="menuprice">Express menu · €20</h3>
+<p>Walnut salad<br>Butcher’s cut with homemade chips<br><strong>Coffee on the house</strong></p>
+</div>
+<section class="semaine" aria-label="House specialities">
+<h3>House specialities</h3>
+<h4>Tuesdays</h4>
+<p>Calf’s head with gribiche sauce</p>
+</section>
+<details class="famille" id="couscous"><summary><span>Homemade couscous<small>Thursdays and Fridays · 9 options from €13.50 to €29</small></span></summary>
+<ul class="tarifs">
+<li><span>Vegetable</span><strong>€13.50</strong></li>
+<li><span>Merguez sausage</span><strong>€15</strong></li>
+<li><span>Free-range chicken</span><strong>€17</strong></li>
+<li><span>Kefta<small>Spiced beef meatballs</small></span><strong>€17</strong></li>
+<li><span>Lamb skewer</span><strong>€18</strong></li>
+<li><span>Duo<small>Chicken or kefta + 2 merguez sausages</small></span><strong>€18</strong></li>
+<li><span>Mixed<small>1 lamb skewer and 2 merguez sausages</small></span><strong>€19</strong></li>
+<li><span>Méchoui<small>Slow-roasted lamb shoulder</small></span><strong>€25</strong></li>
+<li><span>Royal<small>Four meats</small></span><strong>€29</strong></li>
+<li><span>Extra merguez sausage</span><strong>€1.50</strong></li>
+<li><span>Extra kefta</span><strong>€2.50</strong></li>
+</ul>
+</details>
+<p class="autres">On other days, try the dish of the day for <strong>€15</strong> or order à la carte.</p>
+<h3 class="chapitre">À la carte</h3>
+<details class="famille"><summary><span>Starters</span></summary>
+<p class="precisions"><b class="etoile">✱</b> Available as part of the €18 set lunch</p>
+<ul class="tarifs">
+<li><span>Starter of the day <b class="etoile" aria-label="Set lunch">✱</b></span><strong>€6.50</strong></li>
+<li><span>Hard-boiled eggs with homemade mayonnaise <b class="etoile" aria-label="Set lunch">✱</b></span><strong>€6</strong></li>
+<li><span>Country pâté <b class="etoile" aria-label="Set lunch">✱</b><small>Gherkins</small></span><strong>€6</strong></li>
+<li><span>Herring fillet <b class="etoile" aria-label="Set lunch">✱</b><small>Potatoes in oil</small></span><strong>€7.50</strong></li>
+<li><span>Tomatoes and buffalo mozzarella</span><strong>€9</strong></li>
+</ul>
+</details>
+<details class="famille"><summary><span>Main courses</span></summary>
+<ul class="tarifs">
+<li><span>Dish of the day</span><strong>€15</strong></li>
+<li><span>Roast free-range chicken with pan juices</span><strong>€17</strong></li>
+<li><span>Grilled AAAAA andouillette (tripe sausage)<small>Mustard</small></span><strong>€17</strong></li>
+<li><span>Butcher’s cut<small>Homemade chips and salad</small></span><strong>€18</strong></li>
+<li><span>Minced beef steak topped with a fried egg<small>Homemade chips and salad</small></span><strong>€17.50</strong></li>
+<li><span>Cheddar burger<small>Homemade chips</small></span><strong>€17</strong></li>
+<li><span>Crispy chicken burger<small>Homemade chips</small></span><strong>€17</strong></li>
+<li><span>Beef tartare</span><strong>€18</strong></li>
+<li><span>Salmon fillet<small>Steamed potatoes</small></span><strong>€17.50</strong></li>
+<li><span>Beef carpaccio<small>Parmesan and olive oil</small></span><strong>€18.50</strong></li>
+<li><span>Veggie burger<small>Homemade chips</small></span><strong>€17</strong></li>
+<li><span>Grilled rib-eye steak (300 g)<small>Peppercorn sauce</small></span><strong>€25</strong></li>
+<li><span>Bone-in rib of beef (1.2 kg)<small>Order in advance</small></span><strong>€75</strong></li>
+</ul>
+</details>
+<details class="famille"><summary><span>Salads</span></summary>
+<ul class="tarifs">
+<li><span>Vegetarian<small>Market vegetables</small></span><strong>€15</strong></li>
+<li><span>Parisian<small>Cooked ham and Emmental</small></span><strong>€15.50</strong></li>
+<li><span>Warm goat’s cheese<small>Goat’s cheese on toast</small></span><strong>€16</strong></li>
+<li><span>Chicken Caesar<small>Grilled chicken, croutons and Parmesan</small></span><strong>€16</strong></li>
+<li><span>Auvergne<small>Cured ham and Cantal cheese</small></span><strong>€17</strong></li>
+<li><span>Italian<small>Cured ham, sun-dried tomatoes, grilled vegetables and mozzarella</small></span><strong>€17</strong></li>
+</ul>
+</details>
+<details class="famille"><summary><span>Omelettes<small>Served with homemade chips or green salad</small></span></summary>
+<ul class="tarifs">
+<li><span>Plain</span><strong>€12.50</strong></li>
+<li><span>Cheese</span><strong>€13.50</strong></li>
+<li><span>Cooked ham</span><strong>€14</strong></li>
+<li><span>Ham and cheese</span><strong>€15</strong></li>
+</ul>
+</details>
+<details class="famille"><summary><span>Toasted sandwiches<small>Served with homemade chips or green salad</small></span></summary>
+<ul class="tarifs">
+<li><span>Croque-monsieur<small>Toasted ham and cheese sandwich</small></span><strong>€12.50</strong></li>
+<li><span>Croque-madame<small>Toasted ham and cheese sandwich topped with a fried egg</small></span><strong>€14</strong></li>
+</ul>
+</details>
+<details class="famille"><summary><span>Sharing boards</span></summary>
+<ul class="tarifs">
+<li><span>Cured meats or cheese</span><strong>€17</strong></li>
+<li><span>Cured meats and cheese</span><strong>€19</strong></li>
+</ul>
+</details>
+<p class="script" style="font-size:1.55rem;margin:20px auto;color:var(--red)">We peel, we slice, we deglaze…<br>In short, we cook!</p>
+</section>
+<section id="carte-desserts" aria-label="Desserts" hidden>
+<details class="famille" open><summary><span>Desserts</span></summary>
+<p class="precisions"><b class="etoile">✱</b> Available as part of the €18 set lunch</p>
+<ul class="tarifs">
+<li><span>Dessert of the day <b class="etoile" aria-label="Set lunch">✱</b></span><strong>€7</strong></li>
+<li><span>Crème brûlée <b class="etoile" aria-label="Set lunch">✱</b></span><strong>€7</strong></li>
+<li><span>Chocolate mousse <b class="etoile" aria-label="Set lunch">✱</b></span><strong>€7</strong></li>
+<li><span>Tiramisu <b class="etoile" aria-label="Set lunch">✱</b></span><strong>€7</strong></li>
+<li><span>Floating island <b class="etoile" aria-label="Set lunch">✱</b></span><strong>€7</strong></li>
+<li><span>Café gourmand<small>Espresso with a selection of mini desserts</small></span><strong>€9</strong></li>
+</ul>
+</details>
+<details class="famille" open><summary><span>Ice creams &amp; sorbets</span></summary>
+<ul class="tarifs">
+<li><span>1 scoop</span><strong>€3</strong></li>
+<li><span>2 scoops</span><strong>€5.50</strong></li>
+<li><span>3 scoops</span><strong>€7.50</strong></li>
+</ul>
+</details>
+<details class="famille" open><summary><span>Cheese<small>Saint-Nectaire, Camembert, Cantal, Emmental, Bleu d’Auvergne and goat’s cheese</small></span></summary>
+<ul class="tarifs">
+<li><span>Cheese plate</span><strong>€5.50</strong></li>
+<li><span>Selection of three cheeses</span><strong>€9.50</strong></li>
+</ul>
+</details>
+</section>
+<section id="carte-boissons" aria-label="Drinks" hidden>
+<h3 class="chapitre">Happy hour · 4–9 pm</h3>
+<details class="famille"><summary><span>Cold drinks</span></summary>
+<ul class="tarifs">
+<li><span>Coca-Cola, Coke Zero · 33 cl</span><strong>€5</strong></li>
+<li><span>Perrier · 33 cl</span><strong>€5</strong></li>
+<li><span>Orangina, Schweppes · 25 cl</span><strong>€4.50</strong></li>
+<li><span>Fruit juice · 25 cl</span><strong>€4.50</strong></li>
+<li><span>Iced tea · 25 cl</span><strong>€4.50</strong></li>
+<li><span>Lemonade, Vittel with syrup or lemonade with syrup · 25 cl</span><strong>€4.50</strong></li>
+<li><span>Freshly squeezed juice</span><strong>€5.50</strong></li>
+</ul>
+</details>
+<details class="famille"><summary><span>Mineral water</span></summary>
+<ul class="tarifs volumes">
+<li><span>Vittel<small>Still water</small></span><dl><div><dt>50 cl</dt><dd>€5</dd></div><div><dt>100 cl</dt><dd>€7</dd></div></dl></li>
+<li><span>San Pellegrino<small>Sparkling water</small></span><dl><div><dt>50 cl</dt><dd>€6</dd></div><div><dt>100 cl</dt><dd>€8</dd></div></dl></li>
+</ul>
+</details>
+<details class="famille"><summary><span>Hot drinks</span></summary>
+<ul class="tarifs">
+<li><span>Espresso</span><strong>€2.50</strong></li>
+<li><span>Long espresso, decaf or espresso with a dash of milk</span><strong>€2.70</strong></li>
+<li><span>Americano</span><strong>€5</strong></li>
+<li><span>Small white coffee</span><strong>€4</strong></li>
+<li><span>Large white coffee</span><strong>€4.50</strong></li>
+<li><span>Hot chocolate</span><strong>€4.50</strong></li>
+<li><span>Cappuccino</span><strong>€6</strong></li>
+<li><span>Teas and herbal infusions</span><strong>€4.50</strong></li>
+<li><span>Pastry and a slice of bread</span><strong>€2.50</strong></li>
+</ul>
+</details>
+<details class="famille"><summary><span>Aperitifs</span></summary>
+<ul class="tarifs">
+<li><span>Ricard, Pastis, Casanis · 2 cl</span><strong>€4</strong></li>
+<li><span>Martini Rosso or Bianco · 5 cl</span><strong>€5</strong></li>
+<li><span>Campari, Suze, port · 5 cl</span><strong>€5</strong></li>
+<li><span>House Americano · 8 cl</span><strong>€9</strong></li>
+<li><span>Sauvignon blanc kir · 14 cl<small>IGP Pays d’Oc</small></span><strong>€5</strong></li>
+<li><span>Kir royale · 12 cl<small>Made with AOC Champagne</small></span><strong>€9</strong></li>
+<li><span>Champagne AOC Hourdry<small>12 cl glass</small></span><strong>€8.50</strong></li>
+<li><span>Champagne AOC Hourdry<small>75 cl bottle</small></span><strong>€50</strong></li>
+</ul>
+</details>
+<details class="famille"><summary><span>Draught beer</span></summary>
+<ul class="tarifs volumes">
+<li><span>Stella Artois</span><dl><div><dt>25 cl</dt><dd>€4</dd></div><div><dt>50 cl</dt><dd>€7</dd></div></dl></li>
+<li><span>1664</span><dl><div><dt>25 cl</dt><dd>€5</dd></div><div><dt>50 cl</dt><dd>€9</dd></div></dl></li>
+<li><span>Leffe</span><dl><div><dt>25 cl</dt><dd>€5.50</dd></div><div><dt>50 cl</dt><dd>€9.50</dd></div></dl></li>
+<li><span>Monaco<small>Beer, lemonade and grenadine</small></span><dl><div><dt>25 cl</dt><dd>€4.30</dd></div><div><dt>50 cl</dt><dd>€7.50</dd></div></dl></li>
+<li><span>Picon bière<small>Beer with Picon orange bitters</small></span><dl><div><dt>25 cl</dt><dd>€4.50</dd></div><div><dt>50 cl</dt><dd>€8</dd></div></dl></li>
+</ul>
+</details>
+<details class="famille"><summary><span>Bottled beer · 25 cl</span></summary>
+<ul class="tarifs">
+<li><span>Super Bock</span><strong>€4</strong></li>
+<li><span>Heineken</span><strong>€5</strong></li>
+<li><span>Hoegaarden wheat beer</span><strong>€4.50</strong></li>
+<li><span>Desperados</span><strong>€5</strong></li>
+<li><span>1664 Pur alcohol-free</span><strong>€4</strong></li>
+</ul>
+</details>
+<details class="famille"><summary><span>Cocktails<small>At least 4 cl of spirits per cocktail</small></span></summary>
+<ul class="tarifs">
+<li><span>Cuba Libre<small>White rum, Coke, lime</small></span><strong>€8</strong></li>
+<li><span>Tequila Sunrise<small>Tequila, orange juice, grenadine</small></span><strong>€8</strong></li>
+<li><span>Mojito<small>Rum, fresh mint, cane sugar, lime, soda water</small></span><strong>€9.50</strong></li>
+<li><span>Long Island<small>Tequila, gin, vodka, rum, Cointreau, Coke, lemon juice</small></span><strong>€9.50</strong></li>
+<li><span>Paloma<small>Tequila, lemonade, grapefruit, lemon juice</small></span><strong>€8</strong></li>
+<li><span>Prosecco Spritz<small>Aperol, prosecco, orange, soda water</small></span><strong>€8</strong></li>
+<li><span>Champagne Spritz<small>Aperol, champagne, orange, soda water</small></span><strong>€9.50</strong></li>
+<li><span>St-Germain Spritz<small>St-Germain, prosecco, soda water, lemon</small></span><strong>€9.50</strong></li>
+</ul>
+</details>
+<details class="famille"><summary><span>Whiskies · 4 cl</span></summary>
+<ul class="tarifs">
+<li><span>J&amp;B Blended</span><strong>€7</strong></li>
+<li><span>Clan Campbell Blended</span><strong>€7</strong></li>
+<li><span>Jameson<small>Ireland</small></span><strong>€8</strong></li>
+<li><span>Johnnie Walker Red Label<small>Blended</small></span><strong>€8</strong></li>
+<li><span>Jack Daniel’s<small>Tennessee Whiskey</small></span><strong>€8</strong></li>
+<li><span>Four Roses<small>Bourbon</small></span><strong>€8</strong></li>
+<li><span>Chivas Regal Blended</span><strong>€9.50</strong></li>
+<li><span>Johnnie Walker Black Label<small>Blended</small></span><strong>€9.50</strong></li>
+<li><span>Aberlour Single Malt</span><strong>€10</strong></li>
+</ul>
+</details>
+<details class="famille"><summary><span>Spirits · 4 cl</span></summary>
+<ul class="tarifs">
+<li><span>Gin, vodka, tequila</span><strong>€8</strong></li>
+<li><span>White rum</span><strong>€8</strong></li>
+<li><span>Absolut vodka</span><strong>€8.50</strong></li>
+<li><span>Bombay Sapphire gin</span><strong>€9.50</strong></li>
+<li><span>Don Papa rum</span><strong>€9.50</strong></li>
+<li><span>Diplomático rum</span><strong>€9.50</strong></li>
+</ul>
+</details>
+<details class="famille"><summary><span>Digestifs · 5 cl</span></summary>
+<ul class="tarifs">
+<li><span>Limoncello</span><strong>€7</strong></li>
+<li><span>Get 27, Get 31</span><strong>€7</strong></li>
+<li><span>Baileys, Malibu</span><strong>€7</strong></li>
+<li><span>Cointreau</span><strong>€7</strong></li>
+<li><span>Calvados VS</span><strong>€7.50</strong></li>
+<li><span>Armagnac, cognac VSOP</span><strong>€9.50</strong></li>
+<li><span>Williams pear brandy</span><strong>€9.50</strong></li>
+</ul>
+</details>
+<p class="note">Excessive drinking is harmful to your health. Please drink responsibly.</p>
+</section>
+<section id="carte-vins" aria-label="Wine" hidden>
+<details class="famille"><summary><span>Red wines<small>7 wines</small></span></summary>
+<ul class="tarifs volumes">
+<li><span>Côtes du Rhône AOP · Pure Garrigue<small>Smooth and fruity, with notes of stewed fruit.</small></span><dl><div><dt>14 cl</dt><dd>€4.50</dd></div><div><dt>25 cl</dt><dd>€7.50</dd></div><div><dt>50 cl</dt><dd>€15</dd></div></dl></li>
+<li><span>Bordeaux AOP · Moulin de Labordes<small>Rich and rounded, with dark fruit and toasted aromas.</small></span><dl><div><dt>14 cl</dt><dd>€5</dd></div><div><dt>25 cl</dt><dd>€8.50</dd></div><div><dt>50 cl</dt><dd>€16.50</dd></div><div><dt>75 cl</dt><dd>€24</dd></div></dl></li>
+<li><span>Brouilly AOP · Château de Corcelles, Vieilles Vignes<small>Ripe fruit aromas, a supple texture and a fresh, full palate.</small></span><dl><div><dt>14 cl</dt><dd>€5</dd></div><div><dt>25 cl</dt><dd>€8.50</dd></div><div><dt>50 cl</dt><dd>€16.50</dd></div><div><dt>75 cl</dt><dd>€25</dd></div></dl></li>
+<li><span>Bourgueil AOP · Prestige et Tradition<small>Bright and fruity, with hints of bramble and raspberry.</small></span><dl><div><dt>14 cl</dt><dd>€5</dd></div><div><dt>25 cl</dt><dd>€8.50</dd></div><div><dt>50 cl</dt><dd>€16.50</dd></div><div><dt>75 cl</dt><dd>€25</dd></div></dl></li>
+<li><span>IGP Pays d’Oc · Le Versant, pinot noir<small>Light, supple and fruity, with a raspberry nose.</small></span><dl><div><dt>75 cl</dt><dd>€27</dd></div></dl></li>
+<li><span>Pic Saint-Loup AOP · Château Lancyre, Clos des Combes<small>Full and supple, with silky tannins, cherries in brandy and a hint of mint.</small></span><dl><div><dt>75 cl</dt><dd>€32</dd></div></dl></li>
+<li><span>Crozes-Hermitage AOP · Famille Belle, Cuvée du Peizon<small>Rounded tannins with aromas of red berries and cocoa beans.</small></span><dl><div><dt>75 cl</dt><dd>€36</dd></div></dl></li>
+</ul>
+</details>
+<details class="famille"><summary><span>White wines<small>4 wines</small></span></summary>
+<ul class="tarifs volumes">
+<li><span>IGP Pays d’Oc · Saint Clair, sauvignon<small>Dry and refreshing, with citrus notes.</small></span><dl><div><dt>14 cl</dt><dd>€4.50</dd></div><div><dt>25 cl</dt><dd>€7.50</dd></div><div><dt>50 cl</dt><dd>€15</dd></div></dl></li>
+<li><span>IGP Pays d’Oc · Eden Roc, chardonnay<small>Soft, fresh and floral.</small></span><dl><div><dt>14 cl</dt><dd>€5</dd></div><div><dt>25 cl</dt><dd>€8.50</dd></div><div><dt>50 cl</dt><dd>€16.50</dd></div><div><dt>75 cl</dt><dd>€25</dd></div></dl></li>
+<li><span>IGP Pays d’Oc · Le Versant, viognier<small>Supple and fresh, with aromas of apricot and lemon.</small></span><dl><div><dt>14 cl</dt><dd>€5</dd></div><div><dt>25 cl</dt><dd>€8.50</dd></div><div><dt>50 cl</dt><dd>€16.50</dd></div><div><dt>75 cl</dt><dd>€25</dd></div></dl></li>
+<li><span>Petit Chablis AOP · Christophe Patrice</span><dl><div><dt>14 cl</dt><dd>€7</dd></div><div><dt>25 cl</dt><dd>€12</dd></div><div><dt>50 cl</dt><dd>€22</dd></div><div><dt>75 cl</dt><dd>€34</dd></div></dl></li>
+</ul>
+</details>
+<details class="famille"><summary><span>Rosés<small>4 wines</small></span></summary>
+<ul class="tarifs volumes">
+<li><span>IGP Pays d’Oc · Le Sudiste, cinsault<small>Very pale and refreshing, with notes of tart berries.</small></span><dl><div><dt>14 cl</dt><dd>€5</dd></div><div><dt>25 cl</dt><dd>€8.50</dd></div><div><dt>50 cl</dt><dd>€16.50</dd></div><div><dt>75 cl</dt><dd>€25</dd></div></dl></li>
+<li><span>IGP Méditerranée · Ponton n° 7<small>Very pale, fresh and crisp. A delight!</small></span><dl><div><dt>14 cl</dt><dd>€6</dd></div><div><dt>25 cl</dt><dd>€9.50</dd></div><div><dt>50 cl</dt><dd>€18</dd></div><div><dt>75 cl</dt><dd>€27</dd></div></dl></li>
+<li><span>Côtes de Provence AOP · Château La Tour de l’Évêque, Sainte-Anne<small>Silky and delicate, with citrus, peach and a liquorice finish.</small></span><dl><div><dt>75 cl</dt><dd>€30</dd></div></dl></li>
+<li><span>Boulaouane Gris · Morocco</span><dl><div><dt>14 cl</dt><dd>€5</dd></div><div><dt>25 cl</dt><dd>€8.50</dd></div><div><dt>50 cl</dt><dd>€16.50</dd></div><div><dt>75 cl</dt><dd>€25</dd></div></dl></li>
+</ul>
+</details>
+<p class="note">Excessive drinking is harmful to your health. Please drink responsibly.</p>
+</section>
+<p class="note">All prices in euros, including tax and service.<br>Minimum card payment €5.</p>
+<div class="gallery assiettes" role="region" aria-label="From our kitchen" aria-roledescription="photo carousel">
+<div class="ruban">
+<button class="tirage incline"><img class="plat" loading="lazy" src="tartiflette.webp" width="1448" height="1086" style="aspect-ratio:4/3" alt="Golden baked tartiflette with green salad and a wedge of tomato"><span class="legende"><span class="script" style="--size:13cqw">Tartiflette</span></span></button>
+<button class="tirage"><img class="plat" loading="lazy" src="veloute.webp" width="1536" height="1152" style="aspect-ratio:4/3;object-position:50% 50%;filter:url(#lumiere-ombre)" alt="A bowl of cream soup topped with cheese on toast"><span class="legende"><span class="script" style="--size:11cqw">Cream soup</span></span></button>
+<button class="tirage incline"><img class="plat" loading="lazy" src="planche-mixte.webp" width="709" height="1536" style="aspect-ratio:3/5;object-position:50% 35%;filter:url(#lumiere-planche)" alt="Sharing board of cured meats, cheeses and gherkins"><span class="legende"><span class="script" style="--size:17cqw">Mixed board</span></span></button>
+<button class="tirage"><img loading="lazy" src="02-les-salades.webp" width="1065" height="1420" style="aspect-ratio:1065/1420" alt="Two generous salads with ham, egg and cheese"><span class="legende"><span class="script" style="--size:11cqw">Big salads</span></span></button>
+<button class="tirage incline"><img class="plat" loading="lazy" src="croque-madame.webp" width="1536" height="1152" style="aspect-ratio:8/5;object-position:50% 77%;filter:url(#lumiere-cuisine)" alt="Croque-madame topped with a fried egg, served with chips and salad"><span class="legende"><span class="script" style="--size:11cqw">Croque-madame</span></span></button>
+<button class="tirage"><img class="plat" loading="lazy" src="raie-aux-capres.webp" width="1536" height="1152" style="aspect-ratio:10/7;object-position:50% 92%;filter:url(#lumiere-salle)" alt="Skate wing with capers, potatoes and salad"><span class="legende"><span class="script" style="--size:11cqw">Skate with capers</span></span></button>
+<button class="tirage incline"><img class="plat" loading="lazy" src="tete-de-veau.webp" width="1536" height="1152" style="aspect-ratio:7/5;object-position:50% 90%;filter:url(#lumiere-cuisine)" alt="Tuesday’s calf’s head with gribiche sauce, potatoes and carrots"><span class="legende"><span class="script" style="--size:8cqw">Calf’s head with gribiche sauce</span></span></button>
+<button class="tirage"><img class="plat" loading="lazy" src="chou-farci.webp" width="1152" height="1536" style="aspect-ratio:6/5;object-position:50% 60%;filter:url(#lumiere-chou)" alt="Stuffed cabbage with its cooking juices and diced vegetables"><span class="legende"><span class="script" style="--size:11cqw">Stuffed cabbage</span></span></button>
+<button class="tirage incline"><img loading="lazy" src="couscous-a-partager.webp" width="1277" height="1317" style="aspect-ratio:1277/1317" alt="Couscous to share, with semolina and vegetable broth"><span class="legende"><span class="script" style="--size:11cqw">House couscous</span></span></button>
+<button class="tirage"><img class="plat" loading="lazy" src="fish-and-chips.webp" width="1536" height="1152" style="aspect-ratio:8/5;object-position:50% 72%;filter:url(#lumiere-cuisine)" alt="Battered fish fillet, chips, salad and dipping sauce"><span class="legende"><span class="script" style="--size:11cqw">Fish &amp; chips</span></span></button>
+<button class="tirage incline"><img loading="lazy" src="08-salade-au-melon.webp" width="768" height="824" style="aspect-ratio:768/824" alt="Melon, watermelon, cucumber and cherry tomato salad"><span class="legende"><span class="script" style="--size:12cqw">Melon salad</span></span></button>
+<button class="tirage"><img class="plat" loading="lazy" src="mijote-au-riz.webp" width="1152" height="1536" style="aspect-ratio:1/1;object-position:50% 39%;filter:url(#lumiere-salle)" alt="Slow-cooked meat with carrots, herb rice and salad"><span class="legende"><span class="script" style="--size:11cqw">Slow-cooked stew</span></span></button>
+<button class="tirage incline"><img class="plat" loading="lazy" src="gratin-et-champignons.webp" width="1536" height="1152" style="aspect-ratio:10/7;object-position:50% 90%;filter:url(#lumiere-ombre)" alt="Meat in mushroom sauce with potato gratin and salad"><span class="legende"><span class="script" style="--size:11cqw">With potato gratin</span></span></button>
+<button class="tirage"><img class="plat" loading="lazy" src="cafe-gourmand.webp" width="1536" height="1152" style="aspect-ratio:7/5;object-position:50% 50%;filter:url(#lumiere-cafe)" alt="Espresso, chocolate cake and two miniature desserts in glass bowls"><span class="legende"><span class="script" style="--size:11cqw">Coffee &amp; treats</span></span></button>
+</div>
+<div class="avance"><button class="prev" aria-label="Previous photo"><svg class="ico"><use href="#prev"/></svg></button><button class="pause rond" aria-label="Pause photos"><svg class="ico"><use href="#pause"/></svg></button><button class="next" aria-label="Next photo"><svg class="ico"><use href="#next"/></svg></button></div>
+</div>
+<p class="note">Call for today’s specials or to book a table</p>
+<a class="action" href="tel:+33148288786"><svg class="ico"><use href="#tel"/></svg>+33 1 48 28 87 86</a>
+</div></dialog>
+<dialog id="plan" aria-labelledby="titre-plan">
+<div class="dhead"><h2 id="titre-plan">La Madrague</h2><button class="close" aria-label="Close map" autofocus><svg class="ico"><use href="#cross"/></svg></button></div>
+<div class="dfoot">155 bis rue de la Convention, 75015 Paris</div>
+<iframe title="Interactive map showing the bistro" referrerpolicy="no-referrer-when-downgrade" data-url="https://www.google.com/maps?q=La+Madrague+155+bis+rue+de+la+Convention+75015+Paris&amp;hl=en&amp;z=16&amp;output=embed"></iframe>
+<div class="dfoot"><a class="action directions" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&amp;destination=La+Madrague+155+bis+rue+de+la+Convention+75015+Paris"><svg class="ico"><use href="#route"/></svg>Directions</a> <a class="simple" href="https://www.google.com/maps/search/?api=1&amp;query=La+Madrague+155+bis+rue+de+la+Convention+75015+Paris" target="_blank" rel="noopener noreferrer">Open in Google Maps</a></div></dialog>
+<script>
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+const toggle=$('.hamb'), nav=$('#navigation');
+function menu(open){
+ nav.hidden=!open;
+ toggle.setAttribute('aria-expanded',open);
+ toggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');
+ toggle.querySelector('use').setAttribute('href',open?'#cross':'#nav');
+}
+toggle.onclick=()=>menu(nav.hidden);
+document.addEventListener('click',e=>{if(!toggle.contains(e.target))menu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!nav.hidden){menu(false);toggle.focus()}});
+document.addEventListener('focusin',e=>{if(!nav.hidden&&!e.target.closest('header'))menu(false)});
+
+const carte=$('#carte'), rubriques=all('.rubriques button');
+function choisirRubrique(active){
+ for(const btn of rubriques){
+  btn.setAttribute('aria-pressed',String(btn===active));
+  document.getElementById(btn.getAttribute('aria-controls')).hidden=btn!==active;
+ }
+ carte.scrollTop=0;
+}
+rubriques.forEach(btn=>btn.onclick=()=>choisirRubrique(btn));
+// Conserver la rubrique en changeant de langue dans la carte.
+const langueCarte=$('#carte .langues a');
+function lienLangueCarte(){
+ const tab=$('.rubriques [aria-pressed="true"]').getAttribute('aria-controls').slice(6);
+ const choix=tab==='cuisine'&&$('#couscous').open?'couscous':tab;
+ langueCarte.search=choix==='cuisine'?'?carte':'?carte='+choix;
+}
+$('#couscous').addEventListener('toggle',lienLangueCarte);
+$('.rubriques').addEventListener('click',lienLangueCarte);
+carte.addEventListener('close',()=>{
+ choisirRubrique(rubriques[0]);
+ lienLangueCarte();
+ const url=new URL(location.href);
+ if(url.searchParams.has('carte')){
+  url.searchParams.delete('carte');
+  history.replaceState(history.state,'',url);
+ }
+});
+function ouvrirCouscous(){
+ const plat=$('#couscous');
+ choisirRubrique(rubriques[0]);
+ plat.open=true;
+ carte.showModal();
+ plat.querySelector('summary').focus({preventScroll:true});
+ const placer=()=>{carte.scrollTop+=plat.getBoundingClientRect().top-$('.carte-haut').getBoundingClientRect().bottom-5};
+ placer();
+ // L’ardoise et les polices peuvent arriver après l’ouverture par lien direct.
+ let debut=carte.scrollTop;
+ const ajuster=()=>{
+  if(carte.open&&plat.open&&!plat.closest('section').hidden&&Math.abs(carte.scrollTop-debut)<3){placer();debut=carte.scrollTop}
+ };
+ document.fonts.ready.then(ajuster);
+ const obs=new MutationObserver(ajuster);
+ obs.observe($('#carte .ardoise-jour'),{attributes:true,attributeFilter:['hidden']});
+ carte.addEventListener('close',()=>obs.disconnect(),{once:true});
+}
+$('.lien-couscous').onclick=e=>{
+ if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
+ e.preventDefault();
+ ouvrirCouscous();
+};
+const demandeCarte=new URLSearchParams(location.search).get('carte');
+if(demandeCarte==='couscous')ouvrirCouscous();
+else if(demandeCarte!==null){
+ const onglet=rubriques.find(btn=>btn.getAttribute('aria-controls')==='carte-'+demandeCarte);
+ if(onglet)choisirRubrique(onglet);
+ carte.showModal();
+}
+lienLangueCarte();
+all('[data-show]').forEach(btn=>btn.onclick=()=>{
+ const box=document.getElementById(btn.dataset.show);
+ if(nav.contains(btn)){menu(false);toggle.focus()}
+ box.showModal();box.scrollTop=0;
+ if(box.id==='plan'){const frame=$('#plan iframe');if(!frame.hasAttribute('src')) frame.src=frame.dataset.url}
+});
+all('dialog').forEach(box=>{
+ box.querySelector('.close').onclick=()=>box.close();
+ box.onclick=e=>{if(e.target===box){const r=box.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)box.close()}}
+});
+if(/iPhone|iPad|Macintosh/.test(navigator.userAgent))all('.directions').forEach(a=>a.href='https://maps.apple.com/?daddr=155+bis+rue+de+la+Convention+75015+Paris');
+// L’ardoise ne devient visible qu’après réception d’une photo du jour.
+(()=>{
+ const triggers=all('.ardoise-jour'), viewer=$('#ardoise'), slot=$('.tirage-jour');
+ const calendar=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric'});
+ const label=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',weekday:'long',day:'numeric',month:'long'});
+ let displayed='',sequence=0,last=0;
+ function clearBoard(){
+  displayed='';triggers.forEach(b=>b.hidden=true);
+  if(viewer.open)viewer.close();
+  slot.replaceChildren();
+ }
+ function check(force=false){
+  const now=new Date(),date=calendar.format(now);
+  if(displayed&&displayed!==date)clearBoard();
+  if(document.hidden||(!force&&Date.now()-last<180000))return;
+  last=Date.now();
+  const id=++sequence,photo=new Image();
+  photo.referrerPolicy='no-referrer';
+  photo.alt='Daily specials at La Madrague for '+label.format(now);
+  photo.onload=()=>{
+   if(id!==sequence)return;
+   if(date!==calendar.format(new Date())||!photo.naturalWidth)return clearBoard();
+   displayed=date;slot.replaceChildren(photo);
+   const readable=label.format(now);
+   all('.ardoise-jour time,#date-ardoise').forEach(t=>{
+    t.dateTime=date;
+    t.textContent=readable.charAt(0).toUpperCase()+readable.slice(1);
+   });
+   triggers.forEach(b=>b.hidden=false);
+  };
+  photo.onerror=()=>{if(id===sequence)clearBoard()};
+  photo.src='https://ardoise-madrague-paris.wholebaton9.chatgpt.site/jour.jpg?v='+last+'&day='+date;
+ }
+ function tick(){
+  check();
+  setTimeout(tick,60010-Date.now()%60000);
+ }
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)check(true)});
+ window.addEventListener('pageshow',e=>{if(e.persisted)check(true)});
+ tick();
+})();
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+(()=>{
+const data=[
+  ["bise-en-terrasse.webp","A kiss on the terrace makes a man laugh out loud",1420,1065],
+  ["11-chapeaux-au-bar.webp","A black-and-white group portrait of friends in hats at the bar",1420,1035],
+  ["chapeaux-entre-amis.webp","Five friends in hats beneath the La Madrague poster, in black and white",1536,820],
+  ["12-on-fete-ca.webp","Laughter and chef’s hats at the bar",1152,1344],
+  ["rire-au-comptoir.webp","A man in a cap laughing by the coffee machine",1065,1420],
+  ["deux-sourires.webp","Two smiling friends at a table by the window",1420,1202],
+  ["05-les-amis.webp","Five friends gathered in front of the La Madrague poster",1080,1350],
+  ["karim.webp?v=comptoir2","Karim and a friend posing for a photo at the bar",1536,1152],
+  ["au-zinc.webp","Regulars raising their glasses at La Madrague",1480,1110],
+  ["devant-le-match.webp","Three guests in uniform watching the match at the bar",1420,1003],
+  ["lunettes-de-soleil.webp","A woman in sunglasses and a leather jacket in the dining room",1420,1065],
+  ["14-chapeaux-au-comptoir.webp","Seven friends wearing hats at the bar, in black and white",1420,1021],
+  ["entre-amis.webp","Three friends at the bistro after dark",1420,1257],
+  ["13-a-trois.webp","Three friends with glasses of rosé",1120,1256],
+  ["09-devant-laffiche.webp","Three friends beneath the La Madrague poster",1100,1240],
+  ["au-service.webp","A smiling man holding a dish at the bar",1176,1420]
+];
+const book=$('#loupe');
+function label(btn,stop,name){
+ btn.setAttribute('aria-label',(stop?'Resume ':'Pause ')+name);
+ btn.querySelector('use').setAttribute('href',stop?'#play':'#pause');
+}
+const replique='How… does it work?';
+const special='06-au-comptoir.webp', legend='With Gérard 🎬❤️';
+const album=$('#album .ruban'), wall=$('#loupe .planches'), credit=$('#loupe .bardot-credit');
+for(const [src,alt,w,h] of data){
+ const button=document.createElement('button'),pic=new Image(w,h);
+ if(album.children.length%2)button.className='incline';
+ pic.style.aspectRatio=w+'/'+h;
+ pic.alt=alt;pic.loading='lazy';pic.src=src;button.append(pic);
+ album.append(button);
+}
+
+// Même défilement pour les photos, les citations et la loupe.
+function defilement(container,track,zoom=false){
+ const pause=container.querySelector('.avance .pause,#stopphotos');
+ const left=container.querySelector('.avance .prev,#arriere,#moins');
+ const right=container.querySelector('.avance .next,#avant,#plus');
+ const modal=container.closest('dialog');
+ const prose=track.classList.contains('citations');
+ const readingTimes=prose?[...track.children].map(c=>3100+38*c.textContent.length):[];
+ let settleTimer;
+ let stopped=reduced.matches,shown=false,hold=false,last=0,raf=0,delta=0,until=0;
+ let n=0,period=0,points=[],active=-1;
+ const mod=(a,b)=>((a%b)+b)%b;
+ function refresh(){
+  cancelAnimationFrame(raf);raf=0;last=0;
+  label(pause,stopped,prose?'quotes':'photos');
+  const unobstructed=modal?modal.open&&(zoom||!book.open):!$('dialog[open]');
+  if(shown&&unobstructed&&!document.hidden&&!stopped)raf=requestAnimationFrame(tick);
+ }
+ // Un mouvement doux au centre, plus rapide entre deux phrases.
+ function quoteSpeed(){
+  const width=period/n,position=track.scrollLeft/width,i=Math.round(position);
+  const a=Math.min(1,Math.max(0,(Math.abs(position-i)-.054)/.11));
+  return width*(.11/readingTimes[mod(i,n)]+.00088*a*a*(3-2*a));
+ }
+ function centerQuote(){
+  clearTimeout(settleTimer);
+  if(!period||hold)return;
+  track.scrollTo({left:points[nearest(track.scrollLeft)],behavior:reduced.matches?'instant':'smooth'});
+  delta=0;
+ }
+ function tick(time){
+  if(last&&!hold&&time>=until&&period&&(zoom||!track.querySelector(':focus-visible'))){
+   delta+=Math.min(time-last,90)*(prose?quoteSpeed():.034);
+   if(delta>=1){
+    let x=track.scrollLeft+Math.floor(delta);delta%=1;
+    if(x>=period*(zoom?2:1))x-=period;
+    if(zoom&&x<period/2)x+=period;
+    track.scrollLeft=x;
+   }
+  }
+  last=time;raf=requestAnimationFrame(tick);
+ }
+ function nearest(x){
+  let low=0,high=points.length-1;
+  while(low<high){
+   const mid=(low+high)>>1;
+   if(x<(points[mid]+points[mid+1])/2)high=mid;else low=mid+1;
+  }
+  return low;
+ }
+ function indicate(){
+  if(!zoom||!book.open||!n)return;
+  const j=nearest(track.scrollLeft);
+  if(active===j)return;
+  active=j;
+  const cur=track.children[j],img=cur.querySelector('img');
+  $('#grand-format')?.removeAttribute('id');img.id='grand-format';
+  const p=j%n+1;
+  $('#numero').textContent=p+' / '+n;
+  credit.hidden=!cur.classList.contains('bardot-slide')||cur.classList.contains('local-photo');
+ }
+ function measure(){
+  if(!track.clientWidth||!n)return;
+  const frames=[...track.children],origin=frames[0].offsetLeft;
+  const before=period;
+  period=frames[n].offsetLeft-origin;
+  if(prose&&before&&before!==period)track.scrollLeft*=period/before;
+  points=frames.map(item=>zoom?item.offsetLeft+(item.offsetWidth-track.clientWidth)/2:item.offsetLeft-origin);
+  if(zoom&&active>=0)track.scrollLeft=points[n+active%n];
+ }
+ function jump(direction){
+  if(!period)return;
+  if(prose)clearTimeout(settleTimer);
+  const x=track.scrollLeft,now=nearest(x);
+  let target=now+direction;
+  until=performance.now()+3400;
+  if(target<0||target>=points.length||points[target]>track.scrollWidth-track.clientWidth+1){
+   const base=direction<0?now+n:now-n;
+   track.scrollLeft=points[base];target=base+direction;
+  }
+  // Une photo agrandie doit être centrée, y compris au retour à la première.
+  if(zoom){
+   track.scrollLeft=points[n+mod(target,n)];
+   indicate();
+  }else{
+   track.scrollTo({left:points[target],behavior:reduced.matches?'instant':'smooth'});
+  }
+ }
+ function populate(initial=0,still=false){
+  n=track.children.length;active=-1;
+  const originals=[...track.children];
+  for(let copy=1;copy<=(zoom?2:1);copy++){
+   for(const node of originals){
+    const clone=node.cloneNode(true);
+    clone.tabIndex=-1;clone.setAttribute('aria-hidden','true');
+    track.append(clone);
+   }
+  }
+  for(const image of track.querySelectorAll('.bardot-slide img')){
+   const fallback=()=>{
+    const card=image.closest('.bardot-slide');
+    card.classList.add('local-photo');image.alt='Faziha smiling at the bar';
+    image.src='faziah.webp';
+    card.querySelector('.bardot-title')?.remove();
+    const text=card.querySelector('.legende .script');
+    if(text)text.textContent='Faziha';
+    if(card.matches('button'))card.setAttribute('aria-label','Enlarge · '+image.alt);
+    if(image.id==='grand-format')credit.hidden=true;
+   };
+   if(image.closest('.local-photo'))continue;
+   if(image.complete&&!image.naturalWidth)fallback();else image.addEventListener('error',fallback,{once:true});
+  }
+  measure();
+  if(zoom){
+   if(still)stopped=true;
+   track.scrollLeft=points[n+initial];until=performance.now()+2300;
+   indicate();refresh();
+  }
+ }
+ pause.onclick=()=>{
+  stopped=!stopped;until=0;
+  if(prose&&stopped)centerQuote();
+  refresh();
+ };
+ left.onclick=()=>jump(-1);right.onclick=()=>jump(1);
+ container.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();jump(e.key==='ArrowRight'?1:-1)}
+ });
+ track.addEventListener('touchstart',()=>hold=true,{passive:true});
+ for(const event of ['touchend','touchcancel','wheel'])track.addEventListener(event,()=>{
+  hold=false;until=performance.now()+3200;
+  if(prose){clearTimeout(settleTimer);settleTimer=setTimeout(centerQuote,260)}
+ },{passive:true});
+ if(zoom)track.addEventListener('scroll',indicate,{passive:true});
+ new ResizeObserver(measure).observe(track);
+ new IntersectionObserver(([entry])=>{shown=entry.isIntersecting;if(shown)measure();refresh()}).observe(track);
+ reduced.addEventListener('change',()=>{stopped=reduced.matches;if(prose&&stopped)centerQuote();refresh()});
+ if(!zoom)populate();
+ return {refresh,populate};
+}
+const enlarged=defilement(book,wall,true),controllers=[enlarged,defilement($('#comptoir'),$('.citations'))];
+function openPhoto(items,i,still=false){
+ wall.replaceChildren();
+ for(const button of items){
+  const fig=document.createElement('figure'),pic=button.querySelector('img').cloneNode();
+  pic.removeAttribute('fetchpriority');pic.loading='lazy';
+  fig.style.setProperty('--ratio',pic.style.aspectRatio);
+  if(button.classList.contains('bardot-slide')){
+   fig.className='bardot-slide';
+   if(button.classList.contains('local-photo'))fig.classList.add('local-photo');
+  }
+  fig.append(pic);
+  if(button.classList.contains('polaroid')){
+   fig.classList.add('polaroid');
+   const cap=document.createElement('figcaption');
+   cap.className='script';cap.textContent=replique;fig.append(cap);
+  }
+  if(pic.getAttribute('src')===special){
+   const cap=document.createElement('figcaption');
+   cap.className='script gerard-note';cap.textContent=legend;fig.append(cap);
+  }
+  const note=button.querySelector('.equipe-photo .script');
+  if(note){
+   const cap=document.createElement('figcaption');
+   cap.className='script ajout';cap.textContent=note.textContent;fig.append(cap);
+  }
+  wall.append(fig);
+ }
+ book.showModal();enlarged.populate(i,still);
+}
+// Les tirages de l’équipe précèdent la sélection d’origine, même dans la loupe.
+const albumsURL=$('footer .equipe').href;
+const reloaders=[];
+function teamCard(photo,index){
+ const btn=document.createElement('button'),img=new Image(photo.w,photo.h);
+ btn.className='tirage equipe-photo'+(index%2?' incline':'');
+ btn.type='button';
+ img.style.aspectRatio=photo.w+'/'+photo.h;
+ img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';
+ img.alt=photo.caption||({plats:'A dish at La Madrague',best:'A moment at La Madrague',copains:'Friends of La Madrague'})[photo.album];
+ img.src=albumsURL+'photos/'+photo.id+'.jpg';
+ btn.append(img);
+ if(photo.caption){
+  const note=document.createElement('span');
+  note.className='script';note.textContent=photo.caption;btn.append(note);
+ }
+ return btn;
+}
+function numberCards(items){
+ items.forEach((card,i)=>{
+  card.setAttribute('aria-label','Enlarge photo '+(i+1)+' of '+items.length+' · '+card.querySelector('img').alt+(card.classList.contains('polaroid')?' · '+replique:''));
+ });
+}
+for(const track of all('.ruban')){
+ const base=[...track.children];
+ let items=base,previous='';
+ numberCards(items);
+ track.addEventListener('click',e=>{
+  const card=e.target.closest('button');
+  if(card)openPhoto(items,[...track.children].indexOf(card)%items.length);
+ });
+ const controller=defilement(track.parentElement,track);
+ controllers.push(controller);
+ const category=track.closest('#bistrot')?'best':track===album?'copains':'plats';
+ reloaders.push(rows=>{
+  const extra=rows.filter(p=>p.album===category);
+  const signature=extra.map(p=>p.id).join(',');
+  if(signature===previous)return;
+  previous=signature;
+  items=[...extra.map(teamCard),...base];
+  numberCards(items);
+  track.replaceChildren(...items);
+  track.scrollLeft=0;
+  controller.populate();
+  controller.refresh();
+ });
+ if(track.closest('#bistrot')&&!$('dialog[open]')&&new URLSearchParams(location.search).get('photo')==='michel-chevalet'){
+  const pos=items.findIndex(card=>card.classList.contains('polaroid'));
+  if(pos>=0){
+   openPhoto(items,pos,true);
+   book.addEventListener('close',()=>{
+    const url=new URL(location.href);
+    url.searchParams.delete('photo');
+    history.replaceState(history.state,'',url);
+   },{once:true});
+  }
+ }
+}
+let loadingAlbums=false;
+async function loadAlbums(){
+ if(document.hidden||loadingAlbums)return;
+ loadingAlbums=true;
+ try{
+  const result=await fetch(albumsURL+'albums.json',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(15000)});
+  if(!result.ok)return;
+  const rows=await result.json();
+  if(!Array.isArray(rows))return;
+  const photos=rows.filter(p=>p&&/^[a-f0-9]{32}$/.test(p.id)&&typeof p.caption==='string'&&p.w>0&&p.h>0);
+  reloaders.forEach(apply=>apply(photos));
+ }catch{/* La sélection d’origine reste disponible hors connexion. */}
+ finally{loadingAlbums=false}
+}
+loadAlbums();
+window.addEventListener('pageshow',e=>{if(e.persisted)loadAlbums()});
+document.addEventListener('visibilitychange',loadAlbums);
+setInterval(loadAlbums,180000);
+function sync(){
+ controllers.forEach(c=>c.refresh());
+ if($('dialog[open]'))$('video').pause();
+}
+const monitor=new MutationObserver(sync);
+all('dialog').forEach(d=>monitor.observe(d,{attributes:true,attributeFilter:['open']}));
+document.addEventListener('visibilitychange',sync);
+sync();
+
+})();
+
+// Le croquis reste disponible hors connexion. Sur un site hébergé, les tuiles
+// du quartier s'affichent dès qu'elles sont toutes disponibles.
+if(location.protocol==='https:' && location.hostname!=='localhost'){
+ const layer=$('.tiles'),lat=48.83886*Math.PI/180,lon=2.29288,z=16,size=2**z*256;
+ const cx=(lon+180)/360*size,cy=(1-Math.asinh(Math.tan(lat))/Math.PI)*size/2;
+ let job=0;
+ const draw=()=>{
+  const width=layer.clientWidth,height=layer.clientHeight,x0=cx-width*.46,y0=cy-height*.42;
+  const key=++job,imgs=[];
+  for(let x=Math.floor(x0/256);x*256<x0+width;x++)for(let y=Math.floor(y0/256);y*256<y0+height;y++){
+   const img=new Image();img.alt='';img.style.left=Math.round(x*256-x0)+'px';img.style.top=Math.round(y*256-y0)+'px';img.src='https://tile.openstreetmap.org/'+z+'/'+x+'/'+y+'.png';imgs.push(img)
+  }
+  Promise.all(imgs.map(el=>el.decode())).then(()=>{if(key===job){layer.replaceChildren(...imgs);layer.parentElement.classList.add('live');layer.style.opacity=1;$('.credit').hidden=false}}).catch(()=>{if(key===job){layer.replaceChildren();layer.parentElement.classList.remove('live');layer.style.opacity=0;$('.credit').hidden=true}});
+ };
+ let debounce;new ResizeObserver(()=>{clearTimeout(debounce);debounce=setTimeout(draw,220)}).observe(layer);
+}
+</script>
+</body></html>
+
+<!-- Font licenses
+Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright 2018 The Fraunces Project Authors (https://github.com/undercasetype/Fraunces)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->

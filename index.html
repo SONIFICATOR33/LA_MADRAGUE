@@ -24,9 +24,13 @@ if(performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){
 <title>La Madrague · Bistrot de quartier à Paris 15ᵉ</title>
 <meta name="theme-color" content="#fffaf0">
 <link rel="canonical" href="https://lamadrague.fr/">
+<link rel="alternate" hreflang="fr" href="https://lamadrague.fr/">
+<link rel="alternate" hreflang="en" href="https://lamadrague.fr/en.html">
+<link rel="alternate" hreflang="x-default" href="https://lamadrague.fr/">
 <meta name="description" content="La Madrague, bistrot de Karim et Faziha au 155 bis rue de la Convention à Paris 15e. Cuisine maison, formule du midi et couscous le jeudi et le vendredi.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_GB">
 <meta property="og:url" content="https://lamadrague.fr/">
 <meta property="og:title" content="La Madrague · Bistrot de quartier à Paris 15ᵉ">
 <meta property="og:description" content="Chez Karim et Faziha, au 155 bis rue de la Convention. Retrouvez la carte, les horaires et le numéro pour réserver.">
@@ -445,6 +449,42 @@ footer>a[href="#acces"]{text-wrap:balance}
 .ruban .equipe-photo:has(span){--note:clamp(54px,4.4vw,70px)}
 .ruban .equipe-photo .script{position:absolute;inset:auto 5px 0;display:grid;place-items:center;height:var(--note);font-size:clamp(16px,1.55vw,24px);line-height:1;text-align:center;text-wrap:balance;overflow-wrap:anywhere;color:var(--deep)}
 #loupe .ajout{max-width:95%;white-space:normal;text-align:center;overflow-wrap:anywhere}
+
+/* Choix de langue, également accessible quand la carte est ouverte. */
+.langues{display:inline-flex;flex:none;align-items:center;gap:0;isolation:isolate;color:var(--deep);border:1px solid var(--red);border-radius:8px;line-height:1;font-size:.88rem;font-weight:700;letter-spacing:.025em}
+.langues>*{display:grid;place-items:center;min-width:40px;min-height:36px;border-radius:6px}
+.langues [aria-current]{background:var(--red);color:white}
+.langues a:hover{background:#f8e6dd}
+.langues a:focus-visible{outline-offset:1px}
+.carte-haut .langues{margin-left:auto;margin-right:8px}
+header .together{gap:clamp(10px,1.55vw,28px)}
+header .phone span{white-space:nowrap}
+@media(min-width:741px) and (max-width:1020px){
+ header .phone span{display:none}
+ header .phone{width:38px;justify-content:center}
+ header .location span{display:none}
+ header .location:after{content:'Paris 15ᵉ'}
+}
+@media(max-width:740px){
+ header{padding-inline:clamp(9px,3vw,18px);container-type:inline-size;
+  --icon:clamp(32px,9vw,42px);--switch:clamp(32px,9vw,40px);--gap:clamp(3px,1vw,8px)}
+ header,header .together{gap:var(--gap)}
+ header .brand{
+  font-size:min(4.7vw,2.5rem);
+  font-size:clamp(14px,calc((100cqw - 3 * var(--icon) - 2 * var(--switch) - 4 * var(--gap)) / 7.7),2.5rem)
+ }
+ header .location,header .phone,header .hamb{width:var(--icon)}
+ html:lang(en) h1{font-size:min(10vw,3.8rem)}
+ header .hamb{margin-right:-4px}
+ header .hamb .ico{width:24px}
+ .langues{font-size:.81rem}
+ .langues>*{min-width:clamp(32px,9vw,40px);min-height:36px}
+}
+@media(max-width:319px){
+ header .location{display:none}
+ header{grid-template-columns:1fr auto}
+ header .brand{font-size:5.1vw}
+}
 </style>
 </head>
 <body id="accueil">
@@ -473,6 +513,7 @@ footer>a[href="#acces"]{text-wrap:balance}
 <a href="#acces" class="location" aria-label="Accès et horaires au 155 bis rue de la Convention, Paris 15e"><svg class="ico"><use href="#pin"/></svg><span>155 bis rue de la Convention, Paris 15ᵉ</span></a>
 <a class="brand" href="#accueil">LA MADRAGUE</a>
 <div class="together"><a class="phone" href="tel:+33148288786" aria-label="Appeler le 01 48 28 87 86 pour réserver"><svg class="ico"><use href="#tel"/></svg><span>01 48 28 87 86</span></a>
+<nav class="langues" aria-label="Langue"><span lang="fr" aria-current="true" aria-label="Français">FR</span><a lang="en" hreflang="en" href="en.html" aria-label="English">EN</a></nav>
 <button class="hamb" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navigation"><svg class="ico"><use href="#nav"/></svg></button></div>
 <nav id="navigation" hidden aria-label="Rubriques">
 <button data-show="carte">La carte</button>
@@ -655,7 +696,7 @@ footer>a[href="#acces"]{text-wrap:balance}
 <dialog id="ardoise" aria-labelledby="titre-ardoise date-ardoise"><div class="dhead"><div><h2 id="titre-ardoise">L’ardoise du jour</h2><time id="date-ardoise"></time></div><button class="close" aria-label="Fermer l’ardoise" autofocus><svg class="ico"><use href="#cross"/></svg></button></div><div class="tirage-jour"></div></dialog>
 <dialog id="carte" aria-labelledby="titre-carte">
 <div class="carte-haut">
-<div class="dhead"><h2 id="titre-carte">La carte</h2><button class="close" aria-label="Fermer la carte" autofocus><svg class="ico"><use href="#cross"/></svg></button></div>
+<div class="dhead"><h2 id="titre-carte">La carte</h2><nav class="langues" aria-label="Langue"><span lang="fr" aria-current="true" aria-label="Français">FR</span><a lang="en" hreflang="en" href="en.html?carte" aria-label="English">EN</a></nav><button class="close" aria-label="Fermer la carte" autofocus><svg class="ico"><use href="#cross"/></svg></button></div>
 <div class="rubriques" role="group" aria-label="Rubriques de la carte"><button aria-pressed="true" aria-controls="carte-cuisine">Cuisine</button><button aria-pressed="false" aria-controls="carte-desserts">Desserts</button><button aria-pressed="false" aria-controls="carte-boissons">Boissons</button><button aria-pressed="false" aria-controls="carte-vins">Vins</button></div>
 </div>
 <div class="dbody">
@@ -967,8 +1008,18 @@ function choisirRubrique(active){
  carte.scrollTop=0;
 }
 rubriques.forEach(btn=>btn.onclick=()=>choisirRubrique(btn));
+// Conserver la rubrique en changeant de langue dans la carte.
+const langueCarte=$('#carte .langues a');
+function lienLangueCarte(){
+ const tab=$('.rubriques [aria-pressed="true"]').getAttribute('aria-controls').slice(6);
+ const choix=tab==='cuisine'&&$('#couscous').open?'couscous':tab;
+ langueCarte.search=choix==='cuisine'?'?carte':'?carte='+choix;
+}
+$('#couscous').addEventListener('toggle',lienLangueCarte);
+$('.rubriques').addEventListener('click',lienLangueCarte);
 carte.addEventListener('close',()=>{
  choisirRubrique(rubriques[0]);
+ lienLangueCarte();
  const url=new URL(location.href);
  if(url.searchParams.has('carte')){
   url.searchParams.delete('carte');
@@ -1000,7 +1051,12 @@ $('.lien-couscous').onclick=e=>{
 };
 const demandeCarte=new URLSearchParams(location.search).get('carte');
 if(demandeCarte==='couscous')ouvrirCouscous();
-else if(demandeCarte!==null)carte.showModal();
+else if(demandeCarte!==null){
+ const onglet=rubriques.find(btn=>btn.getAttribute('aria-controls')==='carte-'+demandeCarte);
+ if(onglet)choisirRubrique(onglet);
+ carte.showModal();
+}
+lienLangueCarte();
 all('[data-show]').forEach(btn=>btn.onclick=()=>{
  const box=document.getElementById(btn.dataset.show);
  if(nav.contains(btn)){menu(false);toggle.focus()}
