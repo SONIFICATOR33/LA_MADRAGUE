@@ -436,6 +436,11 @@ footer>a[href="#acces"]{text-wrap:balance}
  .house #best-of{margin:24px auto 0}
  .stations .metro{font-size:clamp(.86rem,4vw,1rem)}
 }
+.ruban .equipe-photo{--note:12px}
+.ruban .equipe-photo img{min-width:calc(var(--h)*.82);max-width:calc(var(--h)*1.8);object-fit:cover}
+.ruban .equipe-photo:has(span){--note:clamp(54px,4.4vw,70px)}
+.ruban .equipe-photo .script{position:absolute;inset:auto 5px 0;display:grid;place-items:center;height:var(--note);font-size:clamp(16px,1.55vw,24px);line-height:1;text-align:center;text-wrap:balance;overflow-wrap:anywhere;color:var(--deep)}
+#loupe .ajout{max-width:95%;white-space:normal;text-align:center;overflow-wrap:anywhere}
 </style>
 </head>
 <body id="accueil">
@@ -626,7 +631,7 @@ footer>a[href="#acces"]{text-wrap:balance}
 <div class="reservation"><p>Réservation par téléphone</p><a class="phone" href="tel:+33148288786"><svg class="ico"><use href="#tel"/></svg>01 48 28 87 86</a>
 <div class="privatisation"><h2>Privatisation</h2>
 <p><span>Anniversaire</span><span>After-work</span><span>Pot de départ</span></p></div></div>
-<a class="equipe" href="https://ardoise-madrague-paris.wholebaton9.chatgpt.site/" referrerpolicy="no-referrer" aria-label="Équipe · Publier l’ardoise"><svg class="ico" aria-hidden="true"><rect x="2" y="6" width="20" height="15" rx="3"/><path d="M7 6l2-3h6l2 3"/><circle cx="12" cy="13" r="4"/></svg>Équipe</a></footer>
+<a class="equipe" href="https://ardoise-madrague-paris.wholebaton9.chatgpt.site/" referrerpolicy="no-referrer" aria-label="Équipe · Publier l’ardoise ou des photos"><svg class="ico" aria-hidden="true"><rect x="2" y="6" width="20" height="15" rx="3"/><path d="M7 6l2-3h6l2 3"/><circle cx="12" cy="13" r="4"/></svg>Équipe</a></footer>
 <dialog id="ardoise" aria-labelledby="titre-ardoise date-ardoise"><div class="dhead"><div><h2 id="titre-ardoise">L’ardoise du jour</h2><time id="date-ardoise"></time></div><button class="close" aria-label="Fermer l’ardoise" autofocus><svg class="ico"><use href="#cross"/></svg></button></div><div class="tirage-jour"></div></dialog>
 <dialog id="carte" aria-labelledby="titre-carte">
 <div class="carte-haut">
@@ -1214,20 +1219,61 @@ function openPhoto(items,i,still=false){
    const cap=document.createElement('figcaption');
    cap.className='script gerard-note';cap.textContent=legend;fig.append(cap);
   }
+  const note=button.querySelector('.equipe-photo .script');
+  if(note){
+   const cap=document.createElement('figcaption');
+   cap.className='script ajout';cap.textContent=note.textContent;fig.append(cap);
+  }
   wall.append(fig);
  }
  book.showModal();enlarged.populate(i,still);
 }
-for(const track of all('.ruban')){
- const items=[...track.children];
+// Les tirages de l’équipe précèdent la sélection d’origine, même dans la loupe.
+const albumsURL=$('footer .equipe').href;
+const reloaders=[];
+function teamCard(photo,index){
+ const btn=document.createElement('button'),img=new Image(photo.w,photo.h);
+ btn.className='tirage equipe-photo'+(index%2?' incline':'');
+ btn.type='button';
+ img.style.aspectRatio=photo.w+'/'+photo.h;
+ img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';
+ img.alt=photo.caption||({plats:'Plat de La Madrague',best:'Souvenir de La Madrague',copains:'Les copains de La Madrague'})[photo.album];
+ img.src=albumsURL+'photos/'+photo.id+'.jpg';
+ btn.append(img);
+ if(photo.caption){
+  const note=document.createElement('span');
+  note.className='script';note.textContent=photo.caption;btn.append(note);
+ }
+ return btn;
+}
+function numberCards(items){
  items.forEach((card,i)=>{
   card.setAttribute('aria-label','Agrandir la photo '+(i+1)+' sur '+items.length+' · '+card.querySelector('img').alt+(card.classList.contains('polaroid')?' · '+replique:''));
  });
+}
+for(const track of all('.ruban')){
+ const base=[...track.children];
+ let items=base,previous='';
+ numberCards(items);
  track.addEventListener('click',e=>{
   const card=e.target.closest('button');
   if(card)openPhoto(items,[...track.children].indexOf(card)%items.length);
  });
- controllers.push(defilement(track.parentElement,track));
+ const controller=defilement(track.parentElement,track);
+ controllers.push(controller);
+ const category=track.closest('#bistrot')?'best':track===album?'copains':'plats';
+ reloaders.push(rows=>{
+  const extra=rows.filter(p=>p.album===category);
+  const signature=extra.map(p=>p.id).join(',');
+  if(signature===previous)return;
+  previous=signature;
+  items=[...extra.map(teamCard),...base];
+  numberCards(items);
+  track.replaceChildren(...items);
+  track.scrollLeft=0;
+  controller.populate();
+  controller.refresh();
+ });
  if(track.closest('#bistrot')&&!$('dialog[open]')&&new URLSearchParams(location.search).get('photo')==='michel-chevalet'){
   const pos=items.findIndex(card=>card.classList.contains('polaroid'));
   if(pos>=0){
@@ -1240,6 +1286,24 @@ for(const track of all('.ruban')){
   }
  }
 }
+let loadingAlbums=false;
+async function loadAlbums(){
+ if(document.hidden||loadingAlbums)return;
+ loadingAlbums=true;
+ try{
+  const result=await fetch(albumsURL+'albums.json',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(15000)});
+  if(!result.ok)return;
+  const rows=await result.json();
+  if(!Array.isArray(rows))return;
+  const photos=rows.filter(p=>p&&/^[a-f0-9]{32}$/.test(p.id)&&typeof p.caption==='string'&&p.w>0&&p.h>0);
+  reloaders.forEach(apply=>apply(photos));
+ }catch{/* La sélection d’origine reste disponible hors connexion. */}
+ finally{loadingAlbums=false}
+}
+loadAlbums();
+window.addEventListener('pageshow',e=>{if(e.persisted)loadAlbums()});
+document.addEventListener('visibilitychange',loadAlbums);
+setInterval(loadAlbums,180000);
 function sync(){
  controllers.forEach(c=>c.refresh());
  if($('dialog[open]'))$('video').pause();
