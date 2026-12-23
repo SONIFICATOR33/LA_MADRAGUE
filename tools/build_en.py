@@ -434,7 +434,9 @@ def english_page(src):
     head, rest = src.split('<body', 1)
     body, js = rest.split('<script>', 1)
     for old, new in [
-        ('<html lang="fr">', '<html lang="en">'),
+        # EN is an explicit choice. Ask translators to leave this page alone.
+        ('<html lang="fr">', '<html lang="en" translate="no" class="notranslate">'),
+        ('<meta charset="UTF-8">', '<meta charset="UTF-8">\n<meta name="google" content="notranslate">'),
         ('rel="canonical" href="https://lamadrague.fr/"', 'rel="canonical" href="https://lamadrague.fr/en.html"'),
         ('La Madrague · Bistrot de quartier à Paris 15ᵉ', 'La Madrague · Neighbourhood bistro in Paris’s 15th arrondissement'),
         ('La Madrague, bistrot de Karim et Faziha au 155 bis rue de la Convention à Paris 15e. Cuisine maison, formule du midi et couscous le jeudi et le vendredi.',
