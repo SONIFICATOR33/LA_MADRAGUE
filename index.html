@@ -541,7 +541,7 @@ header .phone span{white-space:nowrap}
 <button class="seal" data-show="carte" aria-label="Découvrir la formule du midi à 18 euros">
 <span class="seal-ink" aria-hidden="true">Formule<strong>18<span>€</span></strong>du midi</span>
 </button></div>
-<button type="button" class="ardoise-jour" data-show="ardoise" hidden><span>L’ardoise du jour</span><time></time></button>
+<button type="button" class="ardoise-jour" data-show="ardoise" hidden><span>Plats du jour</span><time></time></button>
 </div>
 <div class="gallery" role="region" aria-label="Nos plats" aria-roledescription="rouleau de photos">
 <div class="ruban">
@@ -693,7 +693,7 @@ header .phone span{white-space:nowrap}
 <div class="privatisation"><h2>Privatisation</h2>
 <p><span>Anniversaire</span><span>After-work</span><span>Pot de départ</span></p></div></div>
 <a class="equipe" href="https://ardoise-madrague-paris.wholebaton9.chatgpt.site/" referrerpolicy="no-referrer" aria-label="Équipe · Publier l’ardoise ou des photos"><svg class="ico" aria-hidden="true"><rect x="2" y="6" width="20" height="15" rx="3"/><path d="M7 6l2-3h6l2 3"/><circle cx="12" cy="13" r="4"/></svg>Équipe</a></footer>
-<dialog id="ardoise" aria-labelledby="titre-ardoise date-ardoise"><div class="dhead"><div><h2 id="titre-ardoise">L’ardoise du jour</h2><time id="date-ardoise"></time></div><button class="close" aria-label="Fermer l’ardoise" autofocus><svg class="ico"><use href="#cross"/></svg></button></div><div class="tirage-jour"></div></dialog>
+<dialog id="ardoise" aria-labelledby="titre-ardoise date-ardoise"><div class="dhead"><div><h2 id="titre-ardoise">Plats du jour</h2><time id="date-ardoise"></time></div><button class="close" aria-label="Fermer l’ardoise" autofocus><svg class="ico"><use href="#cross"/></svg></button></div><div class="tirage-jour"></div></dialog>
 <dialog id="carte" aria-labelledby="titre-carte">
 <div class="carte-haut">
 <div class="dhead"><h2 id="titre-carte">La carte</h2><nav class="langues" aria-label="Langue"><span lang="fr" aria-current="true" aria-label="Français">FR</span><a lang="en" hreflang="en" href="en.html?carte" aria-label="English">EN</a></nav><button class="close" aria-label="Fermer la carte" autofocus><svg class="ico"><use href="#cross"/></svg></button></div>
@@ -701,7 +701,7 @@ header .phone span{white-space:nowrap}
 </div>
 <div class="dbody">
 <section id="carte-cuisine" aria-label="Cuisine">
-<button type="button" class="ardoise-jour" data-show="ardoise" hidden><span>L’ardoise du jour</span><time></time></button>
+<button type="button" class="ardoise-jour" data-show="ardoise" hidden><span>Plats du jour</span><time></time></button>
 <div class="midi">
 <h3 class="menuprice">Formule du midi · 18 €</h3>
 <p><strong>Du lundi au samedi midi</strong></p>
@@ -977,7 +977,7 @@ header .phone span{white-space:nowrap}
 </div>
 <div class="avance"><button class="prev" aria-label="Photo précédente"><svg class="ico"><use href="#prev"/></svg></button><button class="pause rond" aria-label="Mettre les photos en pause"><svg class="ico"><use href="#pause"/></svg></button><button class="next" aria-label="Photo suivante"><svg class="ico"><use href="#next"/></svg></button></div>
 </div>
-<p class="note">Pour connaître le menu du jour ou réserver</p>
+<p class="note">Pour connaître les plats du jour ou réserver</p>
 <a class="action" href="tel:+33148288786"><svg class="ico"><use href="#tel"/></svg>01 48 28 87 86</a>
 </div></dialog>
 <dialog id="plan" aria-labelledby="titre-plan">
@@ -1086,7 +1086,7 @@ if(/iPhone|iPad|Macintosh/.test(navigator.userAgent))all('.directions').forEach(
   last=Date.now();
   const id=++sequence,photo=new Image();
   photo.referrerPolicy='no-referrer';
-  photo.alt='Ardoise du '+label.format(now)+' à La Madrague';
+  photo.alt='Plats du '+label.format(now)+' à La Madrague';
   photo.onload=()=>{
    if(id!==sequence)return;
    if(date!==calendar.format(new Date())||!photo.naturalWidth)return clearBoard();

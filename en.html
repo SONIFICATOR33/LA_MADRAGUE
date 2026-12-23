@@ -542,7 +542,7 @@ header .phone span{white-space:nowrap}
 <button class="seal" data-show="carte" aria-label="See our €18 set lunch">
 <span class="seal-ink" aria-hidden="true">Set<strong><span>€</span>18</strong>lunch</span>
 </button></div>
-<button type="button" class="ardoise-jour" data-show="ardoise" hidden><span>Today’s specials</span><time></time></button>
+<button type="button" class="ardoise-jour" data-show="ardoise" hidden><span>Dishes of the day</span><time></time></button>
 </div>
 <div class="gallery" role="region" aria-label="Our dishes" aria-roledescription="photo carousel">
 <div class="ruban">
@@ -693,8 +693,8 @@ header .phone span{white-space:nowrap}
 <div class="reservation"><p>Call to book a table</p><a class="phone" href="tel:+33148288786"><svg class="ico"><use href="#tel"/></svg>+33 1 48 28 87 86</a>
 <div class="privatisation"><h2>Private hire</h2>
 <p><span>Birthdays</span><span>After-work drinks</span><span>Leaving parties</span></p></div></div>
-<a class="equipe" href="https://ardoise-madrague-paris.wholebaton9.chatgpt.site/" referrerpolicy="no-referrer" aria-label="Staff · Post today’s specials or photos"><svg class="ico" aria-hidden="true"><rect x="2" y="6" width="20" height="15" rx="3"/><path d="M7 6l2-3h6l2 3"/><circle cx="12" cy="13" r="4"/></svg>Staff</a></footer>
-<dialog id="ardoise" aria-labelledby="titre-ardoise date-ardoise"><div class="dhead"><div><h2 id="titre-ardoise">Today’s specials</h2><time id="date-ardoise"></time></div><button class="close" aria-label="Close today’s specials" autofocus><svg class="ico"><use href="#cross"/></svg></button></div><div class="tirage-jour"></div></dialog>
+<a class="equipe" href="https://ardoise-madrague-paris.wholebaton9.chatgpt.site/" referrerpolicy="no-referrer" aria-label="Staff · Post the dishes of the day or photos"><svg class="ico" aria-hidden="true"><rect x="2" y="6" width="20" height="15" rx="3"/><path d="M7 6l2-3h6l2 3"/><circle cx="12" cy="13" r="4"/></svg>Staff</a></footer>
+<dialog id="ardoise" aria-labelledby="titre-ardoise date-ardoise"><div class="dhead"><div><h2 id="titre-ardoise">Dishes of the day</h2><time id="date-ardoise"></time></div><button class="close" aria-label="Close dishes of the day" autofocus><svg class="ico"><use href="#cross"/></svg></button></div><div class="tirage-jour"></div></dialog>
 <dialog id="carte" aria-labelledby="titre-carte">
 <div class="carte-haut">
 <div class="dhead"><h2 id="titre-carte">Menu</h2><nav class="langues" aria-label="Language"><a lang="fr" hreflang="fr" href="./?carte" aria-label="Français">FR</a><span lang="en" aria-current="true" aria-label="English">EN</span></nav><button class="close" aria-label="Close menu" autofocus><svg class="ico"><use href="#cross"/></svg></button></div>
@@ -702,7 +702,7 @@ header .phone span{white-space:nowrap}
 </div>
 <div class="dbody">
 <section id="carte-cuisine" aria-label="Food">
-<button type="button" class="ardoise-jour" data-show="ardoise" hidden><span>Today’s specials</span><time></time></button>
+<button type="button" class="ardoise-jour" data-show="ardoise" hidden><span>Dishes of the day</span><time></time></button>
 <div class="midi">
 <h3 class="menuprice">Set lunch · €18</h3>
 <p><strong>Monday to Saturday at lunchtime</strong></p>
@@ -978,7 +978,7 @@ header .phone span{white-space:nowrap}
 </div>
 <div class="avance"><button class="prev" aria-label="Previous photo"><svg class="ico"><use href="#prev"/></svg></button><button class="pause rond" aria-label="Pause photos"><svg class="ico"><use href="#pause"/></svg></button><button class="next" aria-label="Next photo"><svg class="ico"><use href="#next"/></svg></button></div>
 </div>
-<p class="note">Call for today’s specials or to book a table</p>
+<p class="note">Call to ask about the dishes of the day or to book a table</p>
 <a class="action" href="tel:+33148288786"><svg class="ico"><use href="#tel"/></svg>+33 1 48 28 87 86</a>
 </div></dialog>
 <dialog id="plan" aria-labelledby="titre-plan">
@@ -1087,7 +1087,7 @@ if(/iPhone|iPad|Macintosh/.test(navigator.userAgent))all('.directions').forEach(
   last=Date.now();
   const id=++sequence,photo=new Image();
   photo.referrerPolicy='no-referrer';
-  photo.alt='Daily specials at La Madrague for '+label.format(now);
+  photo.alt='Dishes at La Madrague for '+label.format(now);
   photo.onload=()=>{
    if(id!==sequence)return;
    if(date!==calendar.format(new Date())||!photo.naturalWidth)return clearBoard();
