@@ -408,6 +408,16 @@ footer .equipe{display:inline-flex;align-items:center;gap:6px;color:#71594b;padd
 #carte .ardoise-jour{margin:0 auto 16px}
 #ardoise{width:min(96vw,920px);max-height:94dvh}
 .tirage-jour img{display:block;width:100%;height:auto;touch-action:pan-x pan-y pinch-zoom}
+.voeux{width:min(96%,25rem);margin:16px auto 0;cursor:zoom-in}
+.voeux img,#fetes img{display:block;width:100%;height:auto}
+.voeux span{display:block;font-weight:700;color:var(--deep);margin:10px 12px 0;text-wrap:balance}
+.voeux:lang(fr) img+span{display:none}
+#fetes{width:min(96vw,40rem,max(22rem,62dvh));max-height:96dvh;padding-block:6px}
+#fetes .close{position:sticky;top:0;margin:0 6px -46px auto;background:var(--cream)}
+@media(min-width:741px){
+ .voeux{grid-row:span 2;align-self:start;position:sticky;top:calc(var(--head) + 18px);margin:18px auto;width:min(100%,clamp(21rem,calc(66svh - 80px),36rem))}
+ .voeux:lang(en){width:min(100%,clamp(21rem,calc(66svh - 125px),36rem))}
+}
 .rendezvous{margin:17px auto 10px;font-size:clamp(.96rem,1.21vw,1.32rem);line-height:1.55;text-wrap:balance;letter-spacing:-.012em}
 .rendezvous h2{display:flex;align-items:center;justify-content:center;gap:12px;letter-spacing:0;font-size:clamp(1.8rem,2.7vw,3rem);margin-bottom:6px;white-space:nowrap}
 .rendezvous h2::before,.rendezvous h2::after{content:"";height:1px;background:currentColor;opacity:.65;width:1.25em}
@@ -524,6 +534,7 @@ header .phone span{white-space:nowrap}
 </header>
 <main>
 <section class="hero split" aria-labelledby="titre">
+<button type="button" class="voeux" data-show="fetes" aria-haspopup="dialog" hidden><span>Fermé pour les fêtes. Réouverture le lundi 4 janvier.</span></button>
 <div class="lead">
 <svg class="cloche" viewBox="0 0 180 94" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M9 74q65 2 161-1l-9 5q-5 3-14 3-56 2-115 0-13 0-23-7ZM26 69c5-32 31-50 64-50 32 0 59 19 63 50ZM85 18l-1-3q-7-8 5-9 11 0 7 8l-3 4"/>
@@ -694,6 +705,8 @@ header .phone span{white-space:nowrap}
 <p><span>Anniversaire</span><span>After-work</span><span>Pot de départ</span></p></div></div>
 <a class="equipe" href="https://ardoise-madrague-paris.wholebaton9.chatgpt.site/" referrerpolicy="no-referrer" aria-label="Équipe · Publier l’ardoise ou des photos"><svg class="ico" aria-hidden="true"><rect x="2" y="6" width="20" height="15" rx="3"/><path d="M7 6l2-3h6l2 3"/><circle cx="12" cy="13" r="4"/></svg>Équipe</a></footer>
 <dialog id="ardoise" aria-labelledby="titre-ardoise date-ardoise"><div class="dhead"><div><h2 id="titre-ardoise">Plats du jour</h2><time id="date-ardoise"></time></div><button class="close" aria-label="Fermer l’ardoise" autofocus><svg class="ico"><use href="#cross"/></svg></button></div><div class="tirage-jour"></div></dialog>
+<template id="visuel-fetes"><img src="bonnes-fetes-2026.webp" width="1024" height="1536" alt="La Madrague vous souhaite de bonnes fêtes et se repose en famille. On vous retrouve à partir du lundi 4 janvier !"></template>
+<dialog id="fetes" aria-label="Bonnes fêtes !"><button class="close" aria-label="Fermer la photo" autofocus><svg class="ico"><use href="#cross"/></svg></button></dialog>
 <dialog id="carte" aria-labelledby="titre-carte">
 <div class="carte-haut">
 <div class="dhead"><h2 id="titre-carte">La carte</h2><nav class="langues" aria-label="Langue"><span lang="fr" aria-current="true" aria-label="Français">FR</span><a lang="en" hreflang="en" href="en.html?carte" aria-label="English">EN</a></nav><button class="close" aria-label="Fermer la carte" autofocus><svg class="ico"><use href="#cross"/></svg></button></div>
@@ -702,6 +715,7 @@ header .phone span{white-space:nowrap}
 <div class="dbody">
 <section id="carte-cuisine" aria-label="Cuisine">
 <button type="button" class="ardoise-jour" data-show="ardoise" hidden><span>Plats du jour</span><time></time></button>
+<button type="button" class="ardoise-jour" data-show="fetes" aria-haspopup="dialog" hidden><span>Fermé pour les fêtes</span><time datetime="2027-01-04">Réouverture le lundi 4 janvier</time></button>
 <div class="midi">
 <h3 class="menuprice">Formule du midi · 18 €</h3>
 <p><strong>Du lundi au samedi midi</strong></p>
@@ -1041,7 +1055,7 @@ function ouvrirCouscous(){
  };
  document.fonts.ready.then(ajuster);
  const obs=new MutationObserver(ajuster);
- obs.observe($('#carte .ardoise-jour'),{attributes:true,attributeFilter:['hidden']});
+ all('#carte .ardoise-jour').forEach(b=>obs.observe(b,{attributes:true,attributeFilter:['hidden']}));
  carte.addEventListener('close',()=>obs.disconnect(),{once:true});
 }
 $('.lien-couscous').onclick=e=>{
@@ -1068,9 +1082,10 @@ all('dialog').forEach(box=>{
  box.onclick=e=>{if(e.target===box){const r=box.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)box.close()}}
 });
 if(/iPhone|iPad|Macintosh/.test(navigator.userAgent))all('.directions').forEach(a=>a.href='https://maps.apple.com/?daddr=155+bis+rue+de+la+Convention+75015+Paris');
-// L’ardoise ne devient visible qu’après réception d’une photo du jour.
+// Les vœux remplacent la photo du jour pendant la fermeture, selon la date à Paris.
 (()=>{
- const triggers=all('.ardoise-jour'), viewer=$('#ardoise'), slot=$('.tirage-jour');
+ const triggers=all('[data-show="ardoise"]'), viewer=$('#ardoise'), slot=$('.tirage-jour');
+ const wishes=$('.voeux'), holiday=$('#fetes'), holidayButtons=all('[data-show="fetes"]');
  const calendar=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',year:'numeric'});
  const label=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',weekday:'long',day:'numeric',month:'long'});
  let displayed='',sequence=0,last=0;
@@ -1082,6 +1097,22 @@ if(/iPhone|iPad|Macintosh/.test(navigator.userAgent))all('.directions').forEach(
  function check(force=false){
   const now=new Date(),date=calendar.format(now);
   if(displayed&&displayed!==date)clearBoard();
+  const closed=date>='2026-12-24'&&date<'2027-01-04';
+  if(closed&&wishes.hidden){
+   ++sequence;
+   const photo=$('#visuel-fetes').content.querySelector('img').cloneNode();
+   photo.onerror=()=>photo.remove();
+   wishes.prepend(photo);
+   holiday.append(photo.cloneNode());
+   holidayButtons.forEach(b=>b.hidden=false);
+  }
+  if(closed)return;
+  if(!wishes.hidden){
+   if(holiday.open)holiday.close();
+   holidayButtons.forEach(b=>b.hidden=true);
+   all('.voeux img,#fetes img').forEach(img=>img.remove());
+   force=true;
+  }
   if(document.hidden||(!force&&Date.now()-last<180000))return;
   last=Date.now();
   const id=++sequence,photo=new Image();
